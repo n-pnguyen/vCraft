@@ -5,6 +5,8 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 - Mọi bảng có `id` BIGINT tự tăng và `created_at`/`updated_at` trừ khi ghi khác.
 - Collation `utf8mb4_unicode_ci` để lưu tiếng Việt.
 - TV1 tạo toàn bộ migration trong Sprint 0 để cả nhóm dùng chung.
+- Khóa ngoại: `foreignId()->constrained()`. Xóa theo (`cascadeOnDelete`) cho `certificates`, `lot_milestones` và các bảng nối; FK cho phép null dùng `nullOnDelete`; còn lại chặn xóa bản ghi cha.
+- BOOLEAN mặc định `false` (trừ `quiz_questions.is_active` mặc định `true`).
 
 ## 7.1. Người dùng và hộ sản xuất
 
@@ -17,7 +19,7 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 | phone | VARCHAR(20) | null |
 | password | VARCHAR(255) | băm bcrypt bằng `Hash::make` (GT 8.2.4) |
 | role | ENUM('admin','artisan','buyer') | mặc định `buyer` |
-| status | ENUM('pending','active','locked','rejected') | buyer tự đăng ký = `active`; artisan = `pending` chờ duyệt |
+| status | ENUM('pending','active','locked','rejected') | mặc định `active`; buyer tự đăng ký = `active`; artisan = `pending` chờ duyệt |
 | failed_logins | TINYINT | mặc định 0; ≥ 5 lần thì khóa 15 phút |
 | locked_until | DATETIME | null |
 | remember_token | VARCHAR(100) | cookie "Ghi nhớ đăng nhập" |
@@ -34,29 +36,40 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 | family_history | TEXT | lịch sử gia đình (A01) |
 | founded_year, generations | SMALLINT, TINYINT | null |
 | address | VARCHAR(255) | |
-| latitude, longitude | DECIMAL(10,7) | bắt buộc khi duyệt; trong vùng làng (A07, T05) |
+| latitude, longitude | DECIMAL(10,7) | null trong CSDL; bắt buộc khi duyệt (kiểm tra ở Form Request); trong vùng làng (A07, T05) |
 | is_open_for_visit | BOOLEAN | đang mở cửa đón khách (B02) |
 | opening_hours | VARCHAR(100) | ví dụ "8:00–17:00, T2–CN" |
 | experience_info | TEXT | hoạt động trải nghiệm, giá vé; null |
 | video_url | VARCHAR(255) | link YouTube để nhúng iframe; null |
-| membership_proof_path | VARCHAR(255) | ảnh giấy xác nhận hội viên làng nghề, dùng khi duyệt (C01) |
+| membership_proof_path | VARCHAR(255) | ảnh giấy xác nhận hội viên làng nghề, dùng khi duyệt (C01); null khi Admin tạo thẳng tài khoản (HD 8.3 bước 5) |
 | approved_by, approved_at | FK users, DATETIME | null cho đến khi duyệt |
 | reject_reason | VARCHAR(255) | null |
 | is_featured | BOOLEAN | hộ tiêu biểu trên trang chủ |
 
 ### categories
 
-`name`, `slug` (duy nhất), `description`, `sort_order`.
+| Cột | Kiểu | Ràng buộc / ghi chú |
+| --- | --- | --- |
+| name | VARCHAR(100) | |
+| slug | VARCHAR(120) | duy nhất |
+| description | VARCHAR(255) | null |
+| sort_order | SMALLINT | mặc định 0 |
 
 Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang trí, Quà tặng in logo, Gạch gốm.
 
 ### category_workshop (bảng nối N–N)
 
-`workshop_id`, `category_id`, khóa chính kép. Dùng để chọn "hộ phù hợp" khi gửi yêu cầu báo giá (B03).
+`workshop_id`, `category_id`, khóa chính kép, không có `id` và timestamps. Dùng để chọn "hộ phù hợp" khi gửi yêu cầu báo giá (B03).
 
 ### certificates
 
-`workshop_id` (FK, xóa theo), `title`, `issuer`, `issued_on` DATE, `file_path` (PDF hoặc ảnh, ≤ 5 MB).
+| Cột | Kiểu | Ràng buộc / ghi chú |
+| --- | --- | --- |
+| workshop_id | FK workshops | xóa theo |
+| title | VARCHAR(200) | |
+| issuer | VARCHAR(200) | null |
+| issued_on | DATE | null |
+| file_path | VARCHAR(255) | PDF hoặc ảnh, ≤ 5 MB |
 
 ## 7.2. Sản phẩm, lô sản xuất, truy xuất
 
@@ -91,18 +104,18 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
 | workshop_id | FK workshops | |
-| code | | duy nhất, `NL-2026-0001` |
+| code | VARCHAR(20) | duy nhất, `NL-2026-0001` |
 | material_type | ENUM('dat_set','cao_lanh','men','chat_dot','mau_ve','khac') | |
-| source_location | | đất lấy ở đâu |
-| supplier | | |
+| source_location | VARCHAR(255) | đất lấy ở đâu |
+| supplier | VARCHAR(150) | null |
 | received_on | DATE | |
-| quantity_note | | |
-| description | | |
+| quantity_note | VARCHAR(100) | null |
+| description | TEXT | null |
 | qr_token | CHAR(10) | duy nhất |
 
 ### lot_material (bảng nối N–N)
 
-`production_lot_id`, `material_batch_id`.
+`production_lot_id`, `material_batch_id`, khóa chính kép, không có `id` và timestamps; xóa theo cả hai phía.
 
 ### products
 
@@ -135,7 +148,14 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 
 ### posts (bài kể chuyện của hộ, A04)
 
-`workshop_id`, `title`, `slug` duy nhất, `excerpt`, `body` TEXT, `published_at` DATETIME null.
+| Cột | Kiểu | Ràng buộc / ghi chú |
+| --- | --- | --- |
+| workshop_id | FK workshops | |
+| title | VARCHAR(200) | |
+| slug | VARCHAR(220) | duy nhất |
+| excerpt | VARCHAR(300) | null |
+| body | TEXT | |
+| published_at | DATETIME | null |
 
 ## 7.3. Báo giá và điều phối đơn
 
@@ -160,7 +180,7 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 | sent_at, accepted_at, production_started_at, delivered_at, cancelled_at | DATETIME | null |
 | cancel_reason | VARCHAR(255) | null |
 
-### quote_invitations (bảng nối N–N yêu cầu ↔ hộ được mời)
+### quote_invitations (bảng nối N–N yêu cầu ↔ hộ được mời; có `id` và timestamps, xóa theo)
 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
@@ -189,11 +209,11 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
 | quote_request_id | FK quote_requests | |
-| from_status | | |
-| to_status | | |
+| from_status | ENUM giống `quote_requests.status` | null khi tạo nháp |
+| to_status | ENUM giống `quote_requests.status` | |
 | actor_id | FK users | null = hệ thống |
-| note | | |
-| created_at | DATETIME | |
+| note | VARCHAR(255) | null |
+| created_at | TIMESTAMP | mặc định thời điểm hiện tại; bảng không có updated_at |
 
 Hiển thị dòng thời gian trạng thái cho người mua.
 
@@ -205,37 +225,37 @@ Hiển thị dòng thời gian trạng thái cho người mua.
 | --- | --- | --- |
 | author_id | FK users | |
 | category | ENUM('gia_nguyen_lieu','lich_cat_dien','chinh_sach','xuc_tien') | |
-| title | | |
-| slug | | duy nhất |
-| summary | | |
+| title | VARCHAR(200) | |
+| slug | VARCHAR(220) | duy nhất |
+| summary | VARCHAR(300) | null |
 | body | TEXT | |
-| is_featured | | |
-| published_at | | null = bản nháp |
+| is_featured | BOOLEAN | mặc định false |
+| published_at | DATETIME | null = bản nháp |
 
 ### activity_logs (C06, GT 8.2.3)
 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
-| user_id | | null |
+| user_id | FK users | null |
 | action | VARCHAR(50) | `login_success`, `login_failed`, `logout`, `artisan_approved`, `artisan_rejected`, `user_locked`, `bid_submitted`, `bid_accepted`, `quote_status_changed`, `forbidden_access` |
-| subject_type, subject_id | | null |
+| subject_type, subject_id | VARCHAR(255), BIGINT (`nullableMorphs`) | null |
 | ip | VARCHAR(45) | |
 | user_agent | VARCHAR(255) | |
 | meta | JSON | null |
-| created_at | | |
+| created_at | TIMESTAMP | mặc định thời điểm hiện tại; bảng không có updated_at |
 
 ### quiz_questions (B11)
 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
-| question | | |
+| question | TEXT | |
 | options | JSON | 4 phần tử |
 | correct_index | TINYINT | 0–3 |
 | hints | JSON | tối đa 4 gợi ý |
-| explanation | | |
-| source_url | | |
-| sort_order | | |
-| is_active | | |
+| explanation | TEXT | null |
+| source_url | VARCHAR(255) | null |
+| sort_order | SMALLINT | mặc định 0 |
+| is_active | BOOLEAN | mặc định true |
 
 ## 7.5. Quan hệ Eloquent (GT 10.2.6)
 
