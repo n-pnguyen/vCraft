@@ -103,7 +103,7 @@ Admin (/quan-tri): Dashboard ─ Duyệt hộ ─ Người dùng ─ Tin tức �
 
 ## Bản phác thảo wireframe
 
-Các ảnh PNG dưới đây thể hiện bố cục dự kiến ở màn hình lớn; nhóm cần duyệt. Đây là ảnh tĩnh, không phải tệp Excalidraw chỉnh sửa được.
+Các ảnh PNG dưới đây thể hiện bố cục dự kiến ở màn hình lớn; nhóm cần duyệt. Ảnh PNG là bản xem trước; các tệp Excalidraw chỉnh sửa được liệt kê bên dưới.
 
 - [01-trang-chu](wireframes/01-trang-chu.png)
 - [02-showroom](wireframes/02-showroom.png)
@@ -123,3 +123,17 @@ Các ảnh PNG dưới đây thể hiện bố cục dự kiến ở màn hình 
 - Đối chiếu từng wireframe với Mục 10, các ID đi kèm, và kiểm tra các liên kết ảnh trước khi đưa tài liệu vào PR.
 
 - [09-kham-pha-linh-thu](wireframes/09-kham-pha-linh-thu.png) — trang riêng bổ sung theo ý tưởng B11.
+
+## Tệp Excalidraw có thể chỉnh sửa (S0-3, B11)
+
+Mở https://excalidraw.com, chọn Open, sau đó chọn tệp `.excalidraw` tương ứng. Các ảnh PNG là bản xem trước riêng và cần xuất lại nếu thay đổi sơ đồ.
+
+- [01-trang-chu](wireframes/01-trang-chu.excalidraw)
+- [02-showroom](wireframes/02-showroom.excalidraw)
+- [03-danh-muc](wireframes/03-danh-muc.excalidraw)
+- [04-san-pham](wireframes/04-san-pham.excalidraw)
+- [05-truy-xuat](wireframes/05-truy-xuat.excalidraw)
+- [06-form-lo](wireframes/06-form-lo.excalidraw)
+- [07-chao-gia](wireframes/07-chao-gia.excalidraw)
+- [08-admin](wireframes/08-admin.excalidraw)
+- [09-kham-pha-linh-thu](wireframes/09-kham-pha-linh-thu.excalidraw)
