@@ -13,11 +13,15 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
+            $table->string('name', 100);
+            $table->string('email', 150)->unique();             // dùng đăng nhập
+            $table->string('phone', 20)->nullable();
+            $table->string('password');                         // bcrypt, Hash::make (GT 8.2.4)
+            $table->enum('role', ['admin', 'artisan', 'buyer'])->default('buyer');
+            $table->enum('status', ['pending', 'active', 'locked', 'rejected'])->default('active'); // artisan đăng ký = pending
+            $table->unsignedTinyInteger('failed_logins')->default(0); // ≥ 5 lần thì khóa 15 phút
+            $table->dateTime('locked_until')->nullable();
+            $table->rememberToken();                            // cookie "Ghi nhớ đăng nhập"
             $table->timestamps();
         });
 
