@@ -88,25 +88,27 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 
 | Tên | Danh mục | Giá (VNĐ) | Độc bản? | Mô tả | Lô |
 | --- | --- | ---: | --- | --- | --- |
-| Bình men lam Liên Ngư | Bình lọ | 1.850.000 | Có | Bình vẽ sen và cá chép bằng nét lam thủ công | BX-ML-202611 |
-| Bình dáng tỏi Mây Lam | Bình lọ | 1.450.000 | Có | Dáng cổ cao, họa tiết mây cuộn | BX-ML-202611 |
-| Lọ hoa Sen Sớm | Bình lọ | 980.000 | Không | Lọ hoa men trắng, sen lam hai mặt | BX-ML-202611 |
-| Chóe Phúc Thọ | Đồ trang trí | 2.400.000 | Có | Chóe nắp nổi, chữ Phúc Thọ viết tay | BX-ML-202611 |
-| Đĩa cảnh Cá Chép | Đồ trang trí | 750.000 | Có | Đĩa treo tường đường kính 32 cm | BX-ML-202611 |
-| Bộ trà Trúc Lam | Ấm chén | 1.200.000 | Không | Một ấm, sáu chén, họa tiết trúc | BX-TR-202610 |
-| Ấm trà Song Ngư | Ấm chén | 680.000 | Không | Ấm men trắng, hai cá lam đối xứng | BX-TR-202610 |
-| Cốc trà Hoa Cúc | Ấm chén | 180.000 | Không | Cốc nhỏ vẽ cúc dây | BX-TR-202610 |
-| Bát trà Men Rạn | Ấm chén | 220.000 | Không | Bát trà men rạn màu ngà | BX-TR-202610 |
-| Hộp trà Hương Đồng | Đồ gia dụng | 520.000 | Không | Hộp gốm có nắp kín, trang trí đồng lúa | BX-TR-202610 |
+| Bình men lam Liên Ngư | Bình lọ | 1.850.000 | Có | Bình vẽ sen và cá chép bằng nét lam thủ công | BT-2026-0001 |
+| Bình dáng tỏi Mây Lam | Bình lọ | 1.450.000 | Có | Dáng cổ cao, họa tiết mây cuộn | BT-2026-0001 |
+| Lọ hoa Sen Sớm | Bình lọ | 980.000 | Không | Lọ hoa men trắng, sen lam hai mặt | BT-2026-0001 |
+| Chóe Phúc Thọ | Đồ trang trí | 2.400.000 | Có | Chóe nắp nổi, chữ Phúc Thọ viết tay | BT-2026-0001 |
+| Đĩa cảnh Cá Chép | Đồ trang trí | 750.000 | Có | Đĩa treo tường đường kính 32 cm | BT-2026-0001 |
+| Bộ trà Trúc Lam | Ấm chén | 1.200.000 | Không | Một ấm, sáu chén, họa tiết trúc | BT-2026-0002 |
+| Ấm trà Song Ngư | Ấm chén | 680.000 | Không | Ấm men trắng, hai cá lam đối xứng | BT-2026-0002 |
+| Cốc trà Hoa Cúc | Ấm chén | 180.000 | Không | Cốc nhỏ vẽ cúc dây | BT-2026-0002 |
+| Bát trà Men Rạn | Ấm chén | 220.000 | Không | Bát trà men rạn màu ngà | BT-2026-0002 |
+| Hộp trà Hương Đồng | Đồ gia dụng | 520.000 | Không | Hộp gốm có nắp kín, trang trí đồng lúa | BT-2026-0002 |
 
 ### 2.6. Lô sản xuất và các mốc
 
-#### Lô BX-ML-202611 – Bình men lam tháng 11/2026
+> Mã lô và mã nguyên liệu theo định dạng docs/03: `BT-2026-0001`…`BT-2026-0004` và `NL-2026-0001`…`NL-2026-0004` dành cho 2 hộ chính; lô sinh bằng factory đánh số từ `0005`. QR token mẫu đúng `CHAR(10)` (chữ thường và số), cố định để in sẵn nhãn QR trước demo (docs/07 mục 14.5).
 
-- Mã: `BX-ML-202611`
-- QR token mẫu: `bx-ml-202611-demo`
+#### Lô BT-2026-0001 – Bình men lam tháng 11/2026
+
+- Mã: `BT-2026-0001`
+- QR token mẫu: `bxml202611`
 - Câu chuyện: lô bình lọ vẽ tay, số lượng nhỏ, tập trung họa tiết sen và cá chép.
-- Nguyên liệu liên kết: `NL-DST-202610`
+- Nguyên liệu liên kết: `NL-2026-0002`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh minh họa |
 | ---: | --- | --- | --- | --- |
@@ -118,12 +120,12 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 | 6 | Tráng men | 11/11/2026 | Phủ men trong và làm sạch chân đế | `ba-xoan-trang-men.jpg` |
 | 7 | Nung và kiểm tra | 14/11/2026 | Nung, làm nguội, phân loại thành phẩm | `ba-xoan-thanh-pham.jpg` |
 
-#### Lô BX-TR-202610 – Bộ trà Trúc Lam
+#### Lô BT-2026-0002 – Bộ trà Trúc Lam
 
-- Mã: `BX-TR-202610`
-- QR token mẫu: `bx-tr-202610-demo`
+- Mã: `BT-2026-0002`
+- QR token mẫu: `bxtr202610`
 - Câu chuyện: lô ấm chén gia dụng lấy cảm hứng từ bụi trúc ven làng.
-- Nguyên liệu liên kết: `NL-DST-202609`
+- Nguyên liệu liên kết: `NL-2026-0001`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh minh họa |
 | ---: | --- | --- | --- | --- |
@@ -138,8 +140,8 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 
 | Mã | Loại | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | QR token |
 | --- | --- | --- | --- | --- | --- |
-| NL-DST-202609 | Đất sét trắng đã lọc | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 28/09/2026 | `nl-dst-202609-demo` |
-| NL-DST-202610 | Đất sét trắng và cao lanh phối trộn | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 26/10/2026 | `nl-dst-202610-demo` |
+| NL-2026-0001 | Đất sét trắng đã lọc | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 28/09/2026 | `nlbx202609` |
+| NL-2026-0002 | Đất sét trắng và cao lanh phối trộn | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 26/10/2026 | `nlbx202610` |
 
 ### 2.8. Bài kể chuyện
 
@@ -151,7 +153,7 @@ Màu lam được chuẩn bị thành nhiều độ đậm nhạt. Nét chính p
 
 Khi nét vẽ hoàn thành, màu lam trông còn xám và khô. Chỉ sau khi phủ men rồi đi qua nhiệt độ nung phù hợp, sắc lam mới hiện rõ dưới lớp men trong. Đó cũng là lúc người thợ biết sản phẩm có giữ được ý đồ ban đầu hay không. Một nét quá dày có thể trở nên nặng, một vùng men không đều có thể làm thay đổi cả bố cục.
 
-Lô `BX-ML-202611` được ghi lại từng công đoạn để người xem hiểu rằng một chiếc bình không chỉ được tạo nên ở khoảnh khắc cuối cùng. Từ đất, dáng, nét vẽ đến lửa nung, mỗi bước đều để lại một phần câu chuyện. Vì được vẽ tay, những sản phẩm độc bản trong lô có thể gần nhau về chủ đề nhưng không bao giờ hoàn toàn giống nhau.
+Lô `BT-2026-0001` được ghi lại từng công đoạn để người xem hiểu rằng một chiếc bình không chỉ được tạo nên ở khoảnh khắc cuối cùng. Từ đất, dáng, nét vẽ đến lửa nung, mỗi bước đều để lại một phần câu chuyện. Vì được vẽ tay, những sản phẩm độc bản trong lô có thể gần nhau về chủ đề nhưng không bao giờ hoàn toàn giống nhau.
 
 > Bài viết và nhân vật là dữ liệu hư cấu phục vụ demo vCraft.
 
@@ -163,7 +165,7 @@ Người thợ đặt khối đất vào giữa bàn xoay. Công đoạn đầu 
 
 Sau khi rời bàn xoay, sản phẩm chưa thể vẽ hoặc tráng men ngay. Gốm mộc phải được hong khô từ từ, rồi sửa chân và làm nhẵn những vị trí nối. Với ấm trà, vòi, quai và nắp được tạo riêng, sau đó gắn lại khi độ ẩm của các bộ phận tương đối đồng đều. Chỉ một sai lệch nhỏ ở nắp ấm cũng có thể khiến cả bộ không đạt yêu cầu.
 
-Buổi chiều, các sản phẩm đủ khô được chuyển sang khu trang trí. Một số chiếc thuộc lô `BX-TR-202610` được vẽ trúc lam; số khác giữ nền men rạn đơn giản. Mỗi mốc đều được chụp ảnh và ghi ngày trước khi chuyển sang công đoạn tiếp theo.
+Buổi chiều, các sản phẩm đủ khô được chuyển sang khu trang trí. Một số chiếc thuộc lô `BT-2026-0002` được vẽ trúc lam; số khác giữ nền men rạn đơn giản. Mỗi mốc đều được chụp ảnh và ghi ngày trước khi chuyển sang công đoạn tiếp theo.
 
 Nhật ký sản xuất không làm đôi tay người thợ bớt thủ công. Nó giúp người mua nhìn thấy thời gian, sự kiên nhẫn và trách nhiệm nằm phía sau một sản phẩm tưởng như rất quen thuộc. Khi quét QR, khách không chỉ thấy chiếc ấm đã hoàn thiện mà còn thấy hành trình của đất qua từng ngày trong xưởng.
 
@@ -223,24 +225,25 @@ Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: v
 
 | Tên | Danh mục | Giá (VNĐ) | Độc bản? | Mô tả | Lô |
 | --- | --- | ---: | --- | --- | --- |
-| Cốc logo Dáng Trụ | Cốc | 95.000 | Không | Cốc trắng tối giản, nhận in logo | OL-LOGO-202611 |
-| Cốc Quai Vuông | Cốc | 110.000 | Không | Cốc quà tặng có quai vuông | OL-LOGO-202611 |
-| Cốc Men Xanh Rêu | Cốc | 125.000 | Không | Cốc men mờ, logo một màu | OL-LOGO-202611 |
-| Cốc Espresso Mini | Cốc | 75.000 | Không | Cốc nhỏ dùng cho bộ quà tặng | OL-LOGO-202611 |
-| Bình nước Office | Bình lọ | 320.000 | Không | Bình có nắp, thiết kế cho văn phòng | OL-LOGO-202611 |
-| Bộ trà Doanh Nghiệp | Ấm chén | 1.450.000 | Không | Một ấm, sáu chén và hộp quà | OL-GIFT-202610 |
-| Bộ quà Tri Ân | Quà tặng | 890.000 | Không | Hai cốc, khay và hộp giấy | OL-GIFT-202610 |
-| Hộp trà Logo Nổi | Quà tặng | 540.000 | Không | Hộp gốm nắp kín, logo dập nổi | OL-GIFT-202610 |
-| Đĩa lưu niệm Kỷ niệm | Quà tặng | 380.000 | Không | Đĩa trưng bày in thông điệp | OL-GIFT-202610 |
-| Chậu cây Mini Office | Đồ trang trí | 160.000 | Không | Chậu nhỏ cho bàn làm việc | OL-GIFT-202610 |
+| Cốc logo Dáng Trụ | Cốc | 95.000 | Không | Cốc trắng tối giản, nhận in logo | BT-2026-0003 |
+| Cốc Quai Vuông | Cốc | 110.000 | Không | Cốc quà tặng có quai vuông | BT-2026-0003 |
+| Cốc Men Xanh Rêu | Cốc | 125.000 | Không | Cốc men mờ, logo một màu | BT-2026-0003 |
+| Cốc Espresso Mini | Cốc | 75.000 | Không | Cốc nhỏ dùng cho bộ quà tặng | BT-2026-0003 |
+| Bình nước Office | Bình lọ | 320.000 | Không | Bình có nắp, thiết kế cho văn phòng | BT-2026-0003 |
+| Bộ trà Doanh Nghiệp | Ấm chén | 1.450.000 | Không | Một ấm, sáu chén và hộp quà | BT-2026-0004 |
+| Bộ quà Tri Ân | Quà tặng | 890.000 | Không | Hai cốc, khay và hộp giấy | BT-2026-0004 |
+| Hộp trà Logo Nổi | Quà tặng | 540.000 | Không | Hộp gốm nắp kín, logo dập nổi | BT-2026-0004 |
+| Đĩa lưu niệm Kỷ niệm | Quà tặng | 380.000 | Không | Đĩa trưng bày in thông điệp | BT-2026-0004 |
+| Chậu cây Mini Office | Đồ trang trí | 160.000 | Không | Chậu nhỏ cho bàn làm việc | BT-2026-0004 |
 
 ### 3.6. Lô sản xuất
 
-#### Lô OL-LOGO-202611 – Cốc logo tháng 11/2026
+#### Lô BT-2026-0003 – Cốc logo tháng 11/2026
 
-- QR token mẫu: `ol-logo-202611-demo`
+- Mã: `BT-2026-0003`
+- QR token mẫu: `ollogo2611`
 - Mục tiêu demo: sản xuất thử 500 cốc trước khi nhận một phần đơn 5.000 cốc.
-- Nguyên liệu: `NL-OL-202610`
+- Nguyên liệu: `NL-2026-0004`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh |
 | ---: | --- | --- | --- | --- |
@@ -252,10 +255,11 @@ Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: v
 | 6 | Phủ men và nung | 12/11/2026 | Phủ men, nung hoàn thiện | `ong-ly-nung-men.jpg` |
 | 7 | Kiểm tra, đóng gói | 15/11/2026 | Kiểm tra màu, quai, logo và đóng thùng | `ong-ly-dong-goi.jpg` |
 
-#### Lô OL-GIFT-202610 – Bộ quà doanh nghiệp
+#### Lô BT-2026-0004 – Bộ quà doanh nghiệp
 
-- QR token mẫu: `ol-gift-202610-demo`
-- Nguyên liệu: `NL-OL-202609`
+- Mã: `BT-2026-0004`
+- QR token mẫu: `olgift2610`
+- Nguyên liệu: `NL-2026-0003`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh |
 | ---: | --- | --- | --- | --- |
@@ -270,8 +274,8 @@ Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: v
 
 | Mã | Loại | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | QR token |
 | --- | --- | --- | --- | --- | --- |
-| NL-OL-202609 | Đất sét phối liệu cho quà tặng | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 25/09/2026 | `nl-ol-202609-demo` |
-| NL-OL-202610 | Đất sét trắng cho cốc in logo | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 27/10/2026 | `nl-ol-202610-demo` |
+| NL-2026-0003 | Đất sét phối liệu cho quà tặng | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 25/09/2026 | `nlol202609` |
+| NL-2026-0004 | Đất sét trắng cho cốc in logo | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 27/10/2026 | `nlol202610` |
 
 ### 3.8. Bài kể chuyện
 

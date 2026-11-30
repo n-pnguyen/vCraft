@@ -30,7 +30,7 @@ class ProductionLotFactory extends Factory
         return [
             // Mặc định lấy hộ có sẵn; nên truyền ->for($workshop)
             'workshop_id' => fn () => Workshop::query()->inRandomOrder()->value('id'),
-            'code' => fake()->unique()->numerify('BT-2026-####'),
+            'code' => fn () => self::nextCode(),
             'name' => Str::ucfirst("lô {$item} {$glaze} tháng {$started->month}"),
             'story' => "Lô {$item} {$glaze} làm thủ công tại xưởng, ghi nhật ký từng công đoạn từ chọn đất đến nung.",
             'quantity' => fake()->numberBetween(20, 500),
@@ -42,6 +42,15 @@ class ProductionLotFactory extends Factory
             'qr_token' => Str::random(10),
             'hidden_by_admin' => false,
         ];
+    }
+
+    // Mã tuần tự BT-2026-0005 trở đi; 0001–0004 dành cho lô thật của 2 hộ chính (docs/08 mục 2.6)
+    private static function nextCode(): string
+    {
+        $last = ProductionLot::where('code', 'like', 'BT-2026-%')->max('code');
+        $number = max(4, $last ? (int) substr($last, -4) : 0) + 1;
+
+        return sprintf('BT-2026-%04d', $number);
     }
 
     public function completed(): static

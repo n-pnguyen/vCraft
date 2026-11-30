@@ -608,7 +608,7 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 | WorkshopSeeder | 10 hộ | 2 hộ chính nội dung thật (Mục 6.6), 8 hộ phụ; tọa độ trong làng; 6 hộ mở cửa |
 | CategorySeeder | 7 |  |
 | LotSeeder | 20 lô, \~120 mốc, 10 lô nguyên liệu | 2 lô của hộ chính có ảnh thật từng mốc |
-| ProductSeeder | **300** (factory) | chứng minh T09; ảnh mẫu dùng chung đã resize sẵn |
+| ProductSeeder | **300** (factory) | chứng minh T09; ảnh mẫu dùng chung đã resize sẵn; ≥ 100 sản phẩm danh mục Bình lọ để TC27 bấm "Xem thêm" 3 lần (cần > 72) |
 | QuoteSeeder | 4 yêu cầu | 1 `draft`, 1 `bidding` có 3 chào giá, 1 `in_production`, 1 `delivered` |
 | NewsSeeder | 12 tin | đủ 4 chuyên mục |
 | PostSeeder | 6 bài |  |
@@ -1565,8 +1565,8 @@ Kiểm thử thủ công theo ca là đủ cho mức cơ bản. Người kiểm 
 | TC14 | 8.2.2 | Nghệ nhân Bà Xoan mở URL sửa sản phẩm của Ông Lý | 403, có dòng `forbidden_access` trong nhật ký |  |
 | TC15 | B03, T03 | Người mua tạo yêu cầu chung "Quà tặng in logo" 5.000 cốc → Gửi | Trạng thái Sent; các hộ có danh mục này thấy trong hộp thư, hộ khác không thấy |  |
 | TC16 | T04 | Sau khi gửi, người mua gọi PUT sửa yêu cầu bằng Thunder Client | Bị từ chối |  |
-| TC17 | A03 | 3 hộ chào giá (mỗi hộ nhận 2.000 chiếc, giá và ngày khác nhau) | Trạng thái Bidding; bảng so sánh tự hiện chào giá mới trong 15 giây |  |
-| TC18 | G06, B05 | Phân bổ 3.000 + 2.000, bấm Chốt | 2 chào giá accepted, 1 rejected; trạng thái Accepted |  |
+| TC17 | A03 | 3 hộ chào giá cho yêu cầu 5.000 cốc: Ông Lý nhận 3.000, 2 hộ còn lại mỗi hộ nhận 2.000 (giá và ngày khác nhau) | Trạng thái Bidding; bảng so sánh tự hiện chào giá mới trong 15 giây |  |
+| TC18 | G06, B05 | Phân bổ 3.000 cho Ông Lý + 2.000 cho 1 hộ khác (mỗi phần ≤ số lượng hộ đó chào), bấm Chốt | 2 chào giá accepted, 1 rejected; trạng thái Accepted |  |
 | TC19 | T04 | Phân bổ tổng 4.000 | Nút Chốt bị khóa; gọi API thẳng thì 422 |  |
 | TC20 | T04 | Mở 2 tab, cùng bấm Chốt | 1 tab thành công, tab kia nhận 409 |  |
 | TC21 | T04 | Hộ sửa chào giá sau khi đã chốt | 409 "Yêu cầu đã chốt" |  |
@@ -1575,7 +1575,7 @@ Kiểm thử thủ công theo ca là đủ cho mức cơ bản. Người kiểm 
 | TC24 | C05 | Admin mời thêm 1 hộ vào yêu cầu đang Bidding | Hộ đó thấy yêu cầu và chào giá được |  |
 | TC25 | C02, C03 | Admin đăng tin "Lịch cắt điện" và tin "Xúc tiến" nổi bật | Tin hiện đúng chuyên mục; tin nổi bật lên trang chủ |  |
 | TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom |  |
-| TC27 | B01, B08, T09 | Lọc "Bình lọ" + giá + "Xem thêm" 3 lần; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ |  |
+| TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ |  |
 | TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm |  |
 | TC29 | 8.2.3 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai |  |
 | TC30 | 7.2 | Chạy `php tools/import_workshops.php tools/data/workshops.csv` với 1 dòng lỗi | Không hộ nào được thêm (rollback) |  |

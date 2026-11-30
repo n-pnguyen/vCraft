@@ -281,7 +281,7 @@ Hiển thị dòng thời gian trạng thái cho người mua.
 | WorkshopSeeder | 10 hộ | 2 hộ chính nội dung thật (Mục 6.6), 8 hộ phụ; tọa độ trong làng; 6 hộ mở cửa |
 | CategorySeeder | 7 | |
 | LotSeeder | 20 lô, ~120 mốc, 10 lô nguyên liệu | 2 lô của hộ chính có ảnh thật từng mốc |
-| ProductSeeder | 300 (factory) | chứng minh T09; ảnh mẫu dùng chung đã resize sẵn |
+| ProductSeeder | 300 (factory) | chứng minh T09; ảnh mẫu dùng chung đã resize sẵn; ≥ 100 sản phẩm danh mục Bình lọ để TC27 bấm "Xem thêm" 3 lần (cần > 72) |
 | QuoteSeeder | 4 yêu cầu | 1 `draft`, 1 `bidding` có 3 chào giá, 1 `in_production`, 1 `delivered` |
 | NewsSeeder | 12 tin | đủ 4 chuyên mục |
 | PostSeeder | 6 bài | |
