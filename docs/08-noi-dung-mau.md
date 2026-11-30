@@ -1,0 +1,364 @@
+# Nội dung mẫu vCraft
+
+> Nội dung dùng cho seeder và demo. Thông tin lịch sử, hình ảnh phải ghi rõ nguồn; không tự bịa sự kiện.
+
+## 1. Làng gốm Bát Tràng
+
+### 1.1. Giới thiệu làng
+
+Làng gốm Bát Tràng nằm bên sông Hồng, thuộc khu vực Gia Lâm, Hà Nội và là một trong những trung tâm gốm truyền thống nổi tiếng của Việt Nam. Theo Cơ sở dữ liệu ngành Du lịch Việt Nam, làng được hình thành từ thời Lý, gắn với việc các dòng họ làm gốm từ Bồ Bát di cư về vùng Thăng Long, tìm thấy nguồn đất sét trắng phù hợp rồi lập lò sản xuất. Qua nhiều thế kỷ, người Bát Tràng phát triển nhiều dòng gốm như men ngọc, men nâu, hoa lam và men rạn. Sản phẩm không chỉ phục vụ sinh hoạt, thờ cúng và trang trí trong nước mà từng được giao thương tới nhiều thị trường ở châu Á và châu Âu. Ngày nay, Bát Tràng vừa duy trì hoạt động sản xuất, vừa phát triển du lịch trải nghiệm: tham quan xưởng, xem nghệ nhân tạo hình, tự vuốt hoặc vẽ gốm và tìm hiểu quy trình từ đất sét đến thành phẩm. vCraft tái hiện không gian này dưới dạng triển lãm số, kết nối câu chuyện của từng hộ với sản phẩm và nhật ký sản xuất.
+
+Nguồn: S01, S02, S03.
+
+### 1.2. Ông tổ nghề và truyền thuyết
+
+Câu chuyện về tổ nghề Bát Tràng có nhiều dị bản và cần được giới thiệu như truyền thuyết, không phải một kết luận lịch sử duy nhất. Tư liệu du lịch quốc gia kể rằng năm dòng họ Trần, Vương, Nguyễn, Lê và Phạm từ Bồ Bát đã đến vùng Bạch Thổ, kết hợp với họ Nguyễn tại địa phương để mở lò. Một tài liệu được hệ thống thư viện văn hóa Hà Nội giới thiệu lại ghi chuyện Nguyễn Minh Tràng dẫn những người thợ gốm ra Bắc lập nghiệp; sau khi mất, ông được dân làng tôn làm tổ nghề và lập miếu thờ. Các tư liệu về hội làng lại nhấn mạnh cộng đồng nhiều dòng họ và hệ thống Thành hoàng. Vì vậy, vCraft trình bày đây là ký ức dân gian về những người khai nghề, đồng thời ghi rõ mỗi dị bản và nguồn tham khảo để tránh biến truyền thuyết thành sự kiện đã được xác quyết.
+
+Nguồn: S01, S04, S05.
+
+### 1.3. Tọa độ và đường bao làng
+
+- Tọa độ tâm tham chiếu WGS84: `20.9765, 105.9139`.
+- Nguồn tọa độ: Kho dữ liệu Văn hóa số Quốc gia (S03).
+- Đường bao dưới đây chỉ dùng để minh họa khu làng trên bản đồ vCraft, không phải ranh giới hành chính hoặc dữ liệu địa chính.
+- Khi triển khai bản đồ, nhóm cần mở OpenStreetMap, kiểm tra trực quan và điều chỉnh các điểm nếu cần.
+
+| STT | Vĩ độ | Kinh độ |
+| ---: | ---: | ---: |
+| 1 | 20.9822 | 105.9092 |
+| 2 | 20.9826 | 105.9148 |
+| 3 | 20.9796 | 105.9182 |
+| 4 | 20.9743 | 105.9180 |
+| 5 | 20.9709 | 105.9154 |
+| 6 | 20.9707 | 105.9105 |
+| 7 | 20.9740 | 105.9078 |
+| 8 | 20.9790 | 105.9079 |
+
+## 2. Lò gốm cổ Bà Xoan
+
+> **Dữ liệu hư cấu phục vụ demo:** Bà Xoan, địa chỉ, lịch sử gia đình, sản phẩm, chứng nhận và các lô dưới đây do nhóm xây dựng. Không được giới thiệu đây là một hộ hoặc cá nhân có thật. Ảnh Wikimedia chỉ minh họa không gian và quy trình chung tại Bát Tràng, không phải ảnh của hộ Bà Xoan.
+
+### 2.1. Thông tin chung
+
+- Tên hộ: Lò gốm cổ Bà Xoan
+- Slug: `lo-gom-co-ba-xoan`
+- Chủ hộ demo: Nguyễn Thị Xoan
+- Năm bắt đầu theo câu chuyện demo: 1968
+- Số đời làm nghề: 4
+- Địa chỉ demo: Ngõ Gốm Xưa, khu làng cổ Bát Tràng, Hà Nội
+- Tọa độ demo: `20.9769, 105.9134`
+- Giờ mở cửa: 08:00–17:30, từ thứ Hai đến Chủ nhật
+- Mở cửa đón khách: Có
+- Hoạt động: tham quan xưởng, xem vẽ men lam, trải nghiệm vuốt và trang trí gốm
+- Giá trải nghiệm demo: 120.000 VNĐ/người, bao gồm một sản phẩm nhỏ
+- Danh mục chính: bình lọ, ấm chén, đồ trang trí, sản phẩm độc bản
+- Phong cách: truyền thống, men lam vẽ tay, sản xuất số lượng nhỏ
+
+### 2.2. Lịch sử gia đình
+
+Theo câu chuyện hư cấu dùng trong bản demo, lò gốm Bà Xoan bắt đầu từ năm 1968 với một gian xưởng nhỏ của cụ Nguyễn Văn Thức. Cụ chuyên làm bát, chóe và bình men lam phục vụ các gia đình quanh vùng. Thay vì dùng mẫu in hàng loạt, cụ giữ cách phác họa trực tiếp lên thân gốm, vì vậy mỗi sản phẩm có một nét cọ khác nhau.
+
+Đến đời thứ hai, gia đình mở rộng xưởng và chuyển dần từ lò nung thủ công sang thiết bị kiểm soát nhiệt ổn định hơn. Bà Xoan thuộc đời thứ ba, tiếp nhận xưởng vào năm 1998. Bà lựa chọn duy trì quy mô nhỏ, tập trung vào bình lọ, ấm chén và sản phẩm đặt riêng. Các họa tiết chủ đạo gồm sen, cá chép, mây và hoa cúc, sử dụng sắc lam trên nền men trắng.
+
+Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản xuất và đón khách trải nghiệm. Mỗi lô gốm được lưu nguồn nguyên liệu, các mốc nhào đất, tạo hình, phơi, vẽ, tráng men và nung. QR trên sản phẩm giúp khách xem lại hành trình này. Câu chuyện Bà Xoan được xây dựng để minh họa cách một hộ truyền thống có thể bảo tồn kỹ thuật thủ công đồng thời ứng dụng truy xuất số.
+
+### 2.3. Ảnh xưởng minh họa
+
+| Tệp dự kiến | Mô tả sử dụng trong demo | Nguồn | Giấy phép |
+| --- | --- | --- | --- |
+| `ba-xoan-dat-set.jpg` | Đất sét chuẩn bị cho sản xuất | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_clay.jpg | CC BY-SA 2.0, Charles Haynes |
+| `ba-xoan-khuon-lon.jpg` | Khuôn tạo hình sản phẩm kích thước lớn | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_big_molds.jpg | CC BY-SA 2.0, Charles Haynes |
+| `ba-xoan-tao-hinh.jpg` | Sản phẩm vừa tháo khuôn | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_molded_ware.jpg | CC BY-SA 2.0, Charles Haynes |
+| `ba-xoan-xuong.jpg` | Không gian xưởng gốm minh họa | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_studio.jpg | CC BY-SA 2.0, Charles Haynes |
+| `ba-xoan-tia-gom.jpg` | Công đoạn sửa và tỉa dáng bình | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_vase_trimming.jpg | CC BY-SA 2.0, Charles Haynes |
+| `ba-xoan-tuong-lo.jpg` | Dấu tích khu lò và tường than | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_t%C6%B0%E1%BB%9Dng_than.JPG | Kiểm tra giấy phép tại trang tệp trước khi dùng |
+| `ba-xoan-ngo-lang.jpg` | Ngõ nhỏ trong làng gốm | https://commons.wikimedia.org/wiki/File:Mallar%C4%9Da_strateto_en_ceramikista_vila%C4%9Do_B%C3%A1t_Tr%C3%A0ng_(Vjetnamio)_01.jpg | CC BY-SA 4.0, RG72 |
+| `ba-xoan-trung-bay.jpg` | Không gian trưng bày sản phẩm | https://commons.wikimedia.org/wiki/File:Nguy%E1%BB%85n_Th%E1%BA%AFng_Studio,_B%C3%A1t_Tr%C3%A0ng_(2018).jpg | CC BY-SA 4.0, Donald Trung |
+
+### 2.4. Chứng nhận demo
+
+| Tên | Nơi cấp | Ngày cấp | Tệp |
+| --- | --- | --- | --- |
+| Phiếu kiểm tra chất lượng lô men lam – bản demo | Bộ phận kiểm tra nội bộ Lò gốm Bà Xoan | 15/11/2026 | `chung-nhan-chat-luong-ba-xoan-demo.pdf` |
+| Giấy xác nhận hộ tham gia không gian triển lãm vCraft – bản demo | Ban quản lý vCraft giả lập | 20/11/2026 | `xac-nhan-ho-ba-xoan-demo.pdf` |
+
+> Hai tệp phải có watermark “DỮ LIỆU DEMO – KHÔNG CÓ GIÁ TRỊ PHÁP LÝ”.
+
+### 2.5. Sản phẩm
+
+| Tên | Danh mục | Giá (VNĐ) | Độc bản? | Mô tả | Lô |
+| --- | --- | ---: | --- | --- | --- |
+| Bình men lam Liên Ngư | Bình lọ | 1.850.000 | Có | Bình vẽ sen và cá chép bằng nét lam thủ công | BX-ML-202611 |
+| Bình dáng tỏi Mây Lam | Bình lọ | 1.450.000 | Có | Dáng cổ cao, họa tiết mây cuộn | BX-ML-202611 |
+| Lọ hoa Sen Sớm | Bình lọ | 980.000 | Không | Lọ hoa men trắng, sen lam hai mặt | BX-ML-202611 |
+| Chóe Phúc Thọ | Đồ trang trí | 2.400.000 | Có | Chóe nắp nổi, chữ Phúc Thọ viết tay | BX-ML-202611 |
+| Đĩa cảnh Cá Chép | Đồ trang trí | 750.000 | Có | Đĩa treo tường đường kính 32 cm | BX-ML-202611 |
+| Bộ trà Trúc Lam | Ấm chén | 1.200.000 | Không | Một ấm, sáu chén, họa tiết trúc | BX-TR-202610 |
+| Ấm trà Song Ngư | Ấm chén | 680.000 | Không | Ấm men trắng, hai cá lam đối xứng | BX-TR-202610 |
+| Cốc trà Hoa Cúc | Ấm chén | 180.000 | Không | Cốc nhỏ vẽ cúc dây | BX-TR-202610 |
+| Bát trà Men Rạn | Ấm chén | 220.000 | Không | Bát trà men rạn màu ngà | BX-TR-202610 |
+| Hộp trà Hương Đồng | Đồ gia dụng | 520.000 | Không | Hộp gốm có nắp kín, trang trí đồng lúa | BX-TR-202610 |
+
+### 2.6. Lô sản xuất và các mốc
+
+#### Lô BX-ML-202611 – Bình men lam tháng 11/2026
+
+- Mã: `BX-ML-202611`
+- QR token mẫu: `bx-ml-202611-demo`
+- Câu chuyện: lô bình lọ vẽ tay, số lượng nhỏ, tập trung họa tiết sen và cá chép.
+- Nguyên liệu liên kết: `NL-DST-202610`
+
+| Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh minh họa |
+| ---: | --- | --- | --- | --- |
+| 1 | Chọn và lọc đất | 01/11/2026 | Loại bỏ sạn, phối trộn đất sét trắng | `ba-xoan-dat-set.jpg` |
+| 2 | Nhào đất | 02/11/2026 | Nhào kỹ để đất đồng nhất, giảm bọt khí | `ba-xoan-nhao-dat.jpg` |
+| 3 | Tạo hình | 04/11/2026 | Vuốt và chỉnh dáng từng bình | `ba-xoan-tao-hinh.jpg` |
+| 4 | Phơi mộc | 06/11/2026 | Phơi chậm trong khu vực thoáng, tránh nứt | `ba-xoan-phoi-moc.jpg` |
+| 5 | Vẽ men lam | 09/11/2026 | Vẽ sen, cá chép và mây bằng bút lông | `ba-xoan-ve-men-lam.jpg` |
+| 6 | Tráng men | 11/11/2026 | Phủ men trong và làm sạch chân đế | `ba-xoan-trang-men.jpg` |
+| 7 | Nung và kiểm tra | 14/11/2026 | Nung, làm nguội, phân loại thành phẩm | `ba-xoan-thanh-pham.jpg` |
+
+#### Lô BX-TR-202610 – Bộ trà Trúc Lam
+
+- Mã: `BX-TR-202610`
+- QR token mẫu: `bx-tr-202610-demo`
+- Câu chuyện: lô ấm chén gia dụng lấy cảm hứng từ bụi trúc ven làng.
+- Nguyên liệu liên kết: `NL-DST-202609`
+
+| Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh minh họa |
+| ---: | --- | --- | --- | --- |
+| 1 | Chuẩn bị đất | 05/10/2026 | Lọc và ủ đất trước khi tạo hình | `ba-xoan-dat-set.jpg` |
+| 2 | Tạo ấm và chén | 07/10/2026 | Tạo từng bộ phận, gắn quai và vòi ấm | `ba-xoan-tao-hinh.jpg` |
+| 3 | Sửa mộc | 09/10/2026 | Tỉa chân, kiểm tra độ cân của nắp | `ba-xoan-tia-gom.jpg` |
+| 4 | Vẽ họa tiết | 12/10/2026 | Vẽ thân trúc và lá trúc bằng màu lam | `ba-xoan-ve-truc.jpg` |
+| 5 | Tráng men | 14/10/2026 | Tráng men trắng trong | `ba-xoan-trang-men.jpg` |
+| 6 | Nung và hoàn thiện | 17/10/2026 | Nung, kiểm tra nắp ấm và đóng bộ | `ba-xoan-bo-tra.jpg` |
+
+### 2.7. Lô nguyên liệu
+
+| Mã | Loại | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | QR token |
+| --- | --- | --- | --- | --- | --- |
+| NL-DST-202609 | Đất sét trắng đã lọc | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 28/09/2026 | `nl-dst-202609-demo` |
+| NL-DST-202610 | Đất sét trắng và cao lanh phối trộn | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 26/10/2026 | `nl-dst-202610-demo` |
+
+### 2.8. Bài kể chuyện
+
+#### Bài 1: Nét lam không lặp lại
+
+Có những buổi sáng, trước khi xưởng mở cửa, bà Xoan thường đặt vài chiếc bình mộc lên bàn rồi đứng nhìn rất lâu. Bề mặt gốm lúc ấy chưa có màu sắc, chỉ mang sắc đất nhạt và những dấu tay còn sót lại từ công đoạn tạo hình. Với bà, đó không phải một khoảng trống cần lấp đầy thật nhanh, mà là nơi người thợ phải lắng nghe dáng bình trước khi đặt nét cọ đầu tiên.
+
+Màu lam được chuẩn bị thành nhiều độ đậm nhạt. Nét chính phải đủ chắc để giữ hình, còn nét phụ cần nhẹ để tạo khoảng thở. Trên cùng một họa tiết sen, có chiếc bình mang cánh hoa mở rộng, có chiếc chỉ giữ một nụ nhỏ bên mép nước. Cá chép cũng không bao giờ có dáng bơi giống hệt nhau. Bà không dùng bản in để sao chép hoàn toàn, bởi sự khác biệt nhỏ giữa từng nét cọ chính là dấu vết của bàn tay người làm.
+
+Khi nét vẽ hoàn thành, màu lam trông còn xám và khô. Chỉ sau khi phủ men rồi đi qua nhiệt độ nung phù hợp, sắc lam mới hiện rõ dưới lớp men trong. Đó cũng là lúc người thợ biết sản phẩm có giữ được ý đồ ban đầu hay không. Một nét quá dày có thể trở nên nặng, một vùng men không đều có thể làm thay đổi cả bố cục.
+
+Lô `BX-ML-202611` được ghi lại từng công đoạn để người xem hiểu rằng một chiếc bình không chỉ được tạo nên ở khoảnh khắc cuối cùng. Từ đất, dáng, nét vẽ đến lửa nung, mỗi bước đều để lại một phần câu chuyện. Vì được vẽ tay, những sản phẩm độc bản trong lô có thể gần nhau về chủ đề nhưng không bao giờ hoàn toàn giống nhau.
+
+> Bài viết và nhân vật là dữ liệu hư cấu phục vụ demo vCraft.
+
+#### Bài 2: Một ngày bên bàn xoay
+
+Ngày làm việc trong câu chuyện của lò Bà Xoan bắt đầu từ lúc ánh sáng vừa đủ rõ để nhìn bề mặt đất. Đất đã được lọc và ủ từ trước được cắt thành từng phần, sau đó nhào lại để khối đất đồng nhất và hạn chế bọt khí. Nếu đất quá khô, thành sản phẩm dễ nứt; nếu quá mềm, dáng vừa dựng lên có thể nhanh chóng sụp xuống.
+
+Người thợ đặt khối đất vào giữa bàn xoay. Công đoạn đầu tiên không phải tạo dáng mà là đưa đất về đúng tâm. Hai bàn tay giữ chắc, bàn xoay chuyển đều, khối đất dần đứng ổn định. Từ đó, ngón tay mở lòng sản phẩm, nâng thành và điều chỉnh độ dày. Một chiếc cốc nhỏ có thể thành hình nhanh, nhưng bình cổ cao cần nhiều lần nâng đất và nghỉ tay để giữ dáng cân đối.
+
+Sau khi rời bàn xoay, sản phẩm chưa thể vẽ hoặc tráng men ngay. Gốm mộc phải được hong khô từ từ, rồi sửa chân và làm nhẵn những vị trí nối. Với ấm trà, vòi, quai và nắp được tạo riêng, sau đó gắn lại khi độ ẩm của các bộ phận tương đối đồng đều. Chỉ một sai lệch nhỏ ở nắp ấm cũng có thể khiến cả bộ không đạt yêu cầu.
+
+Buổi chiều, các sản phẩm đủ khô được chuyển sang khu trang trí. Một số chiếc thuộc lô `BX-TR-202610` được vẽ trúc lam; số khác giữ nền men rạn đơn giản. Mỗi mốc đều được chụp ảnh và ghi ngày trước khi chuyển sang công đoạn tiếp theo.
+
+Nhật ký sản xuất không làm đôi tay người thợ bớt thủ công. Nó giúp người mua nhìn thấy thời gian, sự kiên nhẫn và trách nhiệm nằm phía sau một sản phẩm tưởng như rất quen thuộc. Khi quét QR, khách không chỉ thấy chiếc ấm đã hoàn thiện mà còn thấy hành trình của đất qua từng ngày trong xưởng.
+
+> Bài viết và nhân vật là dữ liệu hư cấu phục vụ demo vCraft.
+## 3. Xưởng gốm Ông Lý
+
+> **Dữ liệu hư cấu phục vụ demo:** Ông Lý, xưởng, địa chỉ, sản phẩm, chứng nhận và các lô bên dưới không đại diện cho cơ sở có thật. Ảnh Wikimedia chỉ minh họa hoạt động gốm tại Bát Tràng.
+
+### 3.1. Thông tin chung
+
+- Tên hộ: Xưởng gốm Ông Lý
+- Slug: `xuong-gom-ong-ly`
+- Chủ hộ demo: Trần Văn Lý
+- Năm bắt đầu theo câu chuyện demo: 2016
+- Địa chỉ demo: Khu sản xuất mới Bát Tràng, Hà Nội
+- Tọa độ demo: `20.9758, 105.9147`
+- Giờ mở cửa: 08:00–18:00, thứ Hai đến thứ Bảy
+- Mở cửa đón khách: Có, cần đặt lịch với đoàn trên 10 người
+- Hoạt động: tham quan dây chuyền, thiết kế cốc theo logo, xem in thử
+- Giá trải nghiệm demo: 150.000 VNĐ/người
+- Danh mục chính: cốc, bộ quà tặng, ấm chén doanh nghiệp, đơn hàng số lượng lớn
+- Phong cách: hiện đại, tối giản, có khả năng cá nhân hóa và nhận đơn sỉ
+
+### 3.2. Câu chuyện xưởng
+
+Theo câu chuyện demo, ông Lý lớn lên trong gia đình có người làm gốm nhưng lựa chọn mở xưởng riêng vào năm 2016. Thay vì tập trung vào sản phẩm độc bản, xưởng hướng đến quà tặng doanh nghiệp và những đơn hàng cần chất lượng đồng đều. Sản phẩm chủ lực là cốc, bình nước, bộ trà và hộp quà có thể in logo hoặc thông điệp riêng.
+
+Xưởng chia quy trình thành các công đoạn rõ ràng: duyệt mẫu, chuẩn bị nguyên liệu, tạo hình, nung sơ bộ, trang trí, phủ men, nung hoàn thiện và kiểm tra. Mỗi đơn hàng có mẫu chuẩn để đối chiếu màu sắc, kích thước và vị trí logo. Các sản phẩm lỗi được tách khỏi lô trước khi đóng gói.
+
+Điểm nhấn trong kịch bản demo là yêu cầu 5.000 cốc in logo của Trường Đại học Công nghệ. Ông Lý không nhận toàn bộ đơn một mình mà chào giá cho một phần số lượng. Hệ thống vCraft cho phép người mua phân bổ phần còn lại cho các hộ phù hợp khác, đồng thời liên kết sản phẩm hoàn thành với lô và nhật ký sản xuất.
+
+Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: vẫn dựa trên nghề gốm nhưng tăng khả năng chuẩn hóa, phối hợp nhiều hộ và truy xuất tiến độ bằng dữ liệu số.
+
+### 3.3. Ảnh xưởng minh họa
+
+| Tệp dự kiến | Mô tả | Nguồn | Giấy phép |
+| --- | --- | --- | --- |
+| `ong-ly-van-chuyen.jpg` | Vận chuyển sản phẩm gốm | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village1.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-tao-hinh.jpg` | Thợ tạo hình thủ công | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village10.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-cong-doan-11.jpg` | Công đoạn sản xuất minh họa | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village11.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-cong-doan-12.jpg` | Chuẩn bị sản phẩm trước nung | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village12.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-cong-doan-13.jpg` | Kiểm tra sản phẩm | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village13.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-cong-doan-14.jpg` | Sản phẩm trong xưởng | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village14.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-cong-doan-15.jpg` | Hoàn thiện gốm | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village15.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ong-ly-cong-doan-16.jpg` | Thành phẩm minh họa | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village16.jpg | CC BY-SA 4.0, Steven C. Price |
+
+### 3.4. Chứng nhận demo
+
+| Tên | Nơi cấp | Ngày cấp | Tệp |
+| --- | --- | --- | --- |
+| Phiếu kiểm tra mẫu cốc quà tặng – bản demo | Bộ phận kiểm tra nội bộ Xưởng Ông Lý | 18/11/2026 | `kiem-tra-mau-coc-ong-ly-demo.pdf` |
+| Xác nhận tham gia mạng lưới hộ sản xuất vCraft – bản demo | Ban quản lý vCraft giả lập | 20/11/2026 | `xac-nhan-ong-ly-demo.pdf` |
+
+> Các tệp phải có watermark “DỮ LIỆU DEMO – KHÔNG CÓ GIÁ TRỊ PHÁP LÝ”.
+
+### 3.5. Sản phẩm
+
+| Tên | Danh mục | Giá (VNĐ) | Độc bản? | Mô tả | Lô |
+| --- | --- | ---: | --- | --- | --- |
+| Cốc logo Dáng Trụ | Cốc | 95.000 | Không | Cốc trắng tối giản, nhận in logo | OL-LOGO-202611 |
+| Cốc Quai Vuông | Cốc | 110.000 | Không | Cốc quà tặng có quai vuông | OL-LOGO-202611 |
+| Cốc Men Xanh Rêu | Cốc | 125.000 | Không | Cốc men mờ, logo một màu | OL-LOGO-202611 |
+| Cốc Espresso Mini | Cốc | 75.000 | Không | Cốc nhỏ dùng cho bộ quà tặng | OL-LOGO-202611 |
+| Bình nước Office | Bình lọ | 320.000 | Không | Bình có nắp, thiết kế cho văn phòng | OL-LOGO-202611 |
+| Bộ trà Doanh Nghiệp | Ấm chén | 1.450.000 | Không | Một ấm, sáu chén và hộp quà | OL-GIFT-202610 |
+| Bộ quà Tri Ân | Quà tặng | 890.000 | Không | Hai cốc, khay và hộp giấy | OL-GIFT-202610 |
+| Hộp trà Logo Nổi | Quà tặng | 540.000 | Không | Hộp gốm nắp kín, logo dập nổi | OL-GIFT-202610 |
+| Đĩa lưu niệm Kỷ niệm | Quà tặng | 380.000 | Không | Đĩa trưng bày in thông điệp | OL-GIFT-202610 |
+| Chậu cây Mini Office | Đồ trang trí | 160.000 | Không | Chậu nhỏ cho bàn làm việc | OL-GIFT-202610 |
+
+### 3.6. Lô sản xuất
+
+#### Lô OL-LOGO-202611 – Cốc logo tháng 11/2026
+
+- QR token mẫu: `ol-logo-202611-demo`
+- Mục tiêu demo: sản xuất thử 500 cốc trước khi nhận một phần đơn 5.000 cốc.
+- Nguyên liệu: `NL-OL-202610`
+
+| Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh |
+| ---: | --- | --- | --- | --- |
+| 1 | Duyệt mẫu | 02/11/2026 | Chốt dáng cốc, màu men và vị trí logo | `ong-ly-duyet-mau.jpg` |
+| 2 | Chuẩn bị nguyên liệu | 03/11/2026 | Kiểm tra đất và phối liệu | `ong-ly-nguyen-lieu.jpg` |
+| 3 | Tạo hình | 05/11/2026 | Tạo thân cốc và gắn quai | `ong-ly-tao-hinh.jpg` |
+| 4 | Nung sơ bộ | 08/11/2026 | Nung mộc và loại sản phẩm biến dạng | `ong-ly-nung-so-bo.jpg` |
+| 5 | Trang trí logo | 10/11/2026 | Căn vị trí logo theo mẫu đã duyệt | `ong-ly-in-logo.jpg` |
+| 6 | Phủ men và nung | 12/11/2026 | Phủ men, nung hoàn thiện | `ong-ly-nung-men.jpg` |
+| 7 | Kiểm tra, đóng gói | 15/11/2026 | Kiểm tra màu, quai, logo và đóng thùng | `ong-ly-dong-goi.jpg` |
+
+#### Lô OL-GIFT-202610 – Bộ quà doanh nghiệp
+
+- QR token mẫu: `ol-gift-202610-demo`
+- Nguyên liệu: `NL-OL-202609`
+
+| Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh |
+| ---: | --- | --- | --- | --- |
+| 1 | Duyệt thiết kế | 03/10/2026 | Chốt bộ hai cốc, khay và hộp | `ong-ly-thiet-ke.jpg` |
+| 2 | Tạo hình | 05/10/2026 | Tạo từng chi tiết của bộ quà | `ong-ly-tao-hinh.jpg` |
+| 3 | Sửa mộc | 08/10/2026 | Làm nhẵn, kiểm tra kích thước | `ong-ly-sua-moc.jpg` |
+| 4 | Trang trí | 10/10/2026 | Thêm logo và thông điệp | `ong-ly-trang-tri.jpg` |
+| 5 | Nung hoàn thiện | 13/10/2026 | Nung men theo mẻ | `ong-ly-nung-men.jpg` |
+| 6 | Ghép bộ, đóng hộp | 16/10/2026 | Ghép sản phẩm đạt chuẩn vào hộp quà | `ong-ly-hop-qua.jpg` |
+
+### 3.7. Lô nguyên liệu
+
+| Mã | Loại | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | QR token |
+| --- | --- | --- | --- | --- | --- |
+| NL-OL-202609 | Đất sét phối liệu cho quà tặng | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 25/09/2026 | `nl-ol-202609-demo` |
+| NL-OL-202610 | Đất sét trắng cho cốc in logo | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 27/10/2026 | `nl-ol-202610-demo` |
+
+### 3.8. Bài kể chuyện
+
+#### Bài 1: Từ một chiếc cốc mẫu đến đơn hàng lớn
+
+Một đơn hàng quà tặng không bắt đầu bằng hàng nghìn sản phẩm mà bắt đầu từ một chiếc cốc mẫu. Trong câu chuyện demo của xưởng Ông Lý, khách hàng gửi logo, màu nhận diện và mục đích sử dụng. Xưởng kiểm tra khả năng thể hiện logo trên bề mặt cong, sau đó đề xuất kích thước, vị trí và màu men phù hợp.
+
+Mẫu đầu tiên được tạo để kiểm tra dáng cốc, độ thoải mái của quai và khả năng giữ màu sau nung. Nếu logo quá gần miệng hoặc đáy, bố cục sẽ mất cân đối. Nếu nét quá nhỏ, chi tiết có thể không còn rõ sau khi phủ men. Khách hàng chỉ xác nhận sản xuất khi mẫu thực tế đạt yêu cầu.
+
+Khi chuyển sang số lượng lớn, mỗi công đoạn cần một chuẩn đối chiếu. Sản phẩm được kiểm tra kích thước, màu men, vị trí logo và khuyết tật bề mặt. Những chiếc không đạt bị tách khỏi lô. Mỗi mẻ nung được ghi ngày và ảnh để xác định sản phẩm thuộc giai đoạn nào.
+
+Với đơn 5.000 cốc trong kịch bản vCraft, xưởng Ông Lý chào nhận một phần thay vì toàn bộ. Các hộ khác có thể nhận phần còn lại. Cách phân bổ này giúp tận dụng năng lực của nhiều xưởng nhưng vẫn giữ số lượng và thời hạn chung. Nhật ký lô và QR tạo ra một đầu mối để người mua kiểm tra hành trình sản xuất.
+
+> Nội dung và nhân vật là dữ liệu hư cấu phục vụ demo.
+
+#### Bài 2: Chuẩn hóa không làm mất dấu tay người thợ
+
+Xưởng hiện đại thường được nhắc tới bằng những từ như quy trình, mẫu chuẩn và kiểm tra chất lượng. Tuy nhiên, trong sản xuất gốm, chuẩn hóa không đồng nghĩa với việc loại bỏ hoàn toàn bàn tay người thợ. Đất vẫn cần được cảm nhận về độ ẩm; quai cốc vẫn cần được gắn và sửa; bề mặt vẫn cần được kiểm tra trước khi phủ men.
+
+Theo câu chuyện demo, xưởng Ông Lý dùng mẫu chuẩn để các sản phẩm trong cùng một đơn hàng không chênh lệch quá lớn. Mẫu quy định kích thước, màu sắc và vị trí logo, nhưng người thợ vẫn xử lý từng sản phẩm ở nhiều công đoạn. Chính vì vậy, kiểm tra giữa các bước quan trọng hơn việc chỉ nhìn thành phẩm cuối cùng.
+
+Nếu một chiếc cốc bị lệch dáng từ lúc tạo hình, việc in logo chính xác cũng không thể làm nó đạt chuẩn. Nếu sản phẩm chưa khô đều, quá trình nung có thể tạo vết nứt. Mỗi mốc trong nhật ký sản xuất giúp xưởng phát hiện vấn đề sớm và giải thích nguyên nhân khi một phần lô không đạt.
+
+vCraft ghi lại cả phần thủ công và phần quản lý. Người xem có thể thấy ảnh của từng giai đoạn, nguồn nguyên liệu, ngày nung và các sản phẩm thuộc cùng lô. Nhờ đó, một đơn hàng số lượng lớn không trở thành một khối dữ liệu vô danh; nó vẫn cho thấy những công đoạn và con người đứng phía sau.
+
+> Nội dung và nhân vật là dữ liệu hư cấu phục vụ demo.
+
+## 4. Các hộ phụ
+
+> Toàn bộ tên hộ và dữ liệu trong bảng là hư cấu phục vụ seed/demo.
+
+| Tên hộ | Slug | Vĩ độ | Kinh độ | Danh mục | Mở cửa? | Ảnh |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| Gốm An Nhiên | `gom-an-nhien` | 20.9781 | 105.9127 | Đồ trang trí | Có | `ho-phu-an-nhien.jpg` |
+| Xưởng Minh Châu | `xuong-minh-chau` | 20.9776 | 105.9152 | Bình lọ | Không | `ho-phu-minh-chau.jpg` |
+| Gốm Mộc Hà | `gom-moc-ha` | 20.9752 | 105.9121 | Ấm chén | Có | `ho-phu-moc-ha.jpg` |
+| Lò gốm Phúc Thành | `lo-gom-phuc-thanh` | 20.9744 | 105.9145 | Đồ thờ | Không | `ho-phu-phuc-thanh.jpg` |
+| Gốm Lam Việt | `gom-lam-viet` | 20.9762 | 105.9161 | Bình lọ, quà tặng | Có | `ho-phu-lam-viet.jpg` |
+| Xưởng Tre Đất | `xuong-tre-dat` | 20.9790 | 105.9140 | Đồ gia dụng | Có | `ho-phu-tre-dat.jpg` |
+| Gốm Hồng Sa | `gom-hong-sa` | 20.9733 | 105.9132 | Chậu cây | Không | `ho-phu-hong-sa.jpg` |
+| Nhà gốm Bình Minh | `nha-gom-binh-minh` | 20.9801 | 105.9157 | Cốc, quà tặng | Có | `ho-phu-binh-minh.jpg` |
+
+## 5. Câu hỏi linh thú
+
+> Các câu hỏi 1–20 dùng kiến thức làng nghề từ nguồn S01–S05. Câu 21–30 dùng yêu cầu nghiệp vụ của dự án.
+
+| # | Câu hỏi | A | B | C | D | Đáp án | Gợi ý 1–4 | Giải thích | Nguồn |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Bát Tràng nổi tiếng với nghề gì? | Dệt lụa | Làm gốm | Đúc đồng | Làm giấy | B | Đất và lửa / Có lò nung / Tạo bát bình / Làm gốm | Bát Tràng là làng nghề gốm truyền thống | S01 |
+| 2 | Làng Bát Tràng nằm bên dòng sông nào? | Sông Hồng | Sông Đà | Sông Mã | Sông Lam | A | Sông lớn ở Hà Nội / Màu phù sa / Chảy qua Thủ đô / Sông Hồng | Làng nằm bên bờ sông Hồng | S05 |
+| 3 | Theo tư liệu du lịch, thợ gốm di cư tới Bát Tràng từ đâu? | Bồ Bát | Vạn Phúc | Đông Hồ | Đồng Kỵ | A | Một làng gốm cổ / Thuộc Ninh Bình / Có chữ Bồ / Bồ Bát | Tư liệu ghi các dòng họ từ Bồ Bát đến lập nghiệp | S01 |
+| 4 | Nguồn nguyên liệu được nhắc tới khi hình thành làng là gì? | Đá vôi | Đất sét trắng | Cát biển | Than đá | B | Dùng tạo hình / Có tính dẻo / Màu trắng / Đất sét trắng | Đất sét trắng phù hợp làm gốm | S01 |
+| 5 | Men lam thường gợi màu nào? | Xanh lam | Đỏ | Vàng | Đen | A | Màu của trời / Có chữ lam / Xanh / Xanh lam | Men lam tạo sắc xanh đặc trưng | S02 |
+| 6 | Men rạn có đặc điểm dễ nhận biết nào? | Bề mặt có vân rạn | Luôn màu đỏ | Không cần nung | Làm bằng gỗ | A | Nhìn bề mặt / Có các đường nhỏ / Giống vết nứt / Vân rạn | Men rạn có mạng vân trên bề mặt | S02 |
+| 7 | Công đoạn nào tạo dáng ban đầu cho sản phẩm? | Vuốt hoặc tạo hình | Đóng gói | Quét QR | Giao hàng | A | Trước khi phơi / Làm với đất / Dùng bàn xoay / Tạo hình | Đất được tạo hình trước khi phơi và nung | S03 |
+| 8 | Vì sao sản phẩm mộc cần được phơi? | Giảm độ ẩm trước nung | Tăng trọng lượng | Đổi thành kim loại | In QR | A | Liên quan nước / Trước khi vào lò / Tránh nứt / Giảm ẩm | Phơi giúp sản phẩm khô ổn định trước nung | S03 |
+| 9 | Công đoạn dùng nhiệt độ cao là gì? | Nung | Vẽ | Đóng gói | Chụp ảnh | A | Cần lò / Có lửa / Làm gốm cứng / Nung | Nung làm sản phẩm gốm đạt độ cứng | S03 |
+| 10 | Du khách có thể trải nghiệm gì ở Bát Tràng? | Vuốt và vẽ gốm | Trượt tuyết | Lặn biển | Hái chè | A | Làm bằng tay / Dùng đất / Trang trí sản phẩm / Vuốt gốm | Trải nghiệm làm và trang trí gốm là hoạt động phổ biến | S02 |
+| 11 | Dòng gốm nào được nhắc tới trong lịch sử Bát Tràng? | Hoa lam | Pha lê | Nhựa | Cao su | A | Có họa tiết xanh / Dùng men / Chữ lam / Hoa lam | Hoa lam là một dòng gốm tiêu biểu | S02 |
+| 12 | Điều gì làm sản phẩm vẽ tay có thể khác nhau? | Nét cọ thủ công | Mã vạch | Hộp giấy | Phí vận chuyển | A | Do bàn tay / Không in giống hệt / Liên quan trang trí / Nét cọ | Nét vẽ thủ công tạo khác biệt nhỏ giữa sản phẩm | S02 |
+| 13 | Bát Tràng thuộc khu vực nào của Hà Nội? | Gia Lâm | Ba Vì | Sóc Sơn | Mỹ Đức | A | Phía đông Hà Nội / Gần sông Hồng / Hai âm tiết / Gia Lâm | Bát Tràng thuộc khu vực Gia Lâm | S01 |
+| 14 | Sản phẩm nào phù hợp với nghề gốm? | Bình hoa | Khăn lụa | Tranh giấy | Nón lá | A | Dùng đất / Có men / Có thể cắm hoa / Bình hoa | Bình hoa là sản phẩm gốm phổ biến | S03 |
+| 15 | Trước khi nung, nghệ nhân có thể trang trí bằng cách nào? | Vẽ họa tiết | Đóng băng | Mạ động cơ | Dệt sợi | A | Dùng bút / Trên bề mặt gốm / Tạo hoa văn / Vẽ | Họa tiết có thể được vẽ trước công đoạn nung phù hợp | S02 |
+| 16 | Nghề gốm Bát Tràng có lịch sử khoảng bao lâu? | Hơn 700 năm | 20 năm | 50 năm | 100 năm | A | Nhiều thế kỷ / Có từ thời phong kiến / Trên bảy thế kỷ / Hơn 700 năm | Nguồn văn hóa số mô tả bề dày hơn 700 năm | S03 |
+| 17 | Chợ gốm có vai trò gì? | Trưng bày và giao thương | Nuôi thủy sản | Trồng lúa | Khai thác đá | A | Có nhiều sản phẩm / Khách tham quan / Mua bán / Trưng bày | Chợ gốm là nơi giới thiệu và mua bán sản phẩm | S01 |
+| 18 | Vì sao cần ghi nguồn cho truyền thuyết tổ nghề? | Có nhiều dị bản | Chỉ có một bản duy nhất | Không ai kể | Vì là dữ liệu mật | A | Chuyện dân gian / Nguồn kể khác nhau / Không nên khẳng định tuyệt đối / Nhiều dị bản | Các tư liệu ghi những cách kể khác nhau | S01, S04, S05 |
+| 19 | Hình thức nào giúp giữ câu chuyện của một lô gốm? | Nhật ký sản xuất | Xóa dữ liệu | Chỉ ghi giá | Không chụp ảnh | A | Ghi từng bước / Có ngày và ảnh / Theo vòng đời / Nhật ký | Nhật ký lưu các mốc và bằng chứng của lô | docs/01-yeu-cau.md |
+| 20 | Ảnh minh họa dùng trong dự án cần điều gì? | Nguồn và giấy phép | Không cần tác giả | Lấy tùy ý | Xóa nguồn | A | Tôn trọng bản quyền / Có URL / Có loại giấy phép / Ghi nguồn | Ảnh phải có nguồn và quyền sử dụng rõ ràng | docs/08-noi-dung-mau.md |
+| 21 | QR của sản phẩm được lấy từ đâu? | Lô sản xuất cha | Người mua | Tin tức | Bản đồ | A | Sản phẩm thuộc một lô / Dùng chung mã / Truy xuất quy trình / Lô cha | Các sản phẩm cùng lô dùng chung QR | T02 |
+| 22 | Một lô muốn công khai cần ít nhất bao nhiêu mốc? | 1 | 2 | 3 | 10 | C | Nhiều hơn hai / Theo C04 / Số nhỏ nhất hợp lệ / 3 | C04 yêu cầu ít nhất 3 mốc | C04 |
+| 23 | Mỗi mốc công khai cần ít nhất gì? | Một ảnh | Một video | Một tài khoản | Một chào giá | A | Bằng chứng / Tệp hình / Cho người xem / Ảnh | Mỗi mốc cần ít nhất một ảnh chứng minh | C04 |
+| 24 | Lô công khai phải liên kết ít nhất một gì? | Lô nguyên liệu | Tin tức | Câu hỏi | Tài khoản buyer | A | Nguồn đất / Truy xuất đầu vào / Material batch / Lô nguyên liệu | Lô cần có nguồn nguyên liệu liên kết | C04 |
+| 25 | Ai được tạo lô sản xuất của xưởng? | Nghệ nhân của hộ | Khách chưa đăng nhập | Bất kỳ người nào | Linh thú | A | Có đăng nhập / Vai trò artisan / Thuộc xưởng / Nghệ nhân | Khu `/xuong` dành cho vai trò artisan | A05 |
+| 26 | Ảnh upload được xử lý thành bao nhiêu kích thước? | 1 | 2 | 3 | 8 | C | Thumb và các bản lớn hơn / Theo T08 / Ba loại / 3 | ImageService tạo thumb, medium và large | T08 |
+| 27 | Kích thước thumb dự kiến là bao nhiêu? | 400px | 4.000px | 40px | 8.000px | A | Ảnh danh sách / Nhỏ hơn medium / Ba chữ số / 400px | Thumb rộng tối đa 400px | T08 |
+| 28 | Khi nghệ nhân A sửa sản phẩm của hộ B thì kết quả nào đúng? | Thành công | 403 | 200 | Tự chuyển chủ | B | Kiểm tra quyền / Forbidden / Mã ba chữ số / 403 | Server phải chặn truy cập không thuộc quyền sở hữu | TC14 |
+| 29 | Người mua có thể chia đơn 5.000 cốc cho nhiều hộ không? | Có | Không | Chỉ Admin mua | Chỉ khách vãng lai | A | Mục tiêu điều phối / Nhiều chào giá / Tổng đủ 5.000 / Có | Hệ thống hỗ trợ nhiều hộ cùng thực hiện đơn lớn | G06 |
+| 30 | Khách chưa đăng nhập có xem landing truy xuất được không? | Có | Không | Chỉ vào ban đêm | Chỉ khi là Admin | A | Trang công khai / Quét QR / Không cần tài khoản / Có | Khách được xem thông tin công khai mà không đăng nhập | B06, B07 |
+## 6. Danh mục nguồn
+
+| Mã | Tên nguồn | URL | Ngày truy cập | Nội dung sử dụng |
+| --- | --- | --- | --- | --- |
+| S01 | Cơ sở dữ liệu ngành Du lịch – Làng gốm Bát Tràng | https://csdl.vietnamtourism.gov.vn/dest/?item=198 | 30/11/2026 | Quá trình hình thành, các dòng họ khai nghề |
+| S02 | Sở Văn hóa và Thể thao Hà Nội – Gốm sứ Bát Tràng | https://sovhttdl.hanoi.gov.vn/gom-su-bat-trang-phat-huy-gia-tri-lang-nghe-truyen-thong/ | 30/11/2026 | Lịch sử, dòng men, giao thương và trải nghiệm |
+| S03 | Kho dữ liệu Văn hóa số Quốc gia – Làng nghề Gốm Bát Tràng | https://dt.gov.vn/data/gom-bat-trang | 30/11/2026 | Tọa độ WGS84 và thông tin tổng quan |
+| S04 | Tra cứu Văn hóa và Thư viện Hà Nội – Cụ tổ nghề Nguyễn Minh Tràng | https://tracuu.ttvanhoavathuvien.hanoi.gov.vn/tai-lieu-chi-tiet/cu-to-nghe-gom-nguyen-minh-trang--vu-thanh-son-58554.html | 30/11/2026 | Dị bản về cụ tổ nghề |
+| S05 | Sở Văn hóa và Thể thao Hà Nội – Hội làng Bát Tràng | https://sovhttdl.hanoi.gov.vn/hoi-lang-bat-trang/ | 30/11/2026 | Lịch sử cộng đồng, dòng họ và hội làng |
+| S06 | OpenStreetMap – khu vực Bát Tràng | https://www.openstreetmap.org/#map=16/20.9765/105.9139 | 30/11/2026 | Tham chiếu trực quan đường bao bản đồ |
+| S07 | Wikimedia Commons – ảnh của Steven C. Price | https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng_porcelain | 30/11/2026 | Ảnh minh họa xưởng Ông Lý, CC BY-SA 4.0 |
+| S08 | Wikimedia Commons – ảnh của Charles Haynes và các tác giả khác | https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng_porcelain | 30/11/2026 | Ảnh minh họa xưởng Bà Xoan; giấy phép ghi tại từng trang tệp |
