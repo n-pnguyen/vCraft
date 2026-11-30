@@ -44,13 +44,19 @@ class ProductionLotFactory extends Factory
         ];
     }
 
+    // Số mã đã cấp trong tiến trình này: count(n)->create() dựng đủ n model rồi mới lưu,
+    // nên chỉ đọc max() trong CSDL sẽ cho n mã trùng nhau
+    private static int $lastNumber = 0;
+
     // Mã tuần tự BT-2026-0005 trở đi; 0001–0004 dành cho lô thật của 2 hộ chính (docs/08 mục 2.6)
     private static function nextCode(): string
     {
         $last = ProductionLot::where('code', 'like', 'BT-2026-%')->max('code');
-        $number = max(4, $last ? (int) substr($last, -4) : 0) + 1;
+        $inDb = $last ? (int) substr($last, -4) : 0;
 
-        return sprintf('BT-2026-%04d', $number);
+        self::$lastNumber = max(4, $inDb, self::$lastNumber) + 1;
+
+        return sprintf('BT-2026-%04d', self::$lastNumber);
     }
 
     public function completed(): static

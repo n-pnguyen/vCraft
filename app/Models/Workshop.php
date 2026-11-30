@@ -89,6 +89,15 @@ class Workshop extends Model
         return $this->belongsToMany(Category::class);
     }
 
+    // N–N qua quote_invitations: các yêu cầu báo giá hộ được mời (B03, A03, C05)
+    // Ngược với QuoteRequest::invitedWorkshops()
+    public function invitedQuoteRequests(): BelongsToMany
+    {
+        return $this->belongsToMany(QuoteRequest::class, 'quote_invitations')
+            ->withPivot('seen_at', 'invited_by')
+            ->withTimestamps();
+    }
+
     public function images(): MorphMany
     {
         return $this->morphMany(Image::class, 'imageable')->orderBy('sort_order');
