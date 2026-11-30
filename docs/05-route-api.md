@@ -13,6 +13,25 @@ Quy ước chung:
 - Form PUT/PATCH/DELETE dùng `@method`; mọi form có `@csrf`.
 - Sau POST form thành công: redirect (Post–Redirect–Get, 302).
 
+### Resource tiếng Việt
+
+- `AppServiceProvider::boot()` đã có `Route::resourceVerbs(['create' => 'tao', 'edit' => 'sua'])`, nên resource sinh `/tao` và `/{id}/sua`, không sinh `/create` và `/edit`.
+- Mỗi `Route::resource(...)` tiếng Việt **phải** gắn `->parameters([...])`. Nếu không, Laravel đặt tên tham số theo URL (ví dụ `{lo_san_xuat}`), làm binding và tên biến controller lệch nhau.
+- Tên biến trong controller phải trùng tên tham số, ví dụ `QuizQuestion $question` cho `{question}`.
+
+| Resource | Tham số | Ví dụ khai báo |
+| --- | --- | --- |
+| `/xuong/chung-nhan` | `{certificate}` | `->parameters(['chung-nhan' => 'certificate'])` |
+| `/xuong/san-pham` | `{product}` | `->parameters(['san-pham' => 'product'])` |
+| `/xuong/lo-san-xuat` | `{lot}` | `->parameters(['lo-san-xuat' => 'lot'])` |
+| `/xuong/nguyen-lieu` | `{material}` | `->parameters(['nguyen-lieu' => 'material'])` |
+| `/xuong/bai-viet` | `{post}` | `->parameters(['bai-viet' => 'post'])` |
+| `/tai-khoan/yeu-cau-bao-gia` | `{quote}` | `->parameters(['yeu-cau-bao-gia' => 'quote'])` |
+| `/quan-tri/nguoi-dung` | `{user}` | `->parameters(['nguoi-dung' => 'user'])` |
+| `/quan-tri/tin-tuc` | `{news}` | `->parameters(['tin-tuc' => 'news'])` |
+| `/quan-tri/danh-muc` | `{category}` | `->parameters(['danh-muc' => 'category'])` |
+| `/quan-tri/cau-hoi-linh-thu` | `{question}` | `->parameters(['cau-hoi-linh-thu' => 'question'])` |
+
 ## 9.1. Trang công khai (không cần đăng nhập – B06)
 
 Tệp: `routes/public.php`
@@ -118,8 +137,8 @@ Tệp: `routes/admin.php`. Giao diện Bootstrap 5 + jQuery.
 | Phương thức + URL | Tên route | ID |
 | --- | --- | --- |
 | GET `/quan-tri` | admin.dashboard (số liệu từ StatsRepository – PDO) | C06 |
-| GET `/quan-tri/duyet-ho` | admin.approvals.index | C01 |
-| PATCH `/quan-tri/duyet-ho/{user}/duyet` | admin.approvals.approve | C01 |
+| GET `/quan-tri/duyet-ho` | admin.approvals.index (nút Duyệt gọi AJAX `ajax.admin.approvals.approve`, mục 9.6) | C01 |
+| GET `/quan-tri/duyet-ho/{user}/giay-xac-nhan` | admin.approvals.proof (trả ảnh từ disk `local` bằng `Storage::disk('local')->response()`, D09) | C01 |
 | PATCH `/quan-tri/duyet-ho/{user}/tu-choi` | admin.approvals.reject (bắt buộc lý do) | C01 |
 | resource `/quan-tri/nguoi-dung` | admin.users.* | C01 |
 | PATCH `/quan-tri/nguoi-dung/{user}/khoa` | admin.users.lock | C01 |
@@ -130,7 +149,7 @@ Tệp: `routes/admin.php`. Giao diện Bootstrap 5 + jQuery.
 | POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | C05 |
 | PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel | C05 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/an` | admin.moderation.hide (`type` = `san-pham` \| `lo`) | C04 |
-| PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.show | C04 |
+| PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.unhide | C04 |
 | GET `/quan-tri/nhat-ky` | admin.logs.index | C06 |
 | resource `/quan-tri/cau-hoi-linh-thu` | admin.quiz.* | B11 |
 
@@ -138,16 +157,16 @@ Tệp: `routes/admin.php`. Giao diện Bootstrap 5 + jQuery.
 
 Tệp: `routes/ajax.php`. Gửi kèm `Accept: application/json` để lỗi validation trả 422 JSON thay vì redirect.
 
-| Phương thức + URL | Trả về | Dùng ở | ID |
-| --- | --- | --- | --- |
-| GET `/ajax/san-pham?page=2&...` | **mẩu HTML** `partials/product-grid` (GT 6.5) | Nút "Xem thêm" trang danh mục | T09 |
-| GET `/ajax/goi-y?q=men+lam` | JSON 8 gợi ý (sản phẩm + hộ) | Ô tìm kiếm | B08 |
-| POST `/ajax/anh` (multipart, nhiều tệp) | 201 + JSON danh sách ảnh đã resize | Upload nhiều ảnh, thanh tiến trình | T07, T08 |
-| POST `/ajax/lo/{lot}/moc` | 201 + JSON mốc | Thêm mốc không tải lại trang | T01 |
-| PUT `/ajax/moc/{milestone}` | 200 + JSON mốc | Sửa mốc | T01 |
-| DELETE `/ajax/moc/{milestone}` | 204 | Xóa mốc | T01 |
-| GET `/ajax/yeu-cau/{quote}/chao-gia` | JSON danh sách chào giá | Bảng so sánh tự làm mới 15 giây | B05 |
-| PATCH `/ajax/quan-tri/duyet-ho/{user}` | JSON | Admin duyệt bằng jQuery `$.ajax` | C01 |
+| Phương thức + URL | Tên route | Trả về | Dùng ở | ID |
+| --- | --- | --- | --- | --- |
+| GET `/ajax/san-pham?page=2&...` | ajax.products.index | **mẩu HTML** `partials/product-grid` (GT 6.5) | Nút "Xem thêm" trang danh mục | T09 |
+| GET `/ajax/goi-y?q=men+lam` | ajax.suggest | JSON 8 gợi ý (sản phẩm + hộ) | Ô tìm kiếm | B08 |
+| POST `/ajax/anh` (multipart, nhiều tệp) | ajax.images.store | 201 + JSON danh sách ảnh đã resize | Upload nhiều ảnh, thanh tiến trình | T07, T08 |
+| POST `/ajax/lo/{lot}/moc` | ajax.milestones.store | 201 + JSON mốc | Thêm mốc không tải lại trang | T01 |
+| PUT `/ajax/moc/{milestone}` | ajax.milestones.update | 200 + JSON mốc | Sửa mốc | T01 |
+| DELETE `/ajax/moc/{milestone}` | ajax.milestones.destroy | 204 | Xóa mốc | T01 |
+| GET `/ajax/yeu-cau/{quote}/chao-gia` | ajax.quotes.bids | JSON danh sách chào giá | Bảng so sánh tự làm mới 15 giây | B05 |
+| PATCH `/ajax/quan-tri/duyet-ho/{user}` | ajax.admin.approvals.approve | JSON | Admin duyệt bằng jQuery `$.ajax`, không tải lại trang (S1-2). Đây là route duyệt **duy nhất**, không có bản web | C01 |
 
 Route `/ajax/...` của nghệ nhân, người mua, Admin vẫn gắn middleware `auth` + `role:` tương ứng và kiểm tra quyền sở hữu.
 
@@ -189,14 +208,25 @@ Mẫu phản hồi `GET /ajax/yeu-cau/{quote}/chao-gia`:
 
 Tệp: `routes/api.php`. Chỉ đọc (trừ kiểm tra đáp án quiz), không cần đăng nhập, chỉ trả dữ liệu đã công khai.
 
-| Phương thức + URL | Controller | Mô tả | Mã trạng thái | ID |
-| --- | --- | --- | --- | --- |
-| GET `/api/v1/workshops/map?open=1` | Api\V1\WorkshopMapController | Ghim bản đồ (chỉ hộ `active`) | 200 | T05, B02 |
-| GET `/api/v1/workshops/{slug}` | Api\V1\WorkshopMapController | Thông tin vắn tắt 1 hộ | 200, 404 | B10 |
-| GET `/api/v1/products?category=&workshop=&q=&page=` | Api\V1\ProductApiController | Danh sách sản phẩm phân trang | 200 | B01 |
-| GET `/api/v1/lots/{qr_token}` | Api\V1\LotApiController | Toàn bộ hành trình lô (mốc, ảnh, nguyên liệu) | 200, 404 | B07 |
-| GET `/api/v1/quiz?limit=10` | Api\V1\QuizController | Câu hỏi linh thú (không kèm đáp án) | 200 | B11 |
-| POST `/api/v1/quiz/{id}/answer` | Api\V1\QuizController | Kiểm tra đáp án, trả giải thích | 200, 422 | B11 |
+Khai báo (tiền tố `/api` đã có sẵn trong `bootstrap/app.php`):
+
+```php
+Route::prefix('v1')->name('api.v1.')->group(function () {
+    // workshops/map PHẢI khai báo trước workshops/{slug}, nếu không "map" bị hiểu là một slug
+    Route::get('workshops/map', ...)->name('workshops.map');
+    Route::get('workshops/{slug}', ...)->name('workshops.show');
+    // ...
+});
+```
+
+| Phương thức + URL | Tên route | Controller | Mô tả | Mã trạng thái | ID |
+| --- | --- | --- | --- | --- | --- |
+| GET `/api/v1/workshops/map?open=1` | api.v1.workshops.map | Api\V1\WorkshopMapController | Ghim bản đồ (chỉ hộ `active` và đã duyệt) | 200 | T05, B02 |
+| GET `/api/v1/workshops/{slug}` | api.v1.workshops.show | Api\V1\WorkshopMapController | Thông tin vắn tắt 1 hộ | 200, 404 | B10 |
+| GET `/api/v1/products?category=&workshop=&q=&page=` | api.v1.products.index | Api\V1\ProductApiController | Danh sách sản phẩm phân trang | 200 | B01 |
+| GET `/api/v1/lots/{qr_token}` | api.v1.lots.show | Api\V1\LotApiController | Toàn bộ hành trình lô (mốc, ảnh, nguyên liệu) | 200, 404 | B07 |
+| GET `/api/v1/quiz?limit=10` | api.v1.quiz.index | Api\V1\QuizController | Câu hỏi linh thú (không kèm đáp án) | 200 | B11 |
+| POST `/api/v1/quiz/{question}/answer` | api.v1.quiz.answer | Api\V1\QuizController (`QuizQuestion $question`, binding tự trả 404) | Kiểm tra đáp án, trả giải thích | 200, 404, 422 | B11 |
 
 Mẫu phản hồi `GET /api/v1/workshops/map`:
 
@@ -236,7 +266,7 @@ Mẫu `GET /api/v1/quiz?limit=10`:
 }
 ```
 
-Mẫu `POST /api/v1/quiz/{id}/answer`:
+Mẫu `POST /api/v1/quiz/{question}/answer`:
 
 ```json
 // Request
