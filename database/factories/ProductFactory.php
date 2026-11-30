@@ -1,0 +1,54 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\ProductionLot;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
+
+/**
+ * Sản phẩm (docs/03 mục 7.2, A02, T02, T09)
+ *
+ * @extends Factory<Product>
+ */
+class ProductFactory extends Factory
+{
+    // GT 6.2.6: mảng từ để ghép tên sản phẩm gốm tiếng Việt
+    private const ITEMS = [
+        'Bình hút lộc', 'Bình tỏi', 'Lọ hoa', 'Đĩa cảnh', 'Bát cơm', 'Bát canh',
+        'Ấm trà', 'Bộ ấm chén', 'Cốc sứ', 'Chóe', 'Hũ đựng trà', 'Lư hương',
+        'Chậu cây', 'Đèn gốm', 'Đĩa ăn',
+    ];
+    private const GLAZES = ['men lam', 'men rạn', 'men ngọc', 'men nâu', 'men trắng', 'men hỏa biến'];
+    private const MOTIFS = ['hoa sen', 'cá chép', 'mây cuộn', 'trúc', 'hoa cúc', 'đồng quê', 'phượng', 'tứ quý'];
+
+    public function definition(): array
+    {
+        $item = fake()->randomElement(self::ITEMS);
+        $glaze = fake()->randomElement(self::GLAZES);
+        $motif = fake()->randomElement(self::MOTIFS);
+        $name = "{$item} {$glaze} {$motif}";
+        $isUnique = fake()->boolean(20);
+
+        return [
+            'production_lot_id' => ProductionLot::factory(),
+            // T02: sản phẩm thuộc cùng hộ với lô của nó
+            'workshop_id' => fn (array $attr) => ProductionLot::find($attr['production_lot_id'])->workshop_id,
+            'category_id' => fn () => Category::query()->inRandomOrder()->value('id'),
+            'name' => $name,
+            'slug' => Str::slug($name).'-'.fake()->unique()->numberBetween(1000, 999999),
+            'description' => "{$item} phủ {$glaze}, họa tiết {$motif} vẽ tay. Sản phẩm làm tại làng gốm Bát Tràng.",
+            'price' => fake()->numberBetween(8, 300) * 10000,   // VNĐ, bội số 10.000
+            'unit' => 'chiếc',
+            'dimensions' => 'Cao '.fake()->numberBetween(8, 60).' cm',
+            'glaze' => Str::ucfirst($glaze),
+            'is_unique' => $isUnique,
+            'stock' => $isUnique ? 1 : fake()->numberBetween(5, 200),
+            'status' => fake()->boolean(90) ? Product::STATUS_PUBLISHED : Product::STATUS_HIDDEN,
+            'hidden_by_admin' => false,
+            'view_count' => fake()->numberBetween(0, 500),
+        ];
+    }
+}

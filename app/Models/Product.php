@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 // Sản phẩm (docs/03 mục 7.2)
 class Product extends Model
 {
+    use HasFactory;
+
     public const STATUS_PUBLISHED = 'published';
     public const STATUS_HIDDEN = 'hidden';
 

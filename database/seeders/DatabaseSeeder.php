@@ -2,24 +2,41 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Product;
+use App\Models\ProductionLot;
+use App\Models\Workshop;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+// Seeder khung S0-2 (docs/03 mục 7.6). Số liệu đầy đủ (20 lô, 300 sản phẩm, nội dung thật) ở S3-5
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            UserSeeder::class,
+            CategorySeeder::class,
+            WorkshopSeeder::class,
         ]);
+
+        $this->seedDemoLotsAndProducts();
+    }
+
+    // Mỗi hộ: 1 lô đã xong + 1 lô đang làm, ~6 mốc/lô, 5 sản phẩm thuộc lô đã xong
+    private function seedDemoLotsAndProducts(): void
+    {
+        Workshop::with('categories')->get()->each(function (Workshop $workshop) {
+            $done = ProductionLot::factory()->for($workshop)->completed()->withMilestones(8)->create();
+            ProductionLot::factory()->for($workshop)->inProgress()->withMilestones(4)->create();
+
+            Product::factory()
+                ->count(5)
+                ->for($workshop)
+                ->for($done)
+                ->state(fn () => ['category_id' => $workshop->categories->random()->id])
+                ->create();
+        });
     }
 }
