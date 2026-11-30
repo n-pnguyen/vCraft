@@ -1,0 +1,130 @@
+# 02 – Kiến trúc
+
+Toàn bộ hệ thống là **một ứng dụng Laravel duy nhất** (monolith) chạy trên XAMPP. Không tách frontend/backend thành 2 dự án, không Docker, không token SPA.
+
+## 1. Sơ đồ 3 tầng (HD Mục 3)
+
+```text
+┌──────────────────────── TẦNG TRÌNH BÀY (trình duyệt) ────────────────────────┐
+│ Trang công khai, khu nghệ nhân, khu người mua: Blade + CSS thuần + JS thuần   │
+│ Khu Admin /quan-tri: Bootstrap 5 + jQuery                                     │
+│ Bản đồ: Leaflet  ── tải tile thẳng từ OpenStreetMap (không qua server) ──► OSM│
+│ Widget linh thú: React (resources/js/mascot)                                  │
+└───────────────┬───────────────────────────────────────────────▲──────────────┘
+                │ HTTP: trang web / AJAX /ajax/... / API /api/v1  │ HTML hoặc JSON
+┌───────────────▼──────────────── TẦNG ỨNG DỤNG (Laravel) ────────┴─────────────┐
+│ Apache ── public/.htaccess viết lại ──► public/index.php                       │
+│   │                                     (/qr/{token} → 301 /truy-xuat/{token}) │
+│   ▼                                                                            │
+│ Router: routes/web.php (require public, auth, artisan, buyer, admin, ajax)     │
+│         routes/api.php (/api/v1, chỉ đọc)                                      │
+│   ▼                                                                            │
+│ Middleware: trustProxies, web (phiên, CSRF), auth, role:*, throttle            │
+│   ▼                                                                            │
+│ Controller (mỏng) + Form Request (kiểm tra hợp lệ, lỗi tiếng Việt)             │
+│   ▼                                                                            │
+│ Services (nghiệp vụ) · Models (Eloquent) · Repositories (PDO thuần)            │
+│   ▼                                                                            │
+│ View Blade (layouts/public, layouts/workspace, layouts/admin) hoặc JSON        │
+└───────────────┬────────────────────────────────────────────────────────────────┘
+                ▼
+┌──────────────────────────────── TẦNG DỮ LIỆU ─────────────────────────────────┐
+│ MySQL/MariaDB (XAMPP), CSDL vcraft, utf8mb4_unicode_ci – xem docs/03           │
+│ storage/app/public/uploads (ảnh đã resize) ◄── public/storage (storage:link)   │
+└────────────────────────────────────────────────────────────────────────────────┘
+```
+
+Luồng một yêu cầu: trình duyệt → Apache → `.htaccess` viết lại về `public/index.php` → Router → Middleware → Controller → Service/Model → trả trang Blade hoặc JSON.
+
+## 2. Cây thư mục cần giữ đúng (HD 6.4)
+
+```text
+app/
+  Http/Controllers/
+    Public/   HomeController, MapController, WorkshopController, ProductController,
+              TraceController, MaterialController, NewsController, PostController,
+              SearchController
+    Auth/     LoginController, BuyerRegisterController, ArtisanApplicationController
+    Artisan/  DashboardController, ProfileController, GalleryController,
+              CertificateController, ProductController, LotController,
+              MilestoneController, MaterialBatchController, PostController,
+              QuoteInboxController, BidController, QrPrintController
+    Buyer/    QuoteRequestController, BidDecisionController
+    Admin/    DashboardController, ArtisanApprovalController, UserController,
+              NewsController, CategoryController, QuoteMonitorController,
+              ModerationController, ActivityLogController, QuizQuestionController
+    Api/V1/   WorkshopMapController, ProductApiController, QuizController,
+              LotApiController
+  Http/Middleware/EnsureRole.php        (role:artisan, role:buyer, role:admin)
+  Http/Requests/                        (mỗi form một lớp: StoreProductRequest...)
+  Models/        User, Workshop, Category, Product, ProductionLot, LotMilestone,
+                 MaterialBatch, Image, Certificate, Post, News, QuoteRequest,
+                 Bid, QuoteStatusLog, ActivityLog, QuizQuestion
+  Services/      ImageProcessor (interface), ImageService, QrService,
+                 QuoteStateMachine, ActivityLogger
+  Repositories/  StatsRepository (PDO thuần, prepared statement)
+  Exceptions/    InvalidQuoteTransition
+resources/
+  css/   base.css (biến, reset) layout.css components.css print.css
+         pages/home.css pages/showroom.css pages/trace.css ... admin.css
+  js/    app.js map.js catalog.js search.js upload.js lot-form.js
+         quote-compare.js qr-print.js admin.js
+         mascot/main.jsx Mascot.jsx QuestionCard.jsx HintBubble.jsx
+  views/ layouts/ components/ partials/ public/ auth/ artisan/ buyer/
+         admin/ errors/
+routes/  web.php (chỉ require public.php, auth.php, artisan.php, buyer.php, admin.php, ajax.php)  api.php
+database/ migrations/ seeders/ factories/
+tools/   import_workshops.php (MySQLi)  data/workshops.csv
+docs/    01 → 09
+```
+
+Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong cây trên:
+
+| Tệp | Task |
+| --- | --- |
+| `resources/js/api-client.js` (class `ApiClient`, `QuoteApi extends ApiClient`) | S2-3 |
+| `resources/js/mascot/MascotAvatar.jsx`, `ScoreBar.jsx`, `mascot.css` | S3-1 |
+| `resources/views/partials/product-grid.blade.php` | S2-6 |
+
+## 3. Service, Repository, Exception và chữ ký hàm
+
+| Lớp | Chữ ký / nội dung | Ghi chú | Task |
+| --- | --- | --- | --- |
+| `App\Services\ImageProcessor` (interface) | `store(UploadedFile $file, Model $owner, string $folder): Image` | GT 6.2.8; bind interface → `ImageService` trong `AppServiceProvider` | S1-5 |
+| `App\Services\ImageService` implements `ImageProcessor` | `store(...)` như trên | Intervention Image v3, driver GD: xoay theo EXIF, `scaleDown` cạnh dài 1600/800/400px, JPEG quality 80; lưu `storage/app/public/uploads/{folder}/{id}/{uuid}_{size}.jpg`; **không lưu ảnh gốc**; tạo bản ghi `images` (morph); `try/catch`, lỗi thì ném exception thân thiện | S1-5 |
+| `App\Services\QrService` | `svgForLot(ProductionLot $lot, int $size = 200): string` | Nội dung QR = `rtrim(config('app.url'), '/') . '/qr/' . $lot->qr_token`; sinh lúc hiển thị nên đổi tên miền không cần sinh lại | S2-8 |
+| | `svgForMaterial(...)` | "Tương tự `svgForLot`" (HD chưa ghi tham số) cho `material_batches` | S2-8 |
+| `App\Services\QuoteStateMachine` | `const TRANSITIONS` (bên dưới) | Cách **duy nhất** để đổi `quote_requests.status` | S2-1 |
+| | `transition(int $quoteId, string $to, ?User $actor, ?callable $work = null): QuoteRequest` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu; sai bảng → ném `InvalidQuoteTransition`; chạy `$work($quote)`; lưu status; ghi `quote_status_logs` + `activity_logs` | S2-1, S2-3 |
+| `App\Services\ActivityLogger` | **chưa chốt** | Ghi `activity_logs` với các action trong docs/03 (`login_success`, `login_failed`, `logout`, `forbidden_access`, ...) | S1-1 |
+| `App\Repositories\StatsRepository` | `incrementView()` | PDO: `UPDATE products SET view_count = view_count + 1 WHERE id = ?` (GT 7.3.4); tham số chưa chốt | S2-6 |
+| | 4 truy vấn thống kê, **tên hàm chưa chốt** | `$pdo = DB::connection()->getPdo()`, `prepare` + `execute([...])` + `fetch(PDO::FETCH_ASSOC)`; số hộ theo trạng thái, yêu cầu theo trạng thái, sản phẩm theo danh mục, đăng nhập sai 24h. Không dùng Eloquent trong lớp này | S3-3 |
+| `App\Exceptions\InvalidQuoteTransition` | `new InvalidQuoteTransition("Không thể chuyển từ $from sang $to")` | Render trong `bootstrap/app.php`: AJAX → **409** JSON; web → `back()->withErrors(...)` | S2-1 |
+
+Bảng chuyển trạng thái của `QuoteStateMachine` (chi tiết ở docs/04):
+
+```php
+public const TRANSITIONS = [
+    'draft'         => ['sent', 'cancelled'],
+    'sent'          => ['bidding', 'cancelled'],
+    'bidding'       => ['accepted', 'cancelled'],
+    'accepted'      => ['in_production'],
+    'in_production' => ['delivered'],
+];
+```
+
+## 4. Middleware
+
+| Middleware | Khai báo ở | Dùng cho | Hành vi |
+| --- | --- | --- | --- |
+| `trustProxies(at: '*')` | `bootstrap/app.php` (đã có) | Toàn bộ | Chạy đúng sau proxy HTTPS khi demo qua tunnel (GT 1.12) |
+| `web` (mặc định Laravel) | tự động cho `routes/web.php` | Trang web + `/ajax` | Phiên (`SESSION_DRIVER=database`, hết hạn 60 phút), CSRF |
+| `auth` | Laravel | `/xuong`, `/tai-khoan`, `/quan-tri`, AJAX cần đăng nhập | Chưa đăng nhập → chuyển về `/dang-nhap` |
+| `role:artisan`, `role:buyer`, `role:admin` | `App\Http\Middleware\EnsureRole`, alias `role` đăng ký trong `bootstrap/app.php` | Nhóm route `artisan.*`, `buyer.*`, `admin.*` | Sai vai trò → **403** và ghi `activity_logs` (`forbidden_access`) |
+| `throttle:5,1` | Laravel | `POST /dang-nhap` | Tối đa 5 lần/phút; kèm khóa tài khoản 15 phút qua `failed_logins`/`locked_until` |
+
+Quy tắc phân quyền khác (GT 8.2.2):
+
+- Tài khoản `status ≠ active` không đăng nhập được (báo "đang chờ duyệt" hoặc "bị khóa").
+- Tài khoản bị Admin khóa sẽ bị đăng xuất ở lần yêu cầu kế tiếp (HD 8.3). HD chưa ghi kiểm tra này đặt ở middleware nào.
+- Ngoài vai trò còn kiểm tra quyền sở hữu: nghệ nhân chỉ sửa dữ liệu của workshop mình, sai → 403.
