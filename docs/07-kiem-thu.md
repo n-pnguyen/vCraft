@@ -1,0 +1,89 @@
+
+# Kế hoạch kiểm thử vCraft
+## 14. Kiểm thử và checklist trước demo (`docs/07-kiem-thu.md`)
+Kiểm thử thủ công theo ca là đủ cho mức cơ bản. Người kiểm thử **khác** người viết code. Chạy toàn bộ sau mỗi sprint và lần cuối ngày 16/12 trên máy demo, sau `php artisan migrate:fresh --seed`.
+
+### 14.1. Ca kiểm thử chính (mỗi ID yêu cầu ít nhất 1 ca)
+
+| Mã ca | ID | Bước thực hiện | Kết quả mong đợi | Đạt? |
+| --- | --- | --- | --- | --- |
+| TC01 | B06 | Chưa đăng nhập, mở trang chủ, showroom, sản phẩm, truy xuất | Xem được hết; bấm "Yêu cầu báo giá" bị chuyển tới đăng nhập |  |
+| TC02 | A08, C01 | Đăng ký hộ mới → thử đăng nhập → Admin duyệt → đăng nhập lại | Lần 1 báo "chờ duyệt"; sau duyệt vào được `/xuong` |  |
+| TC03 | C01 | Admin từ chối 1 hộ không nhập lý do | Báo lỗi bắt buộc lý do |  |
+| TC04 | C01 | Admin khóa tài khoản đang đăng nhập ở trình duyệt khác | Trình duyệt kia bị đăng xuất ở lần bấm kế tiếp |  |
+| TC05 | A01, A07 | Nghệ nhân sửa lịch sử, click bản đồ chọn tọa độ, tắt "mở cửa" | Ghim trên trang chủ đổi vị trí và chuyển xám |  |
+| TC06 | A01, T07, T08 | Upload 10 ảnh điện thoại (mỗi ảnh 4–8 MB) cùng lúc | Thấy thanh tiến trình; mỗi ảnh có 3 tệp, thumb < 60 KB |  |
+| TC07 | T08 | Upload tệp `.exe` đổi tên thành `.jpg` | Bị từ chối, lỗi 422 tiếng Việt |  |
+| TC08 | A01 | Tải chứng nhận PDF | Showroom hiển thị PDF trong khung `object` |  |
+| TC09 | A05, A06, T01 | Tạo lô nguyên liệu, tạo lô sản xuất gắn nguyên liệu, thêm 6 mốc có ảnh | Không tải lại trang; mốc xếp đúng thứ tự ngày |  |
+| TC10 | T01 | Thêm mốc có ngày sớm hơn mốc trước | Lỗi 422 hiện dưới ô ngày |  |
+| TC11 | C04 | Bật công khai lô mới có 2 mốc | Bị chặn, hiện danh sách còn thiếu |  |
+| TC12 | A02, T02 | Đăng 3 sản phẩm cùng 1 lô | Cả 3 trang sản phẩm hiện cùng một QR |  |
+| TC13 | B07, T02 | Quét QR bằng điện thoại qua tunnel | Mở landing có đủ mốc, ảnh, nguyên liệu; hiển thị tốt trên màn nhỏ |  |
+| TC14 | 8.2.2 | Nghệ nhân Bà Xoan mở URL sửa sản phẩm của Ông Lý | 403, có dòng `forbidden_access` trong nhật ký |  |
+| TC15 | B03, T03 | Người mua tạo yêu cầu chung "Quà tặng in logo" 5.000 cốc → Gửi | Trạng thái Sent; các hộ có danh mục này thấy trong hộp thư, hộ khác không thấy |  |
+| TC16 | T04 | Sau khi gửi, người mua gọi PUT sửa yêu cầu bằng Thunder Client | Bị từ chối |  |
+| TC17 | A03 | 3 hộ chào giá (mỗi hộ nhận 2.000 chiếc, giá và ngày khác nhau) | Trạng thái Bidding; bảng so sánh tự hiện chào giá mới trong 15 giây |  |
+| TC18 | G06, B05 | Phân bổ 3.000 + 2.000, bấm Chốt | 2 chào giá accepted, 1 rejected; trạng thái Accepted |  |
+| TC19 | T04 | Phân bổ tổng 4.000 | Nút Chốt bị khóa; gọi API thẳng thì 422 |  |
+| TC20 | T04 | Mở 2 tab, cùng bấm Chốt | 1 tab thành công, tab kia nhận 409 |  |
+| TC21 | T04 | Hộ sửa chào giá sau khi đã chốt | 409 "Yêu cầu đã chốt" |  |
+| TC22 | T03 | 2 hộ được chọn lần lượt xác nhận + chọn lô; người mua xác nhận đã nhận | In Production sau hộ thứ 2; Delivered; dòng thời gian trạng thái đủ 6 mốc |  |
+| TC23 | B04 | Từ showroom Bà Xoan bấm "Đặt hàng trực tiếp" | Chỉ Bà Xoan nhận được yêu cầu |  |
+| TC24 | C05 | Admin mời thêm 1 hộ vào yêu cầu đang Bidding | Hộ đó thấy yêu cầu và chào giá được |  |
+| TC25 | C02, C03 | Admin đăng tin "Lịch cắt điện" và tin "Xúc tiến" nổi bật | Tin hiện đúng chuyên mục; tin nổi bật lên trang chủ |  |
+| TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom |  |
+| TC27 | B01, B08, T09 | Lọc "Bình lọ" + giá + "Xem thêm" 3 lần; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ |  |
+| TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm |  |
+| TC29 | 8.2.3 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai |  |
+| TC30 | 7.2 | Chạy `php tools/import_workshops.php tools/data/workshops.csv` với 1 dòng lỗi | Không hộ nào được thêm (rollback) |  |
+
+### 14.2. Checklist bảo mật (S3-4)
+
+- [ ] `APP_DEBUG=false`, `APP_ENV=production` trên máy demo; lỗi 500 hiện trang thân thiện, không lộ đường dẫn tệp.
+- [ ] Mọi form có `@csrf`; xóa token thủ công thì nhận 419.
+- [ ] Tìm trong code không còn `{!!` nào in dữ liệu người dùng; nhập `<script>alert(1)</script>` vào tên sản phẩm thì hiển thị nguyên văn.
+- [ ] Tìm trong code không có `DB::raw`/`whereRaw` nối chuỗi với dữ liệu người dùng; nhập `' OR 1=1 --` vào ô tìm kiếm không gây lỗi.
+- [ ] Mọi route `/xuong/...` kiểm tra quyền sở hữu (TC14 lặp lại cho sản phẩm, lô, mốc, chào giá, bài viết).
+- [ ] `public/.htaccess` có `Options -Indexes`; mở `http://vcraft.test/storage/uploads/` không liệt kê thư mục.
+- [ ] `.env` không nằm trong Git; mở `http://vcraft.test/.env` không tải được.
+- [ ] Cột `delivery_address` trong phpMyAdmin là chuỗi đã mã hóa; mật khẩu là chuỗi `$2y$...`.
+- [ ] Cookie phiên có cờ `HttpOnly`, `SameSite=Lax` (xem DevTools → Application → Cookies).
+
+### 14.3. Checklist hiệu năng và ảnh
+
+- [ ] Trang `/san-pham` với 300 sản phẩm: ≤ 5 truy vấn SQL, tổng dung lượng ảnh trang đầu < 2 MB (xem tab Network).
+- [ ] Không ảnh nào trên trang danh sách lớn hơn bản thumb 400px.
+- [ ] Đã chạy `npm run build` (không dùng dev server khi demo).
+- [ ] Chạy Lighthouse (DevTools) trang chủ và landing truy xuất chế độ Mobile, ghi điểm Performance vào `docs/07` để trả lời khi được hỏi.
+
+### 14.4. Checklist giao diện và trình duyệt
+
+- [ ] Mọi trang ở 375px, 768px, 1440px không có thanh cuộn ngang.
+- [ ] Chrome, Firefox, Edge trên máy tính + Chrome/Safari trên điện thoại.
+- [ ] Không có Bootstrap, jQuery trong mã nguồn trang công khai (xem tab Network).
+- [ ] Mọi ảnh có `alt`; có thể dùng phím Tab đi qua menu và form.
+- [ ] Trang in nhãn QR in thử ra PDF đúng 12 nhãn/trang A4.
+
+### 14.5. Checklist ngày demo
+
+- [ ] Máy demo đã `git pull` bản đóng băng, `composer install`, `npm run build`, `php artisan migrate:fresh --seed`, `php artisan optimize:clear`.
+- [ ] Trước giờ thi 30 phút: bật XAMPP, mở tunnel, đổi `APP_URL`, quét thử QR bằng 2 điện thoại.
+- [ ] Mở sẵn 4 cửa sổ trình duyệt (hoặc 4 profile): Khách, Người mua, Bà Xoan / Ông Lý, Admin.
+- [ ] Giấy in sẵn 1 tờ nhãn QR lô của Bà Xoan để giảng viên tự quét.
+- [ ] Video dự phòng (3–4 phút) toàn luồng, lưu trên máy + điện thoại.
+- [ ] Sạc đầy laptop, mang cáp HDMI/USB-C, điện thoại phát Wi-Fi dự phòng.
+## 14.6. Quy ước ghi kết quả
+
+Cột “Đạt?” ghi theo một trong các mẫu:
+
+- `Chưa chạy`
+- `Đạt – ngày – người kiểm thử – bằng chứng`
+- `Không đạt – mã Issue lỗi`
+- `Bị chặn – lý do`
+
+Ví dụ:
+
+```text
+Đạt – 05/12 – TV2 – screenshots/TC06.png
+Không đạt – Issue #32
