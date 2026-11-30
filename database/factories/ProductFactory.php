@@ -11,6 +11,9 @@ use Illuminate\Support\Str;
 /**
  * Sản phẩm (docs/03 mục 7.2, A02, T02, T09)
  *
+ * LƯU Ý: count(n) không kèm ->for($lot) sẽ tạo MỖI sản phẩm một lô mới.
+ * Tạo hàng loạt (S3-5, 300 sản phẩm) phải dùng ->recycle($lots) hoặc ->for($lot).
+ *
  * @extends Factory<Product>
  */
 class ProductFactory extends Factory

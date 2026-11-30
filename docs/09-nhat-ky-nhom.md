@@ -13,6 +13,8 @@
 | D07 | 29/11/2026 | Xóa script `composer dev` và gói `concurrently` | Script chạy `artisan serve` + queue, trái AGENTS.md (chạy qua vhost, không dùng queue) | `composer.json`, `package.json` | TV1 |
 | D08 | 29/11/2026 | Thay `welcome.blade.php` mặc định bằng trang tạm dùng `@vite` | Trang mặc định nhúng sẵn Tailwind đã biên dịch, vi phạm quy định không dùng Tailwind | `resources/views/welcome.blade.php` | TV1 |
 | D09 | 01/12/2026 | Ảnh giấy xác nhận hội viên của hộ lưu ở disk `local` (`storage/app/private/proofs/...`), chỉ Admin xem qua route riêng có `role:admin` (ví dụ `GET /quan-tri/duyet-ho/{user}/giay-xac-nhan`, trả bằng `Storage::disk('local')->response()`) – làm ở S1-1/S1-2. Ảnh mẫu trong seeder tạm để disk `public` vì là dữ liệu giả | Giấy tờ cá nhân, không được công khai (GT 8.2.5, kiểm soát truy cập; A08, C01) | `database/seeders/WorkshopSeeder.php`, đơn đăng ký hộ, trang duyệt hộ | TV1 |
+| D10 | 01/12/2026 | Giữ `laravel/sanctum` và bảng `personal_access_tokens` (do `php artisan install:api` tạo, HD 3.2) dù docs/03 không liệt kê; xóa route mặc định `GET /api/user` | API `/api/v1` công khai, chỉ đọc, không dùng token; route mặc định không có tên và không có trong docs/05 | `routes/api.php` | TV1 |
+| D11 | 01/12/2026 | Chốt **7 hộ mở cửa** (2 hộ chính + 5 hộ phụ), không phải 6 | Seeder và docs/08 đã thống nhất 7; TC05/TC26 chỉ cần có cả hộ mở lẫn hộ đóng (7/3 vẫn đạt) | docs/03 mục 7.6 | TV1 |
 
 ## Nhật ký tự động (Claude)
 

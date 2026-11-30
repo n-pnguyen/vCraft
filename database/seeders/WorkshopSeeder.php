@@ -111,7 +111,8 @@ class WorkshopSeeder extends Seeder
                 'opening_hours' => '08:00–17:30, T2–CN',
                 'experience_info' => 'Tham quan xưởng, xem vẽ men lam, trải nghiệm vuốt và trang trí gốm. Giá trải nghiệm: 120.000 VNĐ/người, bao gồm một sản phẩm nhỏ.',
                 'is_featured' => true,
-                'categories' => ['binh-lo', 'am-chen', 'gom-trang-tri'],
+                // Khớp bảng sản phẩm docs/08 mục 2.5; Đồ gia dụng → bat-dia (B03)
+                'categories' => ['binh-lo', 'am-chen', 'gom-trang-tri', 'bat-dia'],
             ],
             [
                 'name' => 'Xưởng gốm Ông Lý',
@@ -133,7 +134,8 @@ class WorkshopSeeder extends Seeder
                 'opening_hours' => '08:00–18:00, T2–T7',
                 'experience_info' => 'Tham quan dây chuyền, thiết kế cốc theo logo, xem in thử. Giá trải nghiệm: 150.000 VNĐ/người. Đoàn trên 10 người cần đặt lịch.',
                 'is_featured' => true,
-                'categories' => ['qua-tang-in-logo', 'am-chen'],
+                // Khớp bảng sản phẩm docs/08 mục 3.5 (B03)
+                'categories' => ['qua-tang-in-logo', 'am-chen', 'binh-lo', 'gom-trang-tri'],
             ],
         ];
     }

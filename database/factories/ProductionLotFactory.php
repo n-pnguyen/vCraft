@@ -8,6 +8,7 @@ use App\Models\Workshop;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Lô sản phẩm (docs/03 mục 7.2, A05, T02)
@@ -28,8 +29,9 @@ class ProductionLotFactory extends Factory
         $glaze = fake()->randomElement(self::GLAZES);
 
         return [
-            // Mặc định lấy hộ có sẵn; nên truyền ->for($workshop)
-            'workshop_id' => fn () => Workshop::query()->inRandomOrder()->value('id'),
+            // Mặc định lấy hộ ĐÃ DUYỆT có sẵn (A08, C01); nên truyền ->for($workshop)
+            'workshop_id' => fn () => Workshop::whereNotNull('approved_at')->inRandomOrder()->value('id')
+                ?? throw new RuntimeException('Chưa có hộ đã duyệt – dùng ->for($workshop) hoặc chạy WorkshopSeeder trước.'),
             'code' => fn () => self::nextCode(),
             'name' => Str::ucfirst("lô {$item} {$glaze} tháng {$started->month}"),
             'story' => "Lô {$item} {$glaze} làm thủ công tại xưởng, ghi nhật ký từng công đoạn từ chọn đất đến nung.",
