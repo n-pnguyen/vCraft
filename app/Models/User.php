@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -52,5 +53,11 @@ class User extends Authenticatable
     public function workshop(): HasOne
     {
         return $this->hasOne(Workshop::class);
+    }
+
+    // 1–N: yêu cầu báo giá do buyer tạo (B03); ngược với QuoteRequest::buyer()
+    public function quoteRequests(): HasMany
+    {
+        return $this->hasMany(QuoteRequest::class, 'buyer_id');
     }
 }

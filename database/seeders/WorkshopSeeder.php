@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Workshop;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 // 10 hộ: 2 hộ chính + 8 hộ phụ (docs/03 mục 7.6, docs/08 mục 2–4; B12, A07)
 // Nội dung hộ phụ là giữ chỗ – thay bằng nội dung thật ở S3-5
@@ -36,6 +37,55 @@ class WorkshopSeeder extends Seeder
                 collect($categories)->map(fn ($slug) => $categoryIds[$slug])->all()
             );
         }
+
+        $this->seedPendingWorkshop($categoryIds->all());
+    }
+
+    // Hộ gửi đơn nhưng chưa được duyệt: approved_at/approved_by null, có ảnh giấy xác nhận (A08, C01, TC02)
+    private function seedPendingWorkshop(array $categoryIds): void
+    {
+        $user = User::where('email', UserSeeder::PENDING_ARTISAN_EMAIL)->firstOrFail();
+
+        $workshop = Workshop::create([
+            'user_id' => $user->id,
+            'name' => 'Gốm Đất Mới',
+            'slug' => 'gom-dat-moi',
+            'owner_name' => $user->name,
+            'style' => 'modern',
+            'short_intro' => 'Gốm Đất Mới – hộ trẻ vừa gửi đơn tham gia nền tảng, chờ Ban quản lý duyệt.',
+            'family_history' => self::PLACEHOLDER,
+            'address' => 'Xóm 3, làng Bát Tràng, Gia Lâm, Hà Nội',
+            'latitude' => 20.9768,
+            'longitude' => 105.9139,
+            'is_open_for_visit' => false,
+            'is_featured' => false,
+            'membership_proof_path' => $this->makeSampleProof('gom-dat-moi'),
+            'approved_by' => null,
+            'approved_at' => null,
+        ]);
+
+        $workshop->categories()->attach([$categoryIds['bat-dia'], $categoryIds['am-chen']]);
+    }
+
+    // Ảnh mẫu "giấy xác nhận hội viên" vẽ bằng GD, lưu ở disk public để Admin xem trong modal (C01)
+    private function makeSampleProof(string $slug): string
+    {
+        $path = "membership-proofs/{$slug}.jpg";
+
+        $img = imagecreatetruecolor(800, 560);
+        imagefill($img, 0, 0, imagecolorallocate($img, 250, 246, 236));
+        $ink = imagecolorallocate($img, 30, 60, 120);
+        imagerectangle($img, 20, 20, 779, 539, $ink);
+        imagestring($img, 5, 60, 80, 'GIAY XAC NHAN HOI VIEN LANG NGHE BAT TRANG', $ink);
+        imagestring($img, 4, 60, 160, 'Ho: Gom Dat Moi', $ink);
+        imagestring($img, 4, 60, 200, 'Anh mau dung cho du lieu demo (seeder)', $ink);
+
+        ob_start();
+        imagejpeg($img, null, 85);
+        Storage::disk('public')->put($path, ob_get_clean());
+        imagedestroy($img);
+
+        return $path;
     }
 
     // Hai hộ chính – lấy đúng docs/08 mục 2.1–2.2 và 3.1–3.2
@@ -61,7 +111,8 @@ class WorkshopSeeder extends Seeder
                 'opening_hours' => '08:00–17:30, T2–CN',
                 'experience_info' => 'Tham quan xưởng, xem vẽ men lam, trải nghiệm vuốt và trang trí gốm. Giá trải nghiệm: 120.000 VNĐ/người, bao gồm một sản phẩm nhỏ.',
                 'is_featured' => true,
-                'categories' => ['binh-lo', 'am-chen', 'gom-trang-tri'],
+                // Khớp bảng sản phẩm docs/08 mục 2.5; Đồ gia dụng → bat-dia (B03)
+                'categories' => ['binh-lo', 'am-chen', 'gom-trang-tri', 'bat-dia'],
             ],
             [
                 'name' => 'Xưởng gốm Ông Lý',
@@ -83,7 +134,8 @@ class WorkshopSeeder extends Seeder
                 'opening_hours' => '08:00–18:00, T2–T7',
                 'experience_info' => 'Tham quan dây chuyền, thiết kế cốc theo logo, xem in thử. Giá trải nghiệm: 150.000 VNĐ/người. Đoàn trên 10 người cần đặt lịch.',
                 'is_featured' => true,
-                'categories' => ['qua-tang-in-logo', 'am-chen'],
+                // Khớp bảng sản phẩm docs/08 mục 3.5 (B03)
+                'categories' => ['qua-tang-in-logo', 'am-chen', 'binh-lo', 'gom-trang-tri'],
             ],
         ];
     }

@@ -24,10 +24,11 @@ class DatabaseSeeder extends Seeder
         $this->seedDemoLotsAndProducts();
     }
 
-    // Mỗi hộ: 1 lô đã xong + 1 lô đang làm, ~6 mốc/lô, 5 sản phẩm thuộc lô đã xong
+    // Mỗi hộ đã duyệt: 1 lô đã xong + 1 lô đang làm, ~6 mốc/lô, 5 sản phẩm thuộc lô đã xong
+    // Hộ chưa duyệt chưa được đăng gì (A08, C01)
     private function seedDemoLotsAndProducts(): void
     {
-        Workshop::with('categories')->get()->each(function (Workshop $workshop) {
+        Workshop::whereNotNull('approved_at')->with('categories')->get()->each(function (Workshop $workshop) {
             $done = ProductionLot::factory()->for($workshop)->completed()->withMilestones(8)->create();
             ProductionLot::factory()->for($workshop)->inProgress()->withMilestones(4)->create();
 

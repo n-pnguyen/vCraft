@@ -22,6 +22,9 @@ class UserSeeder extends Seeder
         'nha-gom-binh-minh' => 'binhminh@vcraft.test',
     ];
 
+    // Nghệ nhân đang chờ duyệt – WorkshopSeeder tạo hộ chưa duyệt cho tài khoản này (A08, C01, TC02)
+    public const PENDING_ARTISAN_EMAIL = 'pending@vcraft.test';
+
     public function run(): void
     {
         // GT 6.2.6: mảng kết hợp mô tả dữ liệu mẫu
@@ -39,9 +42,20 @@ class UserSeeder extends Seeder
             ['name' => 'Chủ hộ Xưởng Tre Đất', 'email' => 'tredat@vcraft.test', 'role' => User::ROLE_ARTISAN],
             ['name' => 'Chủ hộ Gốm Hồng Sa', 'email' => 'hongsa@vcraft.test', 'role' => User::ROLE_ARTISAN],
             ['name' => 'Chủ hộ Nhà gốm Bình Minh', 'email' => 'binhminh@vcraft.test', 'role' => User::ROLE_ARTISAN],
+            // 2 người mua thêm (đủ 3 buyer theo docs/03 mục 7.6)
+            ['name' => 'Người mua thứ hai', 'email' => 'buyer2@vcraft.test', 'role' => User::ROLE_BUYER],
+            ['name' => 'Người mua thứ ba', 'email' => 'buyer3@vcraft.test', 'role' => User::ROLE_BUYER],
+            // Nghệ nhân chờ duyệt: chưa đăng nhập được (A08)
+            [
+                'name' => 'Chủ hộ Gốm Đất Mới',
+                'email' => self::PENDING_ARTISAN_EMAIL,
+                'role' => User::ROLE_ARTISAN,
+                'status' => User::STATUS_PENDING,
+            ],
         ];
 
         foreach ($users as $data) {
+            // Toán tử + giữ status đã khai báo, chỉ thêm mặc định khi thiếu
             User::factory()->create($data + [
                 'status' => User::STATUS_ACTIVE,
                 'phone' => null,
