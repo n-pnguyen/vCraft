@@ -1,2 +1,14 @@
-// JavaScript thuần (ES module) cho trang công khai + khu nghệ nhân + khu người mua.
-// Gọi AJAX bằng fetch, gửi header X-CSRF-TOKEN lấy từ <meta name="csrf-token">.
+// GT 4.4.4: điều khiển menu trên màn hình nhỏ.
+const toggle = document.querySelector('[data-menu-toggle]');
+const menu = document.querySelector('[data-menu]');
+
+if (toggle && menu) {
+    toggle.hidden = false;
+    menu.hidden = true;
+
+    toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        menu.hidden = expanded;
+    });
+}
