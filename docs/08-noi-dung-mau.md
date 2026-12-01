@@ -2,6 +2,60 @@
 
 > Nội dung dùng cho seeder và demo. Thông tin lịch sử, hình ảnh phải ghi rõ nguồn; không tự bịa sự kiện.
 
+## 0. Quy ước bàn giao cho seeder
+
+Phần này là hợp đồng dữ liệu giữa tài liệu và seeder cho hai hộ chính. Tên cột và enum bám đúng `docs/03-co-so-du-lieu.md`; nội dung bên dưới đáp ứng A01, A02, A04–A07, B02, B12, C04, T01, T02 và T08.
+
+- Khóa ngoại không ghi số ID cố định: tra bằng email, slug hoặc code rồi lấy `id`.
+- Ngày lưu theo ISO `YYYY-MM-DD`; tiền là số nguyên VNĐ; boolean dùng `true`/`false`.
+- Mật khẩu tài khoản mẫu là `password` và phải băm bằng `Hash::make`.
+- Trường nullable không có dữ liệu dùng `null`; các trường timestamps để Eloquent tự tạo.
+
+### 0.1. Tài khoản và hồ sơ hai hộ
+
+| Cột | Bà Xoan | Ông Lý |
+| --- | --- | --- |
+| `users.name` | Nguyễn Thị Xoan | Trần Văn Lý |
+| `users.email` | `baxoan@vcraft.test` | `ongly@vcraft.test` |
+| `users.phone` | `null` | `null` |
+| `users.role` | `artisan` | `artisan` |
+| `users.status` | `active` | `active` |
+| `users.failed_logins` | `0` | `0` |
+| `users.locked_until`, `remember_token` | `null` | `null` |
+| `workshops.name` | Lò gốm cổ Bà Xoan | Xưởng gốm Ông Lý |
+| `workshops.slug` | `lo-gom-co-ba-xoan` | `xuong-gom-ong-ly` |
+| `workshops.owner_name` | Nguyễn Thị Xoan | Trần Văn Lý |
+| `workshops.style` | `traditional` | `modern` |
+| `workshops.short_intro` | Lò gốm gia đình bốn đời, giữ lối vẽ men lam bằng tay, sản xuất số lượng nhỏ và sản phẩm độc bản. | Xưởng gốm hiện đại chuyên quà tặng doanh nghiệp, cốc in logo và đơn hàng số lượng lớn. |
+| `workshops.family_history` | Toàn bộ Mục 2.2 | Toàn bộ Mục 3.2 |
+| `workshops.founded_year` | `1968` | `2016` |
+| `workshops.generations` | `4` | `null` |
+| `workshops.address` | Ngõ Gốm Xưa, khu làng cổ Bát Tràng, Hà Nội | Khu sản xuất mới Bát Tràng, Hà Nội |
+| `workshops.latitude`, `longitude` | `20.9769000`, `105.9134000` | `20.9758000`, `105.9147000` |
+| `workshops.is_open_for_visit` | `true` | `true` |
+| `workshops.opening_hours` | `08:00–17:30, T2–CN` | `08:00–18:00, T2–T7` |
+| `workshops.experience_info` | Mục 2.1, gồm giá 120.000 VNĐ/người | Mục 3.1, gồm giá 150.000 VNĐ/người và điều kiện đặt lịch |
+| `workshops.video_url`, `membership_proof_path`, `reject_reason` | `null` | `null` |
+| `workshops.approved_by` | Tra user `admin@vcraft.test` | Tra user `admin@vcraft.test` |
+| `workshops.approved_at` | Thời điểm chạy seeder | Thời điểm chạy seeder |
+| `workshops.is_featured` | `true` | `true` |
+| `category_workshop` | `binh-lo`, `am-chen`, `gom-trang-tri`, `bat-dia` | `qua-tang-in-logo`, `am-chen`, `binh-lo`, `gom-trang-tri` |
+
+### 0.2. Quy tắc điền các cột còn lại
+
+| Model | Quy tắc seeder |
+| --- | --- |
+| `certificates` | Dùng bảng Mục 2.4 và 3.4; `workshop_id` tra theo slug, ngày đổi sang ISO. |
+| `products` | Dùng bảng Mục 2.5 và 3.5; `slug = Str::slug(name)`, `unit = 'chiếc'`, `dimensions = null`, `glaze = null`, `stock = 1`, `status = 'published'`, `hidden_by_admin = false`, `view_count = 0`. “Đồ gia dụng” ánh xạ `bat-dia`; “Cốc” ánh xạ `am-chen`; “Đồ trang trí” ánh xạ `gom-trang-tri`; “Quà tặng” ánh xạ `qua-tang-in-logo`. |
+| `production_lots` | Dùng metadata và câu chuyện ở Mục 2.6, 3.6; các cột trạng thái được ghi rõ tại từng lô. |
+| `lot_milestones` | “Công đoạn” là `title`; mã enum `stage` được ghi trong ngoặc; “Ngày” là `happened_on`; số thứ tự là `sort_order`. |
+| `material_batches` | Dùng bảng Mục 2.7 và 3.7; mã enum, số lượng và mô tả đã tách thành cột. |
+| `lot_material` | Liên kết theo dòng “Nguyên liệu liên kết” của từng lô. |
+| `posts` | Tiêu đề và `body` lấy từ Mục 2.8, 3.8; `slug = Str::slug(title)`, `excerpt` là đoạn đầu rút gọn tối đa 300 ký tự, `published_at = '2026-11-20 08:00:00'`. |
+| `images` | Tải từ đúng URL trang tệp Wikimedia, lưu tệp nguồn theo tên dự kiến rồi đưa qua `ImageService`; `path_thumb`, `path_medium`, `path_large`, `width`, `height`, `size_kb` lấy từ kết quả xử lý, không tự bịa. `alt` là cột mô tả và `sort_order` là thứ tự dòng bắt đầu từ 0. |
+
+Ảnh có giấy phép CC BY-SA phải giữ tên tác giả, URL trang tệp, liên kết giấy phép và ghi chú nếu đã cắt/resize. Ảnh ở Mục 2.3 và 3.3 gắn mặc định vào `Workshop`; khi dùng lại làm bằng chứng mốc, tạo bản ghi `Image` riêng gắn vào `LotMilestone` tương ứng (C04, T08).
+
 ## 1. Làng gốm Bát Tràng
 
 ### 1.1. Giới thiệu làng
@@ -71,9 +125,9 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 | `ba-xoan-tao-hinh.jpg` | Sản phẩm vừa tháo khuôn | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_molded_ware.jpg | CC BY-SA 2.0, Charles Haynes |
 | `ba-xoan-xuong.jpg` | Không gian xưởng gốm minh họa | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_studio.jpg | CC BY-SA 2.0, Charles Haynes |
 | `ba-xoan-tia-gom.jpg` | Công đoạn sửa và tỉa dáng bình | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_vase_trimming.jpg | CC BY-SA 2.0, Charles Haynes |
-| `ba-xoan-tuong-lo.jpg` | Dấu tích khu lò và tường than | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_t%C6%B0%E1%BB%9Dng_than.JPG | Kiểm tra giấy phép tại trang tệp trước khi dùng |
+| `ba-xoan-tuong-lo.jpg` | Than được phơi theo phương pháp truyền thống tại Bát Tràng | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_t%C6%B0%E1%BB%9Dng_than.JPG | CC BY-SA 4.0, Greenknight dv |
 | `ba-xoan-ngo-lang.jpg` | Ngõ nhỏ trong làng gốm | https://commons.wikimedia.org/wiki/File:Mallar%C4%9Da_strateto_en_ceramikista_vila%C4%9Do_B%C3%A1t_Tr%C3%A0ng_(Vjetnamio)_01.jpg | CC BY-SA 4.0, RG72 |
-| `ba-xoan-trung-bay.jpg` | Không gian trưng bày sản phẩm | https://commons.wikimedia.org/wiki/File:Nguy%E1%BB%85n_Th%E1%BA%AFng_Studio,_B%C3%A1t_Tr%C3%A0ng_(2018).jpg | CC BY-SA 4.0, Donald Trung |
+| `ba-xoan-trung-bay.jpg` | Cửa hàng trưng bày sản phẩm gốm Bát Tràng | https://commons.wikimedia.org/wiki/File:Ceramics_shop_in_B%C3%A1t_Tr%C3%A0ng,_Hanoi_(1_March_2018)_51.jpg | CC BY-SA 4.0, Donald Trung |
 
 ### 2.4. Chứng nhận demo
 
@@ -108,40 +162,44 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 - Mã: `BT-2026-0001`
 - QR token mẫu: `bxml202611`
 - Câu chuyện: lô bình lọ vẽ tay, số lượng nhỏ, tập trung họa tiết sen và cá chép.
+- Số lượng: `5`; bắt đầu: `2026-11-01`; hoàn thành: `2026-11-14`.
+- Trạng thái: `completed`; công khai: `true`; Admin ẩn: `false`.
 - Nguyên liệu liên kết: `NL-2026-0002`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh minh họa |
 | ---: | --- | --- | --- | --- |
-| 1 | Chọn và lọc đất | 01/11/2026 | Loại bỏ sạn, phối trộn đất sét trắng | `ba-xoan-dat-set.jpg` |
-| 2 | Nhào đất | 02/11/2026 | Nhào kỹ để đất đồng nhất, giảm bọt khí | `ba-xoan-nhao-dat.jpg` |
-| 3 | Tạo hình | 04/11/2026 | Vuốt và chỉnh dáng từng bình | `ba-xoan-tao-hinh.jpg` |
-| 4 | Phơi mộc | 06/11/2026 | Phơi chậm trong khu vực thoáng, tránh nứt | `ba-xoan-phoi-moc.jpg` |
-| 5 | Vẽ men lam | 09/11/2026 | Vẽ sen, cá chép và mây bằng bút lông | `ba-xoan-ve-men-lam.jpg` |
-| 6 | Tráng men | 11/11/2026 | Phủ men trong và làm sạch chân đế | `ba-xoan-trang-men.jpg` |
-| 7 | Nung và kiểm tra | 14/11/2026 | Nung, làm nguội, phân loại thành phẩm | `ba-xoan-thanh-pham.jpg` |
+| 1 | Chọn và lọc đất (`chon_dat`) | 01/11/2026 | Loại bỏ sạn, phối trộn đất sét trắng | `ba-xoan-dat-set.jpg` |
+| 2 | Nhào đất (`nhao_dat`) | 02/11/2026 | Nhào kỹ để đất đồng nhất, giảm bọt khí | `ba-xoan-dat-set.jpg` |
+| 3 | Tạo hình (`tao_hinh`) | 04/11/2026 | Vuốt và chỉnh dáng từng bình | `ba-xoan-tao-hinh.jpg` |
+| 4 | Phơi mộc (`phoi_say`) | 06/11/2026 | Phơi chậm trong khu vực thoáng, tránh nứt | `ba-xoan-tao-hinh.jpg` |
+| 5 | Vẽ men lam (`ve_hoa_van`) | 09/11/2026 | Vẽ sen, cá chép và mây bằng bút lông | `ba-xoan-tia-gom.jpg` |
+| 6 | Tráng men (`trang_men`) | 11/11/2026 | Phủ men trong và làm sạch chân đế | `ba-xoan-xuong.jpg` |
+| 7 | Nung và kiểm tra (`nung`) | 14/11/2026 | Nung, làm nguội, phân loại thành phẩm | `ba-xoan-trung-bay.jpg` |
 
 #### Lô BT-2026-0002 – Bộ trà Trúc Lam
 
 - Mã: `BT-2026-0002`
 - QR token mẫu: `bxtr202610`
 - Câu chuyện: lô ấm chén gia dụng lấy cảm hứng từ bụi trúc ven làng.
+- Số lượng: `5`; bắt đầu: `2026-10-05`; hoàn thành: `2026-10-17`.
+- Trạng thái: `completed`; công khai: `true`; Admin ẩn: `false`.
 - Nguyên liệu liên kết: `NL-2026-0001`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh minh họa |
 | ---: | --- | --- | --- | --- |
-| 1 | Chuẩn bị đất | 05/10/2026 | Lọc và ủ đất trước khi tạo hình | `ba-xoan-dat-set.jpg` |
-| 2 | Tạo ấm và chén | 07/10/2026 | Tạo từng bộ phận, gắn quai và vòi ấm | `ba-xoan-tao-hinh.jpg` |
-| 3 | Sửa mộc | 09/10/2026 | Tỉa chân, kiểm tra độ cân của nắp | `ba-xoan-tia-gom.jpg` |
-| 4 | Vẽ họa tiết | 12/10/2026 | Vẽ thân trúc và lá trúc bằng màu lam | `ba-xoan-ve-truc.jpg` |
-| 5 | Tráng men | 14/10/2026 | Tráng men trắng trong | `ba-xoan-trang-men.jpg` |
-| 6 | Nung và hoàn thiện | 17/10/2026 | Nung, kiểm tra nắp ấm và đóng bộ | `ba-xoan-bo-tra.jpg` |
+| 1 | Chuẩn bị đất (`chon_dat`) | 05/10/2026 | Lọc và ủ đất trước khi tạo hình | `ba-xoan-dat-set.jpg` |
+| 2 | Tạo ấm và chén (`tao_hinh`) | 07/10/2026 | Tạo từng bộ phận, gắn quai và vòi ấm | `ba-xoan-tao-hinh.jpg` |
+| 3 | Sửa mộc (`hoan_thien`) | 09/10/2026 | Tỉa chân, kiểm tra độ cân của nắp | `ba-xoan-tia-gom.jpg` |
+| 4 | Vẽ họa tiết (`ve_hoa_van`) | 12/10/2026 | Vẽ thân trúc và lá trúc bằng màu lam | `ba-xoan-xuong.jpg` |
+| 5 | Tráng men (`trang_men`) | 14/10/2026 | Tráng men trắng trong | `ba-xoan-khuon-lon.jpg` |
+| 6 | Nung và hoàn thiện (`nung`) | 17/10/2026 | Nung, kiểm tra nắp ấm và đóng bộ | `ba-xoan-trung-bay.jpg` |
 
 ### 2.7. Lô nguyên liệu
 
-| Mã | Loại | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | QR token |
-| --- | --- | --- | --- | --- | --- |
-| NL-2026-0001 | Đất sét trắng đã lọc | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 28/09/2026 | `nlbx202609` |
-| NL-2026-0002 | Đất sét trắng và cao lanh phối trộn | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 26/10/2026 | `nlbx202610` |
+| Mã | `material_type` | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | Số lượng | Mô tả | QR token |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NL-2026-0001 | `dat_set` | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 28/09/2026 | 120 kg | Đất sét trắng đã lọc dùng cho lô ấm chén. | `nlbx202609` |
+| NL-2026-0002 | `dat_set` | Nguồn nguyên liệu trong nước, hồ sơ demo | Hợp tác xã Nguyên liệu Gốm Việt – giả lập | 26/10/2026 | 150 kg | Đất sét trắng và cao lanh phối trộn dùng cho lô bình men lam. | `nlbx202610` |
 
 ### 2.8. Bài kể chuyện
 
@@ -242,40 +300,46 @@ Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: v
 
 - Mã: `BT-2026-0003`
 - QR token mẫu: `ollogo2611`
+- Tên lô: Cốc logo tháng 11/2026; câu chuyện: sản xuất thử cốc in logo theo mẫu chuẩn trước khi nhận một phần đơn hàng lớn.
 - Mục tiêu demo: sản xuất thử 500 cốc trước khi nhận một phần đơn 5.000 cốc.
+- Số lượng: `500`; bắt đầu: `2026-11-02`; hoàn thành: `2026-11-15`.
+- Trạng thái: `completed`; công khai: `true`; Admin ẩn: `false`.
 - Nguyên liệu: `NL-2026-0004`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh |
 | ---: | --- | --- | --- | --- |
-| 1 | Duyệt mẫu | 02/11/2026 | Chốt dáng cốc, màu men và vị trí logo | `ong-ly-duyet-mau.jpg` |
-| 2 | Chuẩn bị nguyên liệu | 03/11/2026 | Kiểm tra đất và phối liệu | `ong-ly-nguyen-lieu.jpg` |
-| 3 | Tạo hình | 05/11/2026 | Tạo thân cốc và gắn quai | `ong-ly-tao-hinh.jpg` |
-| 4 | Nung sơ bộ | 08/11/2026 | Nung mộc và loại sản phẩm biến dạng | `ong-ly-nung-so-bo.jpg` |
-| 5 | Trang trí logo | 10/11/2026 | Căn vị trí logo theo mẫu đã duyệt | `ong-ly-in-logo.jpg` |
-| 6 | Phủ men và nung | 12/11/2026 | Phủ men, nung hoàn thiện | `ong-ly-nung-men.jpg` |
-| 7 | Kiểm tra, đóng gói | 15/11/2026 | Kiểm tra màu, quai, logo và đóng thùng | `ong-ly-dong-goi.jpg` |
+| 1 | Duyệt mẫu (`khac`) | 02/11/2026 | Chốt dáng cốc, màu men và vị trí logo | `ong-ly-cong-doan-11.jpg` |
+| 2 | Chuẩn bị nguyên liệu (`chon_dat`) | 03/11/2026 | Kiểm tra đất và phối liệu | `ong-ly-cong-doan-12.jpg` |
+| 3 | Tạo hình (`tao_hinh`) | 05/11/2026 | Tạo thân cốc và gắn quai | `ong-ly-tao-hinh.jpg` |
+| 4 | Nung sơ bộ (`nung`) | 08/11/2026 | Nung mộc và loại sản phẩm biến dạng | `ong-ly-cong-doan-13.jpg` |
+| 5 | Trang trí logo (`ve_hoa_van`) | 10/11/2026 | Căn vị trí logo theo mẫu đã duyệt | `ong-ly-cong-doan-14.jpg` |
+| 6 | Phủ men và nung (`trang_men`) | 12/11/2026 | Phủ men, nung hoàn thiện | `ong-ly-cong-doan-15.jpg` |
+| 7 | Kiểm tra, đóng gói (`hoan_thien`) | 15/11/2026 | Kiểm tra màu, quai, logo và đóng thùng | `ong-ly-cong-doan-16.jpg` |
 
 #### Lô BT-2026-0004 – Bộ quà doanh nghiệp
 
 - Mã: `BT-2026-0004`
 - QR token mẫu: `olgift2610`
+- Tên lô: Bộ quà doanh nghiệp; câu chuyện: hoàn thiện bộ quà có logo theo mẫu đã duyệt, ghép đủ sản phẩm đạt chuẩn trước khi đóng hộp.
+- Số lượng: `5`; bắt đầu: `2026-10-03`; hoàn thành: `2026-10-16`.
+- Trạng thái: `completed`; công khai: `true`; Admin ẩn: `false`.
 - Nguyên liệu: `NL-2026-0003`
 
 | Thứ tự | Công đoạn | Ngày | Mô tả | Ảnh |
 | ---: | --- | --- | --- | --- |
-| 1 | Duyệt thiết kế | 03/10/2026 | Chốt bộ hai cốc, khay và hộp | `ong-ly-thiet-ke.jpg` |
-| 2 | Tạo hình | 05/10/2026 | Tạo từng chi tiết của bộ quà | `ong-ly-tao-hinh.jpg` |
-| 3 | Sửa mộc | 08/10/2026 | Làm nhẵn, kiểm tra kích thước | `ong-ly-sua-moc.jpg` |
-| 4 | Trang trí | 10/10/2026 | Thêm logo và thông điệp | `ong-ly-trang-tri.jpg` |
-| 5 | Nung hoàn thiện | 13/10/2026 | Nung men theo mẻ | `ong-ly-nung-men.jpg` |
-| 6 | Ghép bộ, đóng hộp | 16/10/2026 | Ghép sản phẩm đạt chuẩn vào hộp quà | `ong-ly-hop-qua.jpg` |
+| 1 | Duyệt thiết kế (`khac`) | 03/10/2026 | Chốt bộ hai cốc, khay và hộp | `ong-ly-cong-doan-11.jpg` |
+| 2 | Tạo hình (`tao_hinh`) | 05/10/2026 | Tạo từng chi tiết của bộ quà | `ong-ly-tao-hinh.jpg` |
+| 3 | Sửa mộc (`hoan_thien`) | 08/10/2026 | Làm nhẵn, kiểm tra kích thước | `ong-ly-cong-doan-12.jpg` |
+| 4 | Trang trí (`ve_hoa_van`) | 10/10/2026 | Thêm logo và thông điệp | `ong-ly-cong-doan-14.jpg` |
+| 5 | Nung hoàn thiện (`nung`) | 13/10/2026 | Nung men theo mẻ | `ong-ly-cong-doan-15.jpg` |
+| 6 | Ghép bộ, đóng hộp (`hoan_thien`) | 16/10/2026 | Ghép sản phẩm đạt chuẩn vào hộp quà | `ong-ly-cong-doan-16.jpg` |
 
 ### 3.7. Lô nguyên liệu
 
-| Mã | Loại | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | QR token |
-| --- | --- | --- | --- | --- | --- |
-| NL-2026-0003 | Đất sét phối liệu cho quà tặng | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 25/09/2026 | `nlol202609` |
-| NL-2026-0004 | Đất sét trắng cho cốc in logo | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 27/10/2026 | `nlol202610` |
+| Mã | `material_type` | Nguồn gốc khai báo demo | Nhà cung cấp demo | Ngày nhận | Số lượng | Mô tả | QR token |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NL-2026-0003 | `dat_set` | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 25/09/2026 | 180 kg | Đất sét phối liệu dùng cho bộ quà doanh nghiệp. | `nlol202609` |
+| NL-2026-0004 | `dat_set` | Nguồn trong nước, hồ sơ demo | Công ty Nguyên liệu Gốm Mới – giả lập | 27/10/2026 | 600 kg | Đất sét trắng dùng cho lô cốc in logo. | `nlol202610` |
 
 ### 3.8. Bài kể chuyện
 
@@ -364,5 +428,5 @@ vCraft ghi lại cả phần thủ công và phần quản lý. Người xem có
 | S04 | Tra cứu Văn hóa và Thư viện Hà Nội – Cụ tổ nghề Nguyễn Minh Tràng | https://tracuu.ttvanhoavathuvien.hanoi.gov.vn/tai-lieu-chi-tiet/cu-to-nghe-gom-nguyen-minh-trang--vu-thanh-son-58554.html | 30/11/2026 | Dị bản về cụ tổ nghề |
 | S05 | Sở Văn hóa và Thể thao Hà Nội – Hội làng Bát Tràng | https://sovhttdl.hanoi.gov.vn/hoi-lang-bat-trang/ | 30/11/2026 | Lịch sử cộng đồng, dòng họ và hội làng |
 | S06 | OpenStreetMap – khu vực Bát Tràng | https://www.openstreetmap.org/#map=16/20.9765/105.9139 | 30/11/2026 | Tham chiếu trực quan đường bao bản đồ |
-| S07 | Wikimedia Commons – ảnh của Steven C. Price | https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng_porcelain | 30/11/2026 | Ảnh minh họa xưởng Ông Lý, CC BY-SA 4.0 |
-| S08 | Wikimedia Commons – ảnh của Charles Haynes và các tác giả khác | https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng_porcelain | 30/11/2026 | Ảnh minh họa xưởng Bà Xoan; giấy phép ghi tại từng trang tệp |
+| S07 | Wikimedia Commons – ảnh của Steven C. Price | https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng_porcelain | 01/12/2026 | Ảnh minh họa xưởng Ông Lý, CC BY-SA 4.0 |
+| S08 | Wikimedia Commons – ảnh của Charles Haynes và các tác giả khác | https://commons.wikimedia.org/wiki/Category:B%C3%A1t_Tr%C3%A0ng_porcelain | 01/12/2026 | Ảnh minh họa xưởng Bà Xoan; giấy phép ghi tại từng trang tệp |
