@@ -28,3 +28,28 @@
 - Trễ so với lịch: không (hạn Sprint 0 là 02/12). Chưa bắt đầu: S0-2 (seeder), phần code S0-3 (base.css, layouts/public, trang lỗi), docs/04, docs/05.
 - Quyết định/thay đổi thiết kế phát hiện được: D01–D08 (ghim PHP 8.2 trong composer.json, plugin-react ^5, tách route 6 tệp, bỏ axios dùng fetch, bỏ composer dev/concurrently, thay welcome.blade.php) ghi ở 0100ade, đã bị xóa khỏi tệp này ở c4f14b6; docs/06 (PR #1) đề xuất thêm mục menu "Khám phá cùng linh thú" `/kham-pha` bên cạnh widget nổi.
 - Việc ngày mai: TV1 duyệt + merge PR #1, #2; S0-2 trên `feature/S0-2-seeders`; docs/04 + docs/05 trên `docs/S0-1-luong-nghiep-vu-route`. TV2 S0-3 base.css + layout trên `feature/S0-3-layout-base-css` (sau khi PR #1 merge). TV3 ảnh + nội dung 2 hộ trên `docs/S0-4-anh-noi-dung-2-ho` (sau khi PR #2 merge).
+
+### 01/12/2026 – Sprint 0
+- Đã làm:
+  - S0-2 (TV1, n-pnguyen): seeder khung + factory Product/Lot/Milestone (09a09f2, 993c784 – đẩy thẳng lên main), sửa mã lô, quan hệ ngược, hộ chờ duyệt, bỏ `/api/user`, D09–D11 (PR #5: a4e4c00, 20af8b0).
+  - docs/04 + docs/05 (TV1): PR #4 (3070f1d, 057359b).
+  - S0-3 code (TV2, Tda2611): base.css, layout.css, `layouts/public.blade.php`, trang lỗi 403/404/419/500 (PR #6, 0d328b6).
+  - PR #1 (`thu`), #2 (`thuy`), #3 (nhật ký) đóng do merge cục bộ rồi đẩy lên main (5ff6c6a, 47297d1, bf2da71, 2ca7954).
+  - Chạy thử trên MariaDB: `migrate:fresh --seed` không lỗi; 15 user (1 admin, 10 artisan active + 1 pending, 3 buyer), 11 hộ (7 mở cửa), 7 danh mục, 20 lô, 120 mốc, 50 sản phẩm, 0 lô nguyên liệu, 0 lô công khai; mã lô không trùng; hộ chờ duyệt không có lô. `route:list`: 5 route (`home`, `sanctum.csrf-cookie`, `storage.local`, `storage.local.upload`, `up` không tên).
+- Đang làm: không có nhánh nào đang mở trên remote.
+- Trễ so với lịch: chưa (hạn Sprint 0 là 02/12). Còn lại của S0-4: nguồn/giấy phép 17 ảnh mốc trong docs/08.
+- Vi phạm quy trình Git: commit thẳng main (09a09f2, 993c784), merge cục bộ rồi đẩy (2ca7954, 5ff6c6a); PR #4, #5, #6 tự merge không có Approve; nhánh `thu`, `thuy` đặt theo tên người (đã xóa).
+- Điểm chưa đồng nhất (Cao 1 · Trung bình 21 · Thấp ~45), các mục chính:
+  - [Cao] migration 000015 `quote_status_logs.quote_request_id` chặn xóa → xóa yêu cầu nháp (có log null→draft) lỗi FK; cần `cascadeOnDelete` bằng migration mới – TV1.
+  - [TB] D09: WorkshopSeeder lưu giấy xác nhận ở disk `public`, `config/filesystems.php` `local.serve = true` sinh route `storage.local` – TV1.
+  - [TB] docs/04: "hộ `active`" nhưng `workshops` không có cột trạng thái; chưa ghi log khi tạo nháp; 409 vs 302 cho form web (docs/04, docs/07 TC20–21) – TV1, TV3.
+  - [TB] docs/05: mục 9.2–9.6 thiếu cột Controller, bảng AJAX thiếu middleware; bỏ route web duyệt hộ chưa ghi docs/09; D06 "chỉ fetch" lệch admin `$.ajax` + XHR upload – TV1.
+  - [TB] docs/00 trong repo cũ hơn Claude Doc rev 30 ở Mục 5.2 (S2-2 thuộc TV1); trang tin tức công khai giao cho cả TV1 (S2-4) và TV2 – TV1, cần chốt.
+  - [TB] docs/07 thiếu ca cho A04, B09, B12, C06, G05, T05, T06; TC07 ghi T08 (đúng là T07); TC14/29/30 ghi số mục GT thay ID – TV3.
+  - [TB] docs/08 dùng tên danh mục ngoài 7 danh mục chuẩn ("Đồ trang trí", "Cốc", "Đồ thờ"…); 17 ảnh mốc chưa có nguồn; docs/01 tham chiếu "Mục N" nhầm sang mục của chính docs/01 – TV3.
+  - [TB] Layout: chưa có `@stack('styles'/'scripts')`, menu thiếu `@auth/@guest`, Bản đồ, Tìm kiếm, Đăng ký; components.css rỗng; chưa có `layouts/workspace` và chưa task nào nhận – TV2.
+- Quyết định/thay đổi thiết kế phát hiện được: D09–D11 (01/12); bỏ route web `PATCH /quan-tri/duyet-ho/{user}/duyet`, chỉ duyệt qua AJAX (docs/05, chưa có mục D); bảng quy đổi danh mục docs/08 → 7 danh mục nằm trong comment WorkshopSeeder (chưa có mục D); trang `/kham-pha` đã có trong docs/05, docs/06.
+- Việc ngày mai (02/12, ngày cuối Sprint 0):
+  - TV1: `fix/S0-1-quote-log-cascade`, `fix/S0-2-proof-private-disk`, `docs/S0-1-dong-bo-04-05`; bật branch protection cho main; chuẩn bị `feature/S1-1-A08-xac-thuc-phan-quyen`.
+  - TV2: `fix/S0-3-layout-stack-menu` (stack, menu auth/guest, components.css, BOM welcome, docs/06); `feature/S0-3-layout-workspace` nếu nhóm chốt giao cho TV2.
+  - TV3: `docs/S0-4-sua-07-08` (ca kiểm thử còn thiếu, ID sai, danh mục chuẩn, nguồn ảnh); chuẩn bị `feature/S1-5-T08-image-service` (hạn chốt ImageService 04/12).
