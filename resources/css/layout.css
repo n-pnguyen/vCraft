@@ -10,6 +10,7 @@
 .site-nav[hidden] { display: none; }
 .site-nav__list { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .site-nav__link { display: flex; align-items: center; min-height: 44px; padding: var(--space-2); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-sm); }
+.site-nav__logout { width: 100%; border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left; }
 .site-nav__link:hover { color: var(--color-primary); background: var(--color-bg); }
 .site-footer { padding-block: var(--space-5); background: var(--color-surface); border-top: 1px solid var(--color-line); }
 .site-footer__inner { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -26,6 +27,6 @@
   .site-header__toggle { display: none; }
   .site-nav { width: auto; }
   .site-nav[hidden] { display: block; }
-  .site-nav__list { flex-direction: row; align-items: center; gap: var(--space-2); }
+  .site-nav__list { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2); }
   .site-footer__inner { flex-direction: row; justify-content: space-between; align-items: center; }
 }

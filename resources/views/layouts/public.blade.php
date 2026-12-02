@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 <body class="site">
     <header class="site-header">
@@ -19,11 +20,25 @@
             <nav class="site-nav" id="public-menu" data-menu aria-label="Điều hướng chính">
                 <ul class="site-nav__list">
                     <li><a class="site-nav__link" href="{{ route('home') }}">Trang chủ</a></li>
+                    @if (Route::has('map'))<li><a class="site-nav__link" href="{{ route('map') }}">Bản đồ</a></li>@endif
+                    @if (Route::has('search'))<li><a class="site-nav__link" href="{{ route('search') }}">Tìm kiếm</a></li>@endif
                     @if (Route::has('workshops.index'))<li><a class="site-nav__link" href="{{ route('workshops.index') }}">Hộ sản xuất</a></li>@endif
                     @if (Route::has('products.index'))<li><a class="site-nav__link" href="{{ route('products.index') }}">Sản phẩm</a></li>@endif
                     @if (Route::has('news.index'))<li><a class="site-nav__link" href="{{ route('news.index') }}">Tin tức</a></li>@endif
                     @if (Route::has('explore'))<li><a class="site-nav__link" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
-                    @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập</a></li>@endif
+                    @guest
+                        @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập</a></li>@endif
+                    @endguest
+                    @auth
+                        @if (Route::has('logout'))
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button class="site-nav__link site-nav__logout" type="submit">Đăng xuất</button>
+                                </form>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
             </nav>
         </div>
@@ -37,5 +52,6 @@
             <p class="site-footer__text">&copy; {{ date('Y') }} vCraft</p>
         </div>
     </footer>
+    @stack('scripts')
 </body>
 </html>
