@@ -1,0 +1,35 @@
+/* Trang đăng nhập / đăng ký (S1-1). GT 3.8–3.11: mobile-first, dùng biến ở base.css */
+.auth { padding-block: var(--space-5); }
+.auth__card { max-width: 440px; margin-inline: auto; padding: var(--space-4) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+.auth--wide .auth__card { max-width: 760px; }
+.auth__title { margin: 0 0 var(--space-3); font-family: var(--font-heading); font-size: clamp(1.75rem, 5vw, 2.25rem); }
+.auth__lead { margin: 0 0 var(--space-3); color: var(--color-muted); }
+.auth__alert { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+.auth__alert--success { background: var(--color-celadon); color: var(--color-ink); }
+.auth__alert--error { background: var(--color-danger); color: var(--color-surface); }
+.auth__links { margin: var(--space-4) 0 0; color: var(--color-muted); line-height: 1.8; }
+.auth__links a { color: var(--color-primary); }
+
+.auth-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.auth-form__group { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+.auth-form__legend { padding-inline: var(--space-2); font-weight: 600; }
+.auth-form__row { display: grid; gap: var(--space-3); }
+.auth-form__field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.auth-form__label { font-weight: 500; }
+.auth-form__hint { margin: 0; color: var(--color-muted); font-size: .875rem; font-weight: 400; }
+.auth-form__input { width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); font: inherit; }
+.auth-form__input:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.auth-form__input--invalid { border-color: var(--color-danger); }
+.auth-form__textarea { min-height: 120px; resize: vertical; }
+.auth-form__error { margin: 0; color: var(--color-danger); font-size: .875rem; }
+.auth-form__checks { display: grid; gap: var(--space-1); }
+.auth-form__check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; }
+.auth-form__submit { width: 100%; }
+
+.auth-map { height: 320px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+
+@media (min-width: 600px) {
+  .auth__card { padding: var(--space-5); }
+  .auth-form__row { grid-template-columns: 1fr 1fr; }
+  .auth-form__checks { grid-template-columns: repeat(2, 1fr); }
+}

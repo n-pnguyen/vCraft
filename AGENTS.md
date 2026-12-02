@@ -25,7 +25,7 @@ Yêu cầu có ID trong docs/01-yeu-cau.md. Luôn ghi ID khi trả lời.
 - In dữ liệu người dùng bằng {!! !!}. Luôn dùng {{ }}.
 - Viết SQL nối chuỗi với dữ liệu người dùng.
 - Đổi trạng thái yêu cầu báo giá ngoài App\Services\QuoteStateMachine.
-- Lưu ảnh upload mà không qua ImageService.
+- Lưu ảnh upload mà không qua ImageService (trừ giấy xác nhận hội viên – D16).
 
 ## Quy ước
 - Bảng/cột: đúng docs/03-co-so-du-lieu.md (tiếng Anh, snake_case).
