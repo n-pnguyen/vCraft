@@ -5,7 +5,7 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 - Mọi bảng có `id` BIGINT tự tăng và `created_at`/`updated_at` trừ khi ghi khác.
 - Collation `utf8mb4_unicode_ci` để lưu tiếng Việt.
 - TV1 tạo toàn bộ migration trong Sprint 0 để cả nhóm dùng chung.
-- Khóa ngoại: `foreignId()->constrained()`. Xóa theo (`cascadeOnDelete`) cho `certificates`, `lot_milestones` và các bảng nối; FK cho phép null dùng `nullOnDelete`; còn lại chặn xóa bản ghi cha.
+- Khóa ngoại: `foreignId()->constrained()`. Xóa theo (`cascadeOnDelete`) cho `certificates`, `lot_milestones`, `quote_status_logs` và các bảng nối; FK cho phép null dùng `nullOnDelete`; còn lại chặn xóa bản ghi cha.
 - BOOLEAN mặc định `false` (trừ `quiz_questions.is_active` mặc định `true`).
 
 ## 7.1. Người dùng và hộ sản xuất
@@ -208,7 +208,7 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
-| quote_request_id | FK quote_requests | |
+| quote_request_id | FK quote_requests | xóa theo (xóa yêu cầu nháp thì xóa luôn log) |
 | from_status | ENUM giống `quote_requests.status` | null khi tạo nháp |
 | to_status | ENUM giống `quote_requests.status` | |
 | actor_id | FK users | null = hệ thống |
