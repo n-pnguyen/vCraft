@@ -180,7 +180,7 @@ Tệp: `routes/ajax.php`. Gửi kèm `Accept: application/json` để lỗi vali
 
 `ajax.images.store` (S1-5, TV3):
 
-- Kiểm tra bằng `StoreImagesRequest`: `images.*` = `image|mimes:jpeg,png,webp|max:8192`; `owner_type` bắt buộc, thuộc `product`, `production_lot`, `lot_milestone`, `material_batch`, `post`, `workshop`; `owner_id` bắt buộc. Controller đổi `owner_type` sang model tương ứng để ghi `images.imageable_type` / `imageable_id` (docs/03).
+- Kiểm tra bằng `StoreImagesRequest`: `images.*` = `image|mimes:jpeg,png,webp|max:10240`; `owner_type` bắt buộc, thuộc `product`, `production_lot`, `lot_milestone`, `material_batch`, `post`, `workshop`; `owner_id` bắt buộc. Controller đổi `owner_type` sang model tương ứng để ghi `images.imageable_type` / `imageable_id` (docs/03).
 - Controller nạp đối tượng theo `owner_type` + `owner_id` và kiểm tra nó thuộc xưởng của người đang đăng nhập; không thuộc → 403. Sau đó mới gọi `ImageService`.
 - Chỉ dành cho nghệ nhân. Ảnh tin tức của Admin (S2-4) **không** đi qua route này: upload qua form `admin.news.*`, `Admin\NewsController` gọi `ImageService` trực tiếp.
 
