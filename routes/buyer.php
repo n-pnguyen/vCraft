@@ -4,7 +4,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Thêm 'role:buyer' vào middleware khi đã có middleware role
-Route::prefix('tai-khoan')->name('buyer.')->middleware(['auth'])->group(function () {
+Route::prefix('tai-khoan')->name('buyer.')->middleware(['auth', 'role:buyer'])->group(function () {
     //
 });

@@ -97,7 +97,7 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | | `svgForMaterial(...)` | "Tương tự `svgForLot`" (HD chưa ghi tham số) cho `material_batches` | S2-8 |
 | `App\Services\QuoteStateMachine` | `const TRANSITIONS` (bên dưới) | Cách **duy nhất** để đổi `quote_requests.status` | S2-1 |
 | | `transition(int $quoteId, string $to, ?User $actor, ?callable $work = null): QuoteRequest` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu; sai bảng → ném `InvalidQuoteTransition`; chạy `$work($quote)`; lưu status; ghi `quote_status_logs` + `activity_logs` | S2-1, S2-3 |
-| `App\Services\ActivityLogger` | **chưa chốt** | Ghi `activity_logs` với các action trong docs/03 (`login_success`, `login_failed`, `logout`, `forbidden_access`, ...) | S1-1 |
+| `App\Services\ActivityLogger` | `log(string $action, ?Model $subject = null, array $meta = [], ?User $user = null): ActivityLog`; `$user` mặc định là người đang đăng nhập, tự ghi `ip`, `user_agent` | Ghi `activity_logs` với các action trong docs/03 (`login_success`, `login_failed`, `logout`, `forbidden_access`, ...) | S1-1 |
 | `App\Repositories\StatsRepository` | `incrementView()` | PDO: `UPDATE products SET view_count = view_count + 1 WHERE id = ?` (GT 7.3.4); tham số chưa chốt | S2-6 |
 | | 4 truy vấn thống kê, **tên hàm chưa chốt** | `$pdo = DB::connection()->getPdo()`, `prepare` + `execute([...])` + `fetch(PDO::FETCH_ASSOC)`; số hộ theo trạng thái, yêu cầu theo trạng thái, sản phẩm theo danh mục, đăng nhập sai 24h. Không dùng Eloquent trong lớp này | S3-3 |
 | `App\Exceptions\InvalidQuoteTransition` | `new InvalidQuoteTransition("Không thể chuyển từ $from sang $to")` | Render trong `bootstrap/app.php`: AJAX → **409** JSON; web → `back()->withErrors(...)` | S2-1 |
