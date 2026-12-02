@@ -15,6 +15,9 @@
 | D09 | 01/12/2026 | Ảnh giấy xác nhận hội viên của hộ lưu ở disk `local` (`storage/app/private/proofs/...`), chỉ Admin xem qua route riêng có `role:admin` (ví dụ `GET /quan-tri/duyet-ho/{user}/giay-xac-nhan`, trả bằng `Storage::disk('local')->response()`) – làm ở S1-1/S1-2. Seeder cũng ghi ảnh mẫu vào disk `local` (`proofs/{slug}.jpg`); `config/filesystems.php` đặt `local.serve = false` để không sinh route `storage.local` | Giấy tờ cá nhân, không được công khai (GT 8.2.5, kiểm soát truy cập; A08, C01) | `database/seeders/WorkshopSeeder.php`, đơn đăng ký hộ, trang duyệt hộ | TV1 |
 | D10 | 01/12/2026 | Giữ `laravel/sanctum` và bảng `personal_access_tokens` (do `php artisan install:api` tạo, HD 3.2) dù docs/03 không liệt kê; xóa route mặc định `GET /api/user` | API `/api/v1` công khai, chỉ đọc, không dùng token; route mặc định không có tên và không có trong docs/05 | `routes/api.php` | TV1 |
 | D11 | 01/12/2026 | Chốt **7 hộ mở cửa** (2 hộ chính + 5 hộ phụ), không phải 6 | Seeder và docs/08 đã thống nhất 7; TC05/TC26 chỉ cần có cả hộ mở lẫn hộ đóng (7/3 vẫn đạt) | docs/03 mục 7.6 | TV1 |
+| D12 | 02/12/2026 | **Hộ active** = `workshops.approved_at` khác null **và** `users.status = active` (user chủ hộ) | `workshops` không có cột trạng thái; docs/04 ghi "hộ `active`" mà không nói lấy từ cột nào. Hộ bị khóa phải biến mất khỏi lời mời và bản đồ | docs/04 mục 8.1, docs/05 mục 9.7 (`api.v1.workshops.map`) | TV1 |
+| D13 | 02/12/2026 | Tạo nháp (`buyer.quotes.store`) ghi `quote_status_logs` null → `draft` + `activity_logs` (`quote_status_changed`) trong cùng giao tác. Xung đột trạng thái: form web → 302 quay lại trang kèm lỗi; JSON (AJAX/`fetch`) → 409 | Dòng thời gian trạng thái đủ từ lúc tạo (TC22); form web không hiển thị được trang 409 thân thiện, khớp cách render `InvalidQuoteTransition` ở docs/02 | docs/04 mục 8.1 + tiêu chí chấp nhận, docs/05 mục 9.3, 9.4, 9.8, docs/07 TC19, TC21 | TV1 |
+| D14 | 02/12/2026 | Bỏ route web `PATCH /quan-tri/duyet-ho/{user}/duyet`; duyệt và từ chối hộ chỉ qua AJAX `ajax.admin.approvals.approve` / `ajax.admin.approvals.reject` (jQuery, không tải lại trang – S1-2) | Một đường duy nhất cho mỗi thao tác, khỏi phải viết hai bản web + AJAX | docs/05 mục 9.5–9.6, HD 9.5 | TV1 |
 
 ## Nhật ký tự động (Claude)
 
@@ -53,3 +56,7 @@
   - TV1: `fix/S0-1-quote-log-cascade`, `fix/S0-2-proof-private-disk`, `docs/S0-1-dong-bo-04-05`; bật branch protection cho main; chuẩn bị `feature/S1-1-A08-xac-thuc-phan-quyen`.
   - TV2: `fix/S0-3-layout-stack-menu` (stack, menu auth/guest, components.css, BOM welcome, docs/06); `feature/S0-3-layout-workspace` nếu nhóm chốt giao cho TV2.
   - TV3: `docs/S0-4-sua-07-08` (ca kiểm thử còn thiếu, ID sai, danh mục chuẩn, nguồn ảnh); chuẩn bị `feature/S1-5-T08-image-service` (hạn chốt ImageService 04/12).
+
+### 02/12/2026 – Sprint 0
+- Đồng bộ docs/00 Mục 5.2 theo HD rev 30 (Sprint 2: hộp thư báo giá + chào giá phía nghệ nhân thuộc TV1, TV3 nhận điều kiện công khai lô); không phải quyết định mới, Mục 12.2 đã ghi S2-2 thuộc TV1. Sửa "6 hộ mở cửa" thành 7 trong docs/00 (D11).
+- D15 để dành cho bảng quy đổi danh mục docs/08 → 7 danh mục (hiện chỉ có trong comment WorkshopSeeder); chờ chốt "Cốc" cùng TV3.

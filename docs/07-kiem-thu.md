@@ -25,9 +25,9 @@ Kiểm thử thủ công theo ca là đủ cho mức cơ bản. Người kiểm 
 | TC16 | T04 | Sau khi gửi, người mua gọi PUT sửa yêu cầu bằng Thunder Client | Bị từ chối |  |
 | TC17 | A03 | 3 hộ chào giá cho yêu cầu 5.000 cốc: Ông Lý nhận 3.000, 2 hộ còn lại mỗi hộ nhận 2.000 (giá và ngày khác nhau) | Trạng thái Bidding; bảng so sánh tự hiện chào giá mới trong 15 giây |  |
 | TC18 | G06, B05 | Phân bổ 3.000 cho Ông Lý + 2.000 cho 1 hộ khác (mỗi phần ≤ số lượng hộ đó chào), bấm Chốt | 2 chào giá accepted, 1 rejected; trạng thái Accepted |  |
-| TC19 | G06, T04 | Phân bổ tổng 4.000 | Nút Chốt bị khóa; gọi API thẳng thì 422 |  |
+| TC19 | G06, T04 | Phân bổ tổng 4.000 | Nút Chốt bị khóa; gửi JSON thẳng thì 422 |  |
 | TC20 | T04 | Mở 2 tab, cùng bấm Chốt | 1 tab thành công, tab kia nhận 409 |  |
-| TC21 | T04 | Hộ sửa chào giá sau khi đã chốt | 409 "Yêu cầu đã chốt" |  |
+| TC21 | T04 | Hộ gửi form sửa chào giá sau khi đã chốt; thử lại bằng JSON | Form: quay lại trang kèm lỗi "Yêu cầu đã chốt" (302); JSON: 409 |  |
 | TC22 | T03 | 2 hộ được chọn lần lượt xác nhận + chọn lô; người mua xác nhận đã nhận | In Production sau hộ thứ 2; Delivered; dòng thời gian trạng thái đủ 6 mốc |  |
 | TC23 | B04 | Từ showroom Bà Xoan bấm "Đặt hàng trực tiếp" | Chỉ Bà Xoan nhận được yêu cầu |  |
 | TC24 | C05 | Admin mời thêm 1 hộ vào yêu cầu đang Bidding | Hộ đó thấy yêu cầu và chào giá được |  |
