@@ -48,7 +48,8 @@ app/
     Artisan/  DashboardController, ProfileController, GalleryController,
               CertificateController, ProductController, LotController,
               MilestoneController, MaterialBatchController, PostController,
-              QuoteInboxController, BidController, QrPrintController
+              QuoteInboxController, BidController, QrPrintController,
+              ImageUploadController
     Buyer/    QuoteRequestController, BidDecisionController
     Admin/    DashboardController, ArtisanApprovalController, UserController,
               NewsController, CategoryController, QuoteMonitorController,
