@@ -3,6 +3,8 @@
 ## 14. Kiểm thử và checklist trước demo (`docs/07-kiem-thu.md`)
 Kiểm thử thủ công theo ca là đủ cho mức cơ bản. Người kiểm thử **khác** người viết code. Chạy toàn bộ sau mỗi sprint và lần cuối ngày 16/12 trên máy demo, sau `php artisan migrate:fresh --seed`.
 
+Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicode_ci) trong phpMyAdmin; `DB_USERNAME`/`DB_PASSWORD` lấy từ `.env` của mỗi máy. Chạy `npm run build` trước, vì trang dùng `@vite` cần `public/build` (D17).
+
 ### 14.1. Ca kiểm thử chính (mỗi ID yêu cầu ít nhất 1 ca)
 
 | Mã ca | ID | Bước thực hiện | Kết quả mong đợi | Đạt? |

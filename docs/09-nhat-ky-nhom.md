@@ -15,6 +15,7 @@
 | D09 | 01/12/2026 | Ảnh giấy xác nhận hội viên của hộ lưu ở disk `local` (`storage/app/private/proofs/...`), chỉ Admin xem qua route riêng có `role:admin` (ví dụ `GET /quan-tri/duyet-ho/{user}/giay-xac-nhan`, trả bằng `Storage::disk('local')->response()`) – làm ở S1-1/S1-2. Ảnh mẫu trong seeder tạm để disk `public` vì là dữ liệu giả | Giấy tờ cá nhân, không được công khai (GT 8.2.5, kiểm soát truy cập; A08, C01) | `database/seeders/WorkshopSeeder.php`, đơn đăng ký hộ, trang duyệt hộ | TV1 |
 | D10 | 01/12/2026 | Giữ `laravel/sanctum` và bảng `personal_access_tokens` (do `php artisan install:api` tạo, HD 3.2) dù docs/03 không liệt kê; xóa route mặc định `GET /api/user` | API `/api/v1` công khai, chỉ đọc, không dùng token; route mặc định không có tên và không có trong docs/05 | `routes/api.php` | TV1 |
 | D11 | 01/12/2026 | Chốt **7 hộ mở cửa** (2 hộ chính + 5 hộ phụ), không phải 6 | Seeder và docs/08 đã thống nhất 7; TC05/TC26 chỉ cần có cả hộ mở lẫn hộ đóng (7/3 vẫn đạt) | docs/03 mục 7.6 | TV1 |
+| D17 | 02/12/2026 | Test tự động dùng MySQL, CSDL `vcraft_test` (utf8mb4_unicode_ci), thay cho SQLite `:memory:` mặc định: `phpunit.xml` chỉ ghi `DB_CONNECTION=mysql`, `DB_DATABASE=vcraft_test`; `DB_USERNAME`/`DB_PASSWORD` lấy từ `.env` của mỗi máy | Migration có chỉ mục FULLTEXT mà SQLite không hỗ trợ, nên `RefreshDatabase` bị lỗi | `phpunit.xml`, AGENTS.md (mục Lệnh), docs/07 | TV1 |
 
 ## Nhật ký tự động (Claude)
 
