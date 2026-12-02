@@ -4,19 +4,19 @@
 > Khi thiết kế thay đổi, phải cập nhật tệp này trước khi sửa code.
 ## 2. Bảng truy vết yêu cầu (không bỏ sót)
 
-Có **42 yêu cầu** gom từ 3 nguồn: **Đề** = tệp vCraft.pdf (kèm số mục), **GV** = lời giảng viên trong bản ghi âm, **YT** = tài liệu ý tưởng của nhóm. Thêm yêu cầu ngầm **GT** = áp dụng toàn bộ giáo trình. Bảng này cũng là nội dung tệp `docs/01-yeu-cau.md`; cột "Xong" dùng để tích khi kiểm thử (Mục 14).
+Có **42 yêu cầu** gom từ 3 nguồn: **Đề** = tệp vCraft.pdf (kèm số mục), **GV** = lời giảng viên trong bản ghi âm, **YT** = tài liệu ý tưởng của nhóm. Thêm yêu cầu ngầm **GT** = áp dụng toàn bộ giáo trình. Bảng này cũng là nội dung tệp `docs/01-yeu-cau.md`; cột "Xong" dùng để tích khi kiểm thử (HD Mục 14).
 
 ### 2.1. Yêu cầu chung
 
 | ID | Yêu cầu | Nguồn | Cách đáp ứng trong vCraft | Phụ trách | Xong |
 | --- | --- | --- | --- | --- | --- |
-| G01 | Làm theo nhóm 3 sinh viên | Đề 1 | Phân công ở Mục 4 | Cả nhóm |  |
-| G02 | Tự chọn công nghệ frontend/backend | Đề 1, GV | Laravel + MySQL + Blade/CSS thuần (Mục 3) | TV1 |  |
-| G03 | Trình bày bằng demo trực tiếp, không cần slide/doc; thi đợt 2 (tuần 16–17) | Đề 1, GV | Kịch bản demo Mục 15; tài liệu chỉ dùng nội bộ để vibe code | Cả nhóm |  |
+| G01 | Làm theo nhóm 3 sinh viên | Đề 1 | Phân công ở HD Mục 4 | Cả nhóm |  |
+| G02 | Tự chọn công nghệ frontend/backend | Đề 1, GV | Laravel + MySQL + Blade/CSS thuần (HD Mục 3) | TV1 |  |
+| G03 | Trình bày bằng demo trực tiếp, không cần slide/doc; thi đợt 2 (tuần 16–17) | Đề 1, GV | Kịch bản demo HD Mục 15; tài liệu chỉ dùng nội bộ để vibe code | Cả nhóm |  |
 | G04 | Chọn một nghề truyền thống | Đề 2 | Gốm Bát Tràng | Cả nhóm |  |
 | G05 | "Triển lãm số": mỗi hộ có không gian riêng kể chuyện, trưng bày sản phẩm độc bản, minh bạch quy trình | Đề 2 | Trang showroom `/ho-san-xuat/{slug}`; cờ "Độc bản" trên sản phẩm; truy xuất lô | TV2, TV3 |  |
 | G06 | Hệ thống giúp BQL phân bổ đơn lớn cho **nhiều hộ cùng thực hiện** | Đề 2 | Người mua chấp nhận **nhiều chào giá**, mỗi hộ một phần số lượng; Admin mời thêm hộ vào yêu cầu (C05) | TV1 |  |
-| GT | Áp dụng được toàn bộ nội dung giáo trình | Nhóm | Bảng ánh xạ Chương 1–10 ở Mục 13 | Cả nhóm |  |
+| GT | Áp dụng được toàn bộ nội dung giáo trình | Nhóm | Bảng ánh xạ Chương 1–10 ở HD Mục 13 | Cả nhóm |  |
 
 ### 2.2. Hộ gia đình / Nghệ nhân (Artisan)
 
@@ -46,7 +46,7 @@ Có **42 yêu cầu** gom từ 3 nguồn: **Đề** = tệp vCraft.pdf (kèm s�
 | B09 | Trang chủ: thấy bản đồ làng ngay đầu; bên dưới là câu chuyện về làng, ông tổ nghề | GV | Hero = bản đồ toàn màn hình; các section: Câu chuyện làng, Ông tổ nghề, Hộ tiêu biểu, Sản phẩm, Tin tức | TV2 |  |
 | B10 | Bấm ghim → popup thông tin vắn tắt → mở showroom của hộ | Đề 4.3, GV | Popup: ảnh nhỏ, tên, trạng thái mở cửa, giờ mở, nút "Vào showroom" | TV2 |  |
 | B11 | Linh thú dễ thương hỏi đáp khám phá câu chuyện làng nghề, có nút xin gợi ý | YT | Widget React nổi góc phải: câu hỏi, 4 lựa chọn, gợi ý 1/4…4/4, giải thích, điểm | TV2 |  |
-| B12 | Hai hộ chính theo 2 hướng khác nhau, đủ bán hàng, giới thiệu, sản phẩm, câu chuyện | YT | Dữ liệu mẫu đầy đủ cho Bà Xoan và Ông Lý (Mục 1.2) | TV3 |  |
+| B12 | Hai hộ chính theo 2 hướng khác nhau, đủ bán hàng, giới thiệu, sản phẩm, câu chuyện | YT | Dữ liệu mẫu đầy đủ cho Bà Xoan và Ông Lý (HD Mục 1.2) | TV3 |  |
 | B13 | Bản đồ cấp làng: vào làng trước, phóng to thấy các nhà như showroom | YT, GV | Đường bao làng (polygon) + zoom mặc định cấp làng; click làng thì bay tới các ghim hộ | TV2 |  |
 
 ### 2.4. Quản trị viên (Admin – Chủ tịch xã / Hội làng nghề)
@@ -58,7 +58,7 @@ Có **42 yêu cầu** gom từ 3 nguồn: **Đề** = tệp vCraft.pdf (kèm s�
 | C03 | Quảng bá, xúc tiến đầu tư | GV | Chuyên mục tin "Xúc tiến – quảng bá"; tin nổi bật lên trang chủ | TV1 |  |
 | C04 | BQL yêu cầu mỗi lô phải có thông tin truy xuất | GV | Lô chỉ được công khai khi có ≥ 3 mốc, mỗi mốc ≥ 1 ảnh và có ít nhất 1 lô nguyên liệu; Admin ẩn được lô/sản phẩm vi phạm | TV3 (+TV1) |  |
 | C05 | Hỗ trợ phân bổ đơn lớn | Đề 2 | Trang giám sát mọi yêu cầu báo giá; nút "Mời thêm hộ"; hủy yêu cầu vi phạm | TV1 |  |
-| C06 | Thống kê, nhật ký hoạt động | GT (Mục 8.2.3) | Dashboard số liệu + bảng `activity_logs` (đăng nhập, duyệt, chấp nhận chào giá, truy cập trái phép) | TV1 |  |
+| C06 | Thống kê, nhật ký hoạt động | GT (HD Mục 8.2.3) | Dashboard số liệu + bảng `activity_logs` (đăng nhập, duyệt, chấp nhận chào giá, truy cập trái phép) | TV1 |  |
 
 ### 2.5. Yêu cầu kỹ thuật
 
@@ -66,10 +66,10 @@ Có **42 yêu cầu** gom từ 3 nguồn: **Đề** = tệp vCraft.pdf (kèm s�
 | --- | --- | --- | --- | --- | --- |
 | T01 | Lưu vòng đời của lô: mảng các mốc thời gian, mỗi mốc có ảnh chứng minh | Đề 4.1 | Bảng `lot_milestones` (1 lô – nhiều mốc) + ảnh đa hình `images` | TV3 |  |
 | T02 | Tự động sinh QR cho mỗi lô; quét ra landing page; sản phẩm cùng lô dùng chung QR của lô | Đề 4.1 | Backend sinh SVG từ URL ngắn `/qr/{token}`; trang sản phẩm hiển thị QR của lô cha | TV3 |  |
-| T03 | Máy trạng thái báo giá: Draft Request → Sent to Artisans → Artisans Bidding → Buyer Accepted → In Production → Delivered | Đề 4.2 | Lớp `QuoteStateMachine` + bảng chuyển trạng thái hợp lệ (Mục 8) | TV1 |  |
+| T03 | Máy trạng thái báo giá: Draft Request → Sent to Artisans → Artisans Bidding → Buyer Accepted → In Production → Delivered | Đề 4.2 | Lớp `QuoteStateMachine` + bảng chuyển trạng thái hợp lệ (HD Mục 8) | TV1 |  |
 | T04 | Logic khóa bản ghi và cập nhật trạng thái | Đề 4.2 | Giao tác + `lockForUpdate()`; khóa sửa khi đã gửi; khóa chào giá khi đã chốt; trả 409 khi xung đột | TV1 |  |
 | T05 | Tích hợp API bản đồ; ghim theo (lat, lng); click ghim xem popup | Đề 4.3 | Leaflet, dữ liệu ghim từ `GET /api/v1/workshops/map` | TV2 |  |
-| T06 | Giao diện đẹp, tập trung hình ảnh; CSS tự làm, không Bootstrap | Đề 4.4, GV | Design system riêng (Mục 10), lưới ảnh lớn, typography có chân | TV2 |  |
+| T06 | Giao diện đẹp, tập trung hình ảnh; CSS tự làm, không Bootstrap | Đề 4.4, GV | Design system riêng (HD Mục 10), lưới ảnh lớn, typography có chân | TV2 |  |
 | T07 | Upload nhiều ảnh | Đề 4.4 | `<input type="file" multiple>`, xem trước, thanh tiến trình (XMLHttpRequest) | TV3 |  |
 | T08 | Tối ưu/resize ảnh ở backend (ảnh điện thoại 2000×2000 → 300–500px, JPEG/PNG nhẹ) | Đề 4.4, GV | `ImageService` sinh 3 cỡ: thumb 400px, medium 800px, large 1600px, JPEG chất lượng 80, xoá ảnh gốc | TV3 |  |
 | T09 | Không chậm khi tải danh sách hàng trăm sản phẩm | Đề 4.4 | Phân trang 24/trang, ảnh thumb + `loading="lazy"`, eager loading tránh N+1, nút "Xem thêm" AJAX; seed 300 sản phẩm để chứng minh | TV2, TV3 |  |
