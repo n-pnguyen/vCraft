@@ -46,7 +46,7 @@ Phần này là hợp đồng dữ liệu giữa tài liệu và seeder cho hai 
 | Model | Quy tắc seeder |
 | --- | --- |
 | `certificates` | Dùng bảng Mục 2.4 và 3.4; `workshop_id` tra theo slug, ngày đổi sang ISO. |
-| `products` | Dùng bảng Mục 2.5 và 3.5; `slug = Str::slug(name)`, `unit = 'chiếc'`, `dimensions = null`, `glaze = null`, `stock = 1`, `status = 'published'`, `hidden_by_admin = false`, `view_count = 0`. “Đồ gia dụng” ánh xạ `bat-dia`; “Cốc” ánh xạ `am-chen`; “Đồ trang trí” ánh xạ `gom-trang-tri`; “Quà tặng” ánh xạ `qua-tang-in-logo`. |
+| `products` | Dùng bảng Mục 2.5 và 3.5; tên danh mục phải thuộc đúng 7 danh mục chuẩn. `slug = Str::slug(name)`, `unit = 'chiếc'`, `dimensions = null`, `glaze = null`, `stock = 1`, `status = 'published'`, `hidden_by_admin = false`, `view_count = 0`. |
 | `production_lots` | Dùng metadata và câu chuyện ở Mục 2.6, 3.6; các cột trạng thái được ghi rõ tại từng lô. |
 | `lot_milestones` | “Công đoạn” là `title`; mã enum `stage` được ghi trong ngoặc; “Ngày” là `happened_on`; số thứ tự là `sort_order`. |
 | `material_batches` | Dùng bảng Mục 2.7 và 3.7; mã enum, số lượng và mô tả đã tách thành cột. |
@@ -145,13 +145,13 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 | Bình men lam Liên Ngư | Bình lọ | 1.850.000 | Có | Bình vẽ sen và cá chép bằng nét lam thủ công | BT-2026-0001 |
 | Bình dáng tỏi Mây Lam | Bình lọ | 1.450.000 | Có | Dáng cổ cao, họa tiết mây cuộn | BT-2026-0001 |
 | Lọ hoa Sen Sớm | Bình lọ | 980.000 | Không | Lọ hoa men trắng, sen lam hai mặt | BT-2026-0001 |
-| Chóe Phúc Thọ | Đồ trang trí | 2.400.000 | Có | Chóe nắp nổi, chữ Phúc Thọ viết tay | BT-2026-0001 |
-| Đĩa cảnh Cá Chép | Đồ trang trí | 750.000 | Có | Đĩa treo tường đường kính 32 cm | BT-2026-0001 |
+| Chóe Phúc Thọ | Gốm trang trí | 2.400.000 | Có | Chóe nắp nổi, chữ Phúc Thọ viết tay | BT-2026-0001 |
+| Đĩa cảnh Cá Chép | Gốm trang trí | 750.000 | Có | Đĩa treo tường đường kính 32 cm | BT-2026-0001 |
 | Bộ trà Trúc Lam | Ấm chén | 1.200.000 | Không | Một ấm, sáu chén, họa tiết trúc | BT-2026-0002 |
 | Ấm trà Song Ngư | Ấm chén | 680.000 | Không | Ấm men trắng, hai cá lam đối xứng | BT-2026-0002 |
 | Cốc trà Hoa Cúc | Ấm chén | 180.000 | Không | Cốc nhỏ vẽ cúc dây | BT-2026-0002 |
 | Bát trà Men Rạn | Ấm chén | 220.000 | Không | Bát trà men rạn màu ngà | BT-2026-0002 |
-| Hộp trà Hương Đồng | Đồ gia dụng | 520.000 | Không | Hộp gốm có nắp kín, trang trí đồng lúa | BT-2026-0002 |
+| Hộp trà Hương Đồng | Bát đĩa | 520.000 | Không | Hộp gốm có nắp kín, trang trí đồng lúa | BT-2026-0002 |
 
 ### 2.6. Lô sản xuất và các mốc
 
@@ -283,16 +283,16 @@ Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: v
 
 | Tên | Danh mục | Giá (VNĐ) | Độc bản? | Mô tả | Lô |
 | --- | --- | ---: | --- | --- | --- |
-| Cốc logo Dáng Trụ | Cốc | 95.000 | Không | Cốc trắng tối giản, nhận in logo | BT-2026-0003 |
-| Cốc Quai Vuông | Cốc | 110.000 | Không | Cốc quà tặng có quai vuông | BT-2026-0003 |
-| Cốc Men Xanh Rêu | Cốc | 125.000 | Không | Cốc men mờ, logo một màu | BT-2026-0003 |
-| Cốc Espresso Mini | Cốc | 75.000 | Không | Cốc nhỏ dùng cho bộ quà tặng | BT-2026-0003 |
+| Cốc logo Dáng Trụ | Ấm chén | 95.000 | Không | Cốc trắng tối giản, nhận in logo | BT-2026-0003 |
+| Cốc Quai Vuông | Ấm chén | 110.000 | Không | Cốc quà tặng có quai vuông | BT-2026-0003 |
+| Cốc Men Xanh Rêu | Ấm chén | 125.000 | Không | Cốc men mờ, logo một màu | BT-2026-0003 |
+| Cốc Espresso Mini | Ấm chén | 75.000 | Không | Cốc nhỏ dùng cho bộ quà tặng | BT-2026-0003 |
 | Bình nước Office | Bình lọ | 320.000 | Không | Bình có nắp, thiết kế cho văn phòng | BT-2026-0003 |
 | Bộ trà Doanh Nghiệp | Ấm chén | 1.450.000 | Không | Một ấm, sáu chén và hộp quà | BT-2026-0004 |
-| Bộ quà Tri Ân | Quà tặng | 890.000 | Không | Hai cốc, khay và hộp giấy | BT-2026-0004 |
-| Hộp trà Logo Nổi | Quà tặng | 540.000 | Không | Hộp gốm nắp kín, logo dập nổi | BT-2026-0004 |
-| Đĩa lưu niệm Kỷ niệm | Quà tặng | 380.000 | Không | Đĩa trưng bày in thông điệp | BT-2026-0004 |
-| Chậu cây Mini Office | Đồ trang trí | 160.000 | Không | Chậu nhỏ cho bàn làm việc | BT-2026-0004 |
+| Bộ quà Tri Ân | Quà tặng in logo | 890.000 | Không | Hai cốc, khay và hộp giấy | BT-2026-0004 |
+| Hộp trà Logo Nổi | Quà tặng in logo | 540.000 | Không | Hộp gốm nắp kín, logo dập nổi | BT-2026-0004 |
+| Đĩa lưu niệm Kỷ niệm | Quà tặng in logo | 380.000 | Không | Đĩa trưng bày in thông điệp | BT-2026-0004 |
+| Chậu cây Mini Office | Gốm trang trí | 160.000 | Không | Chậu nhỏ cho bàn làm việc | BT-2026-0004 |
 
 ### 3.6. Lô sản xuất
 
@@ -373,14 +373,14 @@ vCraft ghi lại cả phần thủ công và phần quản lý. Người xem có
 
 | Tên hộ | Slug | Vĩ độ | Kinh độ | Danh mục | Mở cửa? | Ảnh |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| Gốm An Nhiên | `gom-an-nhien` | 20.9781 | 105.9127 | Đồ trang trí | Có | `ho-phu-an-nhien.jpg` |
+| Gốm An Nhiên | `gom-an-nhien` | 20.9781 | 105.9127 | Gốm trang trí | Có | `ho-phu-an-nhien.jpg` |
 | Xưởng Minh Châu | `xuong-minh-chau` | 20.9776 | 105.9152 | Bình lọ | Không | `ho-phu-minh-chau.jpg` |
 | Gốm Mộc Hà | `gom-moc-ha` | 20.9752 | 105.9121 | Ấm chén | Có | `ho-phu-moc-ha.jpg` |
-| Lò gốm Phúc Thành | `lo-gom-phuc-thanh` | 20.9744 | 105.9145 | Đồ thờ | Không | `ho-phu-phuc-thanh.jpg` |
-| Gốm Lam Việt | `gom-lam-viet` | 20.9762 | 105.9161 | Bình lọ, quà tặng | Có | `ho-phu-lam-viet.jpg` |
-| Xưởng Tre Đất | `xuong-tre-dat` | 20.9790 | 105.9140 | Đồ gia dụng | Có | `ho-phu-tre-dat.jpg` |
-| Gốm Hồng Sa | `gom-hong-sa` | 20.9733 | 105.9132 | Chậu cây | Không | `ho-phu-hong-sa.jpg` |
-| Nhà gốm Bình Minh | `nha-gom-binh-minh` | 20.9801 | 105.9157 | Cốc, quà tặng | Có | `ho-phu-binh-minh.jpg` |
+| Lò gốm Phúc Thành | `lo-gom-phuc-thanh` | 20.9744 | 105.9145 | Đồ thờ cúng | Không | `ho-phu-phuc-thanh.jpg` |
+| Gốm Lam Việt | `gom-lam-viet` | 20.9762 | 105.9161 | Bình lọ, Quà tặng in logo | Có | `ho-phu-lam-viet.jpg` |
+| Xưởng Tre Đất | `xuong-tre-dat` | 20.9790 | 105.9140 | Bát đĩa | Có | `ho-phu-tre-dat.jpg` |
+| Gốm Hồng Sa | `gom-hong-sa` | 20.9733 | 105.9132 | Gốm trang trí | Không | `ho-phu-hong-sa.jpg` |
+| Nhà gốm Bình Minh | `nha-gom-binh-minh` | 20.9801 | 105.9157 | Ấm chén, Quà tặng in logo | Có | `ho-phu-binh-minh.jpg` |
 
 ## 5. Câu hỏi linh thú
 
