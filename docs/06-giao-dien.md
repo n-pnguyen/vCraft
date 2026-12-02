@@ -1,6 +1,6 @@
 # Bản nháp thiết kế giao diện S0-3
 
-Bản nháp theo Mục 10 của tài liệu hướng dẫn; gồm tám ảnh wireframe để nhóm duyệt trước khi đưa vào nhánh tài liệu.
+Bản nháp theo Mục 10 của tài liệu hướng dẫn; gồm chín ảnh wireframe để nhóm duyệt trước khi đưa vào nhánh tài liệu.
 
 ## Ý tưởng trải nghiệm: làng → hộ → câu chuyện và sản phẩm (G05, B01, B02, B09, B10, B12, B13)
 
@@ -60,6 +60,10 @@ Quy tắc: chỉ dùng biến, không viết mã màu rời trong tệp khác. �
 | `pages/*.css` | Riêng từng trang: home, map, showroom, catalog, product, trace, quote, workspace |
 | `print.css` | `@media print` cho trang in nhãn QR và trang truy xuất |
 | `admin.css` | Chỉ vài dòng chỉnh thêm cho Bootstrap trong khu Admin |
+
+### Nạp CSS và JavaScript riêng từng trang
+
+Trong Blade kế thừa `layouts.public`, dùng `@push('styles')` kết hợp `@vite('resources/css/pages/<ten-trang>.css')` cho CSS trang và `@push('scripts')` kết hợp `@vite('resources/js/<ten-tap>.js')` cho JavaScript trang. Các entry tương ứng phải được khai báo trong `vite.config.js` khi thực sự thêm trang. Layout xuất hai stack tại `<head>` và cuối `<body>`.
 
 ### 10.3. Sitemap
 
