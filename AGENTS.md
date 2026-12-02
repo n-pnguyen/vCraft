@@ -48,6 +48,7 @@ Yêu cầu có ID trong docs/01-yeu-cau.md. Luôn ghi ID khi trả lời.
 - composer install && npm install
 - npm run dev            (khi đang code)   | npm run build (trước demo)
 - php artisan migrate:fresh --seed && php artisan storage:link
+- Test: tạo CSDL vcraft_test (utf8mb4_unicode_ci) trong phpMyAdmin, rồi php artisan test
 - Site chạy tại http://vcraft.test (Apache vhost), KHÔNG dùng artisan serve.
 
 ## Tài khoản mẫu (mật khẩu: password)
