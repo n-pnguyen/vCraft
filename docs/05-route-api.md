@@ -73,10 +73,14 @@ Tệp: `routes/auth.php`
 
 | Phương thức + URL | Tên route | Controller@hàm | Middleware | Ghi chú | ID |
 | --- | --- | --- | --- | --- | --- |
-| GET/POST `/dang-nhap` | login | Auth\LoginController@create / @store | `guest`; POST thêm `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
+| GET/POST `/dang-nhap` | GET: login; POST: login.store | Auth\LoginController@create / @store | GET: `guest`; POST `login.store`: `guest`, `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
 | POST `/dang-xuat` | logout | Auth\LoginController@destroy | `auth` | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
-| GET/POST `/dang-ky` | register.buyer | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
-| GET/POST `/dang-ky-ho-san-xuat` | register.artisan | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
+| GET/POST `/dang-ky` | GET: register.buyer; POST: register.buyer.store | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
+| GET/POST `/dang-ky-ho-san-xuat` | GET: register.artisan; POST: register.artisan.store | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
+
+- Route POST mang tên `login.store`, `register.buyer.store`, `register.artisan.store` (một tên chỉ gắn được cho một route). Tên `login` giữ cho GET vì middleware `auth` mặc định chuyển khách về `route('login')`.
+- Đăng nhập không dùng `Auth::attempt()` (hàm này đăng nhập trước khi kịp xét `status`): tìm user → `locked_until` → `Hash::check` → `status` → `Auth::login($user, $remember)`.
+- Sau khi đăng nhập: `redirect()->intended(...)` với trang mặc định admin → `admin.dashboard`, artisan → `artisan.dashboard`. Buyer đăng nhập xong về intended hoặc `home` (khu người mua không có dashboard).
 
 ## 9.3. Khu nghệ nhân `/xuong` (middleware `auth`, `role:artisan`)
 

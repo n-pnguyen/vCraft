@@ -4,7 +4,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Thêm 'role:admin' vào middleware khi đã có middleware role
-Route::prefix('quan-tri')->name('admin.')->middleware(['auth'])->group(function () {
-    //
+Route::prefix('quan-tri')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    // Trang tạm (S1-1); S1-2 đổi sang layouts.admin, S3-3 thay bằng Admin\DashboardController@index
+    Route::view('/', 'admin.dashboard')->name('dashboard');
 });
