@@ -153,7 +153,7 @@ class WorkshopSeeder extends Seeder
             ['Gốm Lam Việt', 'gom-lam-viet', 20.9762, 105.9161, ['binh-lo', 'qua-tang-in-logo'], true, 'mixed'],
             ['Xưởng Tre Đất', 'xuong-tre-dat', 20.9790, 105.9140, ['bat-dia'], true, 'modern'],
             ['Gốm Hồng Sa', 'gom-hong-sa', 20.9733, 105.9132, ['gom-trang-tri'], false, 'modern'],
-            ['Nhà gốm Bình Minh', 'nha-gom-binh-minh', 20.9801, 105.9157, ['qua-tang-in-logo'], true, 'mixed'],
+            ['Nhà gốm Bình Minh', 'nha-gom-binh-minh', 20.9801, 105.9157, ['am-chen', 'qua-tang-in-logo'], true, 'mixed'],
         ];
 
         return array_map(fn ($r) => [
