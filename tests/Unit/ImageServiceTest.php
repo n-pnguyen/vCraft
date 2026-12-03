@@ -5,12 +5,15 @@ namespace Tests\Unit;
 use App\Models\User;
 use App\Models\Workshop;
 use App\Services\ImageService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Tests\ImageTestCase;
+use Tests\TestCase;
 
-class ImageServiceTest extends ImageTestCase
+class ImageServiceTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_it_creates_three_jpeg_sizes_without_storing_the_original(): void
     {
         Storage::fake('public');

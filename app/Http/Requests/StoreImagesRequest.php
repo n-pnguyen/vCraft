@@ -4,9 +4,19 @@ namespace App\Http\Requests;
 
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreImagesRequest extends FormRequest
 {
+    public const OWNER_TYPES = [
+        'product',
+        'production_lot',
+        'lot_milestone',
+        'material_batch',
+        'post',
+        'workshop',
+    ];
+
     public function authorize(): bool
     {
         $user = $this->user();
@@ -21,6 +31,8 @@ class StoreImagesRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'owner_type' => ['required', 'string', Rule::in(self::OWNER_TYPES)],
+            'owner_id' => ['required', 'integer', 'min:1'],
             'images' => ['required', 'array', 'min:1', 'max:20'],
             'images.*' => ['required', 'file', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
         ];
@@ -30,6 +42,11 @@ class StoreImagesRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'owner_type.required' => 'Vui lòng chọn loại dữ liệu nhận ảnh.',
+            'owner_type.in' => 'Loại dữ liệu nhận ảnh không hợp lệ.',
+            'owner_id.required' => 'Vui lòng chọn dữ liệu nhận ảnh.',
+            'owner_id.integer' => 'Mã dữ liệu nhận ảnh không hợp lệ.',
+            'owner_id.min' => 'Mã dữ liệu nhận ảnh không hợp lệ.',
             'images.required' => 'Vui lòng chọn ít nhất một ảnh.',
             'images.array' => 'Danh sách ảnh không hợp lệ.',
             'images.min' => 'Vui lòng chọn ít nhất một ảnh.',
