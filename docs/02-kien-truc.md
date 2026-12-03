@@ -93,6 +93,7 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | --- | --- | --- | --- |
 | `App\Services\ImageProcessor` (interface) | `store(UploadedFile $file, Model $owner, string $folder): Image` | GT 6.2.8; bind interface → `ImageService` trong `AppServiceProvider` | S1-5 |
 | `App\Services\ImageService` implements `ImageProcessor` | `store(...)` như trên | Intervention Image v3, driver GD: xoay theo EXIF, `scaleDown` cạnh dài 1600/800/400px, JPEG quality 80; lưu `storage/app/public/uploads/{folder}/{id}/{uuid}_{size}.jpg`; **không lưu ảnh gốc**; tạo bản ghi `images` (morph); `try/catch`, lỗi thì ném exception thân thiện | S1-5 |
+| | `storeDocumentImage(UploadedFile $file, string $folder, int $ownerId): string` | Ảnh chứng nhận (A01) vẫn đi qua `ImageService`: xoay theo EXIF, `scaleDown` cạnh dài tối đa 1600px, encode JPEG quality 80, không lưu ảnh gốc; trả đường dẫn để ghi vào `certificates.file_path`. PDF không phải ảnh nên lưu trực tiếp trên disk `public` | S1-6 |
 | `App\Services\QrService` | `svgForLot(ProductionLot $lot, int $size = 200): string` | Nội dung QR = `rtrim(config('app.url'), '/') . '/qr/' . $lot->qr_token`; sinh lúc hiển thị nên đổi tên miền không cần sinh lại | S2-8 |
 | | `svgForMaterial(...)` | "Tương tự `svgForLot`" (HD chưa ghi tham số) cho `material_batches` | S2-8 |
 | `App\Services\QuoteStateMachine` | `const TRANSITIONS` (bên dưới) | Cách **duy nhất** để đổi `quote_requests.status` | S2-1 |
