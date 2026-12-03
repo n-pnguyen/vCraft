@@ -5,4 +5,4 @@
 use Illuminate\Support\Facades\Route;
 
 // Trang tạm; thay bằng Public\HomeController@index (B09, B13)
-Route::view('/', 'welcome')->name('home');
+Route::view('/', 'public.home')->name('home');
