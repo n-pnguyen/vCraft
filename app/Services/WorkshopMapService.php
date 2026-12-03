@@ -6,13 +6,14 @@ use App\Models\User;
 use App\Models\Workshop;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Route;
 
 class WorkshopMapService
 {
     public function workshops(bool $openOnly = false): Collection
     {
         return Workshop::query()
-            ->with('images')
+            ->with(['images' => fn ($query) => $query->limit(1)])
             ->whereNotNull('approved_at')
             ->whereNotNull('latitude')->whereNotNull('longitude')
             ->whereHas('user', fn ($query) => $query->where('status', User::STATUS_ACTIVE))
@@ -29,7 +30,7 @@ class WorkshopMapService
                 'style' => $workshop->style,
                 'thumb' => $workshop->images->first()?->path_thumb ? Storage::disk('public')->url($workshop->images->first()->path_thumb) : null,
                 'short_intro' => $workshop->short_intro,
-                'url' => url('/ho-san-xuat/'.rawurlencode($workshop->slug)),
+                'url' => Route::has('workshops.show') ? route('workshops.show', ['workshop' => $workshop->slug]) : null,
             ]);
     }
 }

@@ -37,7 +37,7 @@
     </section>
     <section class="home-story container" id="cau-chuyen" aria-labelledby="story-title">
         <div class="home-story__copy"><p class="home-map__eyebrow">CÂU CHUYỆN LÀNG</p><h2 id="story-title">Đất kể chuyện.<br>Người giữ hồn.</h2><p>Khám phá những câu chuyện, bàn tay và công đoạn tạo nên sản phẩm gốm của các hộ trong làng.</p><a href="#centre-title">Tìm hiểu thêm <span aria-hidden="true">↗</span></a></div>
-        <figure class="home-story__visual"><img src="{{ asset('images/gom-minh-hoa.png') }}" alt="Hình minh họa bình gốm men lam trong không gian xưởng" loading="lazy" width="1672" height="941"><figcaption>Hình ảnh minh họa</figcaption></figure>
+        <figure class="home-story__visual"><img src="{{ asset('images/gom-minh-hoa.jpg') }}" alt="Hình minh họa bình gốm men lam trong không gian xưởng" loading="lazy" width="1200" height="675"><figcaption>Hình ảnh minh họa</figcaption></figure>
     </section>
     <section class="home-section home-section--surface"><div class="container home-section__narrow"><p class="home-map__eyebrow">NHỮNG NGƯỜI GIỮ NGHỀ</p><h2>Mỗi xưởng. Một thế giới riêng.</h2><p>Từ truyền thống đến hiện đại, mỗi xưởng có một câu chuyện riêng để kể.</p></div></section>
     <section class="home-section home-section--surface" aria-labelledby="centre-title">
