@@ -17,6 +17,20 @@
   --shadow-card: 0 2px 12px rgba(42, 36, 32, .08);
   --container: 1200px;
 }
+/* GT 3.11.2: bảng màu khi người dùng chọn giao diện tối. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1C1917;
+  --color-surface: #2A2521;
+  --color-ink: #F7F1E6;
+  --color-muted: #C5B7AB;
+  --color-primary: #AFCBF1;
+  --color-accent: #F0B394;
+  --color-celadon: #A8D2C0;
+  --color-line: #51453C;
+  --color-danger: #FF9A91;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, .3);
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); line-height: 1.6; }

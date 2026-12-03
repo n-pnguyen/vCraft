@@ -10,7 +10,9 @@
 @section('content')
     <section class="auth container">
         <div class="auth__card">
+            <p class="auth__eyebrow">BẮT ĐẦU HÀNH TRÌNH</p>
             <h1 class="auth__title">Đăng ký người mua</h1>
+            <p class="auth__lead">Tạo tài khoản để kết nối với những hộ làm gốm Bát Tràng.</p>
 
             <form class="auth-form" method="POST" action="{{ route('register.buyer.store') }}">
                 @csrf
