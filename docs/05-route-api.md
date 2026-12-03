@@ -71,51 +71,59 @@ Lô chưa công khai (`is_public = false`) hoặc bị Admin ẩn → `/truy-xua
 
 Tệp: `routes/auth.php`
 
-| Phương thức + URL | Tên route | Ghi chú | ID |
-| --- | --- | --- | --- |
-| GET/POST `/dang-nhap` | login | `throttle:5,1`; sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
-| POST `/dang-xuat` | logout | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
-| GET/POST `/dang-ky` | register.buyer | buyer tự kích hoạt (`status = active`) | B06 |
-| GET/POST `/dang-ky-ho-san-xuat` | register.artisan | tạo tài khoản `pending` (A08) | A08 |
+| Phương thức + URL | Tên route | Controller@hàm | Middleware | Ghi chú | ID |
+| --- | --- | --- | --- | --- | --- |
+| GET/POST `/dang-nhap` | GET: login; POST: login.store | Auth\LoginController@create / @store | GET: `guest`; POST `login.store`: `guest`, `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
+| POST `/dang-xuat` | logout | Auth\LoginController@destroy | `auth` | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
+| GET/POST `/dang-ky` | GET: register.buyer; POST: register.buyer.store | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
+| GET/POST `/dang-ky-ho-san-xuat` | GET: register.artisan; POST: register.artisan.store | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
+
+- Route POST mang tên `login.store`, `register.buyer.store`, `register.artisan.store` (một tên chỉ gắn được cho một route). Tên `login` giữ cho GET vì middleware `auth` mặc định chuyển khách về `route('login')`.
+- Đăng nhập không dùng `Auth::attempt()` (hàm này đăng nhập trước khi kịp xét `status`): tìm user → `locked_until` → `Hash::check` → `status` → `Auth::login($user, $remember)`.
+- Sau khi đăng nhập: `redirect()->intended(...)` với trang mặc định admin → `admin.dashboard`, artisan → `artisan.dashboard`. Buyer đăng nhập xong về intended hoặc `home` (khu người mua không có dashboard).
 
 ## 9.3. Khu nghệ nhân `/xuong` (middleware `auth`, `role:artisan`)
 
 Tệp: `routes/artisan.php`. Mọi route kiểm tra **quyền sở hữu**: dữ liệu không thuộc xưởng của mình → 403.
 
-| Phương thức + URL | Tên route | ID |
-| --- | --- | --- |
-| GET `/xuong` | artisan.dashboard | – |
-| GET/PUT `/xuong/ho-so` | artisan.profile.edit / artisan.profile.update | A01, A07 |
-| POST `/xuong/anh-xuong` | artisan.gallery.store | A01, T07 |
-| DELETE `/xuong/anh-xuong/{image}` | artisan.gallery.destroy | A01 |
-| resource `/xuong/chung-nhan` | artisan.certificates.* | A01 |
-| resource `/xuong/san-pham` | artisan.products.* (index, create, store, edit, update, destroy) | A02 |
-| resource `/xuong/lo-san-xuat` | artisan.lots.* | A05 |
-| PATCH `/xuong/lo-san-xuat/{lot}/cong-khai` | artisan.lots.publish | C04 |
-| GET `/xuong/lo-san-xuat/{lot}/in-qr` | artisan.lots.print | T02 |
-| resource `/xuong/nguyen-lieu` | artisan.materials.* | A06 |
-| resource `/xuong/bai-viet` | artisan.posts.* | A04 |
-| GET `/xuong/bao-gia` | artisan.quotes.index | A03 |
-| GET `/xuong/bao-gia/{quote}` | artisan.quotes.show | A03 |
-| POST `/xuong/bao-gia/{quote}/chao-gia` | artisan.bids.store | A03, T04 |
-| PUT `/xuong/bao-gia/{quote}/chao-gia` | artisan.bids.update | A03, T04 |
-| DELETE `/xuong/bao-gia/{quote}/chao-gia` | artisan.bids.destroy (rút chào giá) | A03, T04 |
-| PATCH `/xuong/chao-gia/{bid}/xac-nhan` | artisan.bids.confirm (chọn lô, bắt đầu sản xuất) | T03 |
+Controller nằm trong `App\Http\Controllers\Artisan\` (docs/02 mục 2).
 
-Chào giá: hộ không có trong `quote_invitations` → 403; yêu cầu không ở `sent`/`bidding` hoặc quá `bidding_deadline` → 409 (xem docs/04 mục 8.2).
+| Phương thức + URL | Tên route | Controller@hàm | ID |
+| --- | --- | --- | --- |
+| GET `/xuong` | artisan.dashboard | DashboardController@index | – |
+| GET/PUT `/xuong/ho-so` | artisan.profile.edit / artisan.profile.update | ProfileController@edit / @update | A01, A07 |
+| POST `/xuong/anh-xuong` | artisan.gallery.store | GalleryController@store | A01, T07 |
+| DELETE `/xuong/anh-xuong/{image}` | artisan.gallery.destroy | GalleryController@destroy | A01 |
+| resource `/xuong/chung-nhan` | artisan.certificates.* | CertificateController (resource) | A01 |
+| resource `/xuong/san-pham` | artisan.products.* (index, create, store, edit, update, destroy) | ProductController (resource) | A02 |
+| resource `/xuong/lo-san-xuat` | artisan.lots.* | LotController (resource) | A05 |
+| PATCH `/xuong/lo-san-xuat/{lot}/cong-khai` | artisan.lots.publish | LotController@publish | C04 |
+| GET `/xuong/lo-san-xuat/{lot}/in-qr` | artisan.lots.print | QrPrintController@show | T02 |
+| resource `/xuong/nguyen-lieu` | artisan.materials.* | MaterialBatchController (resource) | A06 |
+| resource `/xuong/bai-viet` | artisan.posts.* | PostController (resource) | A04 |
+| GET `/xuong/bao-gia` | artisan.quotes.index | QuoteInboxController@index | A03 |
+| GET `/xuong/bao-gia/{quote}` | artisan.quotes.show | QuoteInboxController@show | A03 |
+| POST `/xuong/bao-gia/{quote}/chao-gia` | artisan.bids.store | BidController@store | A03, T04 |
+| PUT `/xuong/bao-gia/{quote}/chao-gia` | artisan.bids.update | BidController@update | A03, T04 |
+| DELETE `/xuong/bao-gia/{quote}/chao-gia` | artisan.bids.destroy (rút chào giá) | BidController@destroy | A03, T04 |
+| PATCH `/xuong/chao-gia/{bid}/xac-nhan` | artisan.bids.confirm (chọn lô, bắt đầu sản xuất) | BidController@confirm | T03 |
+
+Chào giá: hộ không có trong `quote_invitations` → 403; yêu cầu không ở `sent`/`bidding` hoặc quá `bidding_deadline` → gửi form thì quay lại trang kèm lỗi (302), gửi JSON thì 409 (D13, xem docs/04 mục 8.2).
 
 ## 9.4. Khu người mua `/tai-khoan` (middleware `auth`, `role:buyer`)
 
 Tệp: `routes/buyer.php`
 
-| Phương thức + URL | Tên route | ID |
-| --- | --- | --- |
-| resource `/tai-khoan/yeu-cau-bao-gia` | buyer.quotes.* (sửa/xóa chỉ khi `draft`) | B03 |
-| GET `/tai-khoan/yeu-cau-bao-gia/tao?ho={slug}` | buyer.quotes.create (có `?ho=` → đặt thẳng, type `direct`) | B04 |
-| PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/gui` | buyer.quotes.send | T03 |
-| POST `/tai-khoan/yeu-cau-bao-gia/{quote}/chot` | buyer.quotes.accept (danh sách bid + `allocated_quantity`) | B05, T04 |
-| PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/da-nhan` | buyer.quotes.delivered | T03 |
-| PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/huy` | buyer.quotes.cancel | T03 |
+Controller nằm trong `App\Http\Controllers\Buyer\` (docs/02 mục 2).
+
+| Phương thức + URL | Tên route | Controller@hàm | ID |
+| --- | --- | --- | --- |
+| resource `/tai-khoan/yeu-cau-bao-gia` | buyer.quotes.* (sửa/xóa chỉ khi `draft`; `store` tạo nháp và ghi log, D13) | QuoteRequestController (resource) | B03 |
+| GET `/tai-khoan/yeu-cau-bao-gia/tao?ho={slug}` | buyer.quotes.create (có `?ho=` → đặt thẳng, type `direct`) | QuoteRequestController@create | B04 |
+| PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/gui` | buyer.quotes.send | QuoteRequestController@send | T03 |
+| POST `/tai-khoan/yeu-cau-bao-gia/{quote}/chot` | buyer.quotes.accept (danh sách bid + `allocated_quantity`). Trang so sánh gửi bằng `fetch` kèm `Accept: application/json`, nên xung đột nhận **409** JSON (docs/06 "bắt lỗi 409", TC20) | BidDecisionController@accept | B05, T04 |
+| PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/da-nhan` | buyer.quotes.delivered | QuoteRequestController@delivered | T03 |
+| PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/huy` | buyer.quotes.cancel | QuoteRequestController@cancel | T03 |
 
 Mẫu body `POST .../chot` (JSON hoặc form):
 
@@ -128,47 +136,57 @@ Mẫu body `POST .../chot` (JSON hoặc form):
 }
 ```
 
-Tổng `allocated_quantity` ≠ `quantity` → 422; yêu cầu không còn ở `bidding` → 409.
+Tổng `allocated_quantity` ≠ `quantity` → 422; yêu cầu không còn ở `bidding` → 409 (gửi JSON; nếu gửi form thì quay lại trang kèm lỗi, 302 – D13).
 
 ## 9.5. Khu quản trị `/quan-tri` (middleware `auth`, `role:admin`)
 
 Tệp: `routes/admin.php`. Giao diện Bootstrap 5 + jQuery.
 
-| Phương thức + URL | Tên route | ID |
-| --- | --- | --- |
-| GET `/quan-tri` | admin.dashboard (số liệu từ StatsRepository – PDO) | C06 |
-| GET `/quan-tri/duyet-ho` | admin.approvals.index (nút Duyệt gọi AJAX `ajax.admin.approvals.approve`, mục 9.6) | C01 |
-| GET `/quan-tri/duyet-ho/{user}/giay-xac-nhan` | admin.approvals.proof (trả ảnh từ disk `local` bằng `Storage::disk('local')->response()`, D09) | C01 |
-| PATCH `/quan-tri/duyet-ho/{user}/tu-choi` | admin.approvals.reject (bắt buộc lý do) | C01 |
-| resource `/quan-tri/nguoi-dung` | admin.users.* | C01 |
-| PATCH `/quan-tri/nguoi-dung/{user}/khoa` | admin.users.lock | C01 |
-| PATCH `/quan-tri/nguoi-dung/{user}/mo-khoa` | admin.users.unlock | C01 |
-| resource `/quan-tri/tin-tuc` | admin.news.* | C02, C03 |
-| resource `/quan-tri/danh-muc` | admin.categories.* | B01 |
-| GET `/quan-tri/bao-gia` | admin.quotes.index | C05 |
-| POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | C05 |
-| PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel | C05 |
-| PATCH `/quan-tri/kiem-duyet/{type}/{id}/an` | admin.moderation.hide (`type` = `san-pham` \| `lo`) | C04 |
-| PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.unhide | C04 |
-| GET `/quan-tri/nhat-ky` | admin.logs.index | C06 |
-| resource `/quan-tri/cau-hoi-linh-thu` | admin.quiz.* | B11 |
+Controller nằm trong `App\Http\Controllers\Admin\` (docs/02 mục 2). Duyệt và từ chối hộ không có route web, chỉ qua AJAX ở mục 9.6 (D14).
+
+| Phương thức + URL | Tên route | Controller@hàm | ID |
+| --- | --- | --- | --- |
+| GET `/quan-tri` | admin.dashboard (số liệu từ StatsRepository – PDO) | DashboardController@index | C06 |
+| GET `/quan-tri/duyet-ho` | admin.approvals.index (nút Duyệt/Từ chối gọi AJAX `ajax.admin.approvals.approve` / `.reject`, mục 9.6) | ArtisanApprovalController@index | C01 |
+| GET `/quan-tri/duyet-ho/{user}/giay-xac-nhan` | admin.approvals.proof (trả ảnh từ disk `local` bằng `Storage::disk('local')->response()`, D09) | ArtisanApprovalController@proof | C01 |
+| resource `/quan-tri/nguoi-dung` | admin.users.* | UserController (resource) | C01 |
+| PATCH `/quan-tri/nguoi-dung/{user}/khoa` | admin.users.lock | UserController@lock | C01 |
+| PATCH `/quan-tri/nguoi-dung/{user}/mo-khoa` | admin.users.unlock | UserController@unlock | C01 |
+| resource `/quan-tri/tin-tuc` | admin.news.* (ảnh tin tức upload qua form này, controller gọi `ImageService` trực tiếp, không dùng `ajax.images.store`) | NewsController (resource) | C02, C03 |
+| resource `/quan-tri/danh-muc` | admin.categories.* | CategoryController (resource) | B01 |
+| GET `/quan-tri/bao-gia` | admin.quotes.index | QuoteMonitorController@index | C05 |
+| POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | QuoteMonitorController@invite | C05 |
+| PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel | QuoteMonitorController@cancel | C05 |
+| PATCH `/quan-tri/kiem-duyet/{type}/{id}/an` | admin.moderation.hide (`type` = `san-pham` \| `lo`) | ModerationController@hide | C04 |
+| PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.unhide | ModerationController@unhide | C04 |
+| GET `/quan-tri/nhat-ky` | admin.logs.index | ActivityLogController@index | C06 |
+| resource `/quan-tri/cau-hoi-linh-thu` | admin.quiz.* | QuizQuestionController (resource) | B11 |
 
 ## 9.6. AJAX nội bộ (phiên + header `X-CSRF-TOKEN`)
 
 Tệp: `routes/ajax.php`. Gửi kèm `Accept: application/json` để lỗi validation trả 422 JSON thay vì redirect.
 
-| Phương thức + URL | Tên route | Trả về | Dùng ở | ID |
-| --- | --- | --- | --- | --- |
-| GET `/ajax/san-pham?page=2&...` | ajax.products.index | **mẩu HTML** `partials/product-grid` (GT 6.5) | Nút "Xem thêm" trang danh mục | T09 |
-| GET `/ajax/goi-y?q=men+lam` | ajax.suggest | JSON 8 gợi ý (sản phẩm + hộ) | Ô tìm kiếm | B08 |
-| POST `/ajax/anh` (multipart, nhiều tệp) | ajax.images.store | 201 + JSON danh sách ảnh đã resize | Upload nhiều ảnh, thanh tiến trình | T07, T08 |
-| POST `/ajax/lo/{lot}/moc` | ajax.milestones.store | 201 + JSON mốc | Thêm mốc không tải lại trang | T01 |
-| PUT `/ajax/moc/{milestone}` | ajax.milestones.update | 200 + JSON mốc | Sửa mốc | T01 |
-| DELETE `/ajax/moc/{milestone}` | ajax.milestones.destroy | 204 | Xóa mốc | T01 |
-| GET `/ajax/yeu-cau/{quote}/chao-gia` | ajax.quotes.bids | JSON danh sách chào giá | Bảng so sánh tự làm mới 15 giây | B05 |
-| PATCH `/ajax/quan-tri/duyet-ho/{user}` | ajax.admin.approvals.approve | JSON | Admin duyệt bằng jQuery `$.ajax`, không tải lại trang (S1-2). Đây là route duyệt **duy nhất**, không có bản web | C01 |
+| Phương thức + URL | Tên route | Controller@hàm | Middleware | Trả về | Dùng ở | ID |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET `/ajax/san-pham?page=2&...` | ajax.products.index | Public\ProductController@loadMore | – | **mẩu HTML** `partials/product-grid` (GT 6.5) | Nút "Xem thêm" trang danh mục | T09 |
+| GET `/ajax/goi-y?q=men+lam` | ajax.suggest | Public\SearchController@suggest | – | JSON 8 gợi ý (sản phẩm + hộ) | Ô tìm kiếm | B08 |
+| POST `/ajax/anh` (multipart, nhiều tệp) | ajax.images.store | Artisan\ImageUploadController@store | `auth`, `role:artisan` | 201 + JSON danh sách ảnh đã resize | Upload nhiều ảnh, thanh tiến trình (S1-5) | T07, T08 |
+| POST `/ajax/lo/{lot}/moc` | ajax.milestones.store | Artisan\MilestoneController@store | `auth`, `role:artisan` | 201 + JSON mốc | Thêm mốc không tải lại trang | T01 |
+| PUT `/ajax/moc/{milestone}` | ajax.milestones.update | Artisan\MilestoneController@update | `auth`, `role:artisan` | 200 + JSON mốc | Sửa mốc | T01 |
+| DELETE `/ajax/moc/{milestone}` | ajax.milestones.destroy | Artisan\MilestoneController@destroy | `auth`, `role:artisan` | 204 | Xóa mốc | T01 |
+| GET `/ajax/yeu-cau/{quote}/chao-gia` | ajax.quotes.bids | Buyer\BidDecisionController@index | `auth`, `role:buyer` | JSON danh sách chào giá | Bảng so sánh tự làm mới 15 giây | B05 |
+| PATCH `/ajax/quan-tri/duyet-ho/{user}` | ajax.admin.approvals.approve | Admin\ArtisanApprovalController@approve | `auth`, `role:admin` | JSON | Admin duyệt bằng jQuery `$.ajax`, không tải lại trang (S1-2) | C01 |
+| PATCH `/ajax/quan-tri/duyet-ho/{user}/tu-choi` | ajax.admin.approvals.reject | Admin\ArtisanApprovalController@reject | `auth`, `role:admin` | JSON; thiếu `reject_reason` → 422 | Admin từ chối bằng jQuery `$.ajax`, bắt buộc lý do (S1-2) | C01 |
 
-Route `/ajax/...` của nghệ nhân, người mua, Admin vẫn gắn middleware `auth` + `role:` tương ứng và kiểm tra quyền sở hữu.
+- Cột Middleware ghi trạng thái đích; `role:*` chỉ gắn được sau khi có `EnsureRole` (S1-1, D05). Mọi route trong bảng vẫn có `web` (phiên + CSRF).
+- Duyệt/từ chối hộ chỉ có 2 route AJAX trên, không có bản web (D14).
+- Route của nghệ nhân, người mua, Admin còn kiểm tra quyền sở hữu: dữ liệu không thuộc mình → 403.
+
+`ajax.images.store` (S1-5, TV3):
+
+- Kiểm tra bằng `StoreImagesRequest`: `images.*` = `image|mimes:jpeg,png,webp|max:10240`; `owner_type` bắt buộc, thuộc `product`, `production_lot`, `lot_milestone`, `material_batch`, `post`, `workshop`; `owner_id` bắt buộc. Controller đổi `owner_type` sang model tương ứng để ghi `images.imageable_type` / `imageable_id` (docs/03).
+- Controller nạp đối tượng theo `owner_type` + `owner_id` và kiểm tra nó thuộc xưởng của người đang đăng nhập; không thuộc → 403. Sau đó mới gọi `ImageService`.
+- Chỉ dành cho nghệ nhân. Ảnh tin tức của Admin (S2-4) **không** đi qua route này: upload qua form `admin.news.*`, `Admin\NewsController` gọi `ImageService` trực tiếp.
 
 Mẫu phản hồi `GET /ajax/goi-y?q=men+lam`:
 
@@ -221,7 +239,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
 
 | Phương thức + URL | Tên route | Controller | Mô tả | Mã trạng thái | ID |
 | --- | --- | --- | --- | --- | --- |
-| GET `/api/v1/workshops/map?open=1` | api.v1.workshops.map | Api\V1\WorkshopMapController | Ghim bản đồ (chỉ hộ `active` và đã duyệt) | 200 | T05, B02 |
+| GET `/api/v1/workshops/map?open=1` | api.v1.workshops.map | Api\V1\WorkshopMapController | Ghim bản đồ (chỉ hộ active: `workshops.approved_at` khác null và `users.status = active`, D12) | 200 | T05, B02 |
 | GET `/api/v1/workshops/{slug}` | api.v1.workshops.show | Api\V1\WorkshopMapController | Thông tin vắn tắt 1 hộ | 200, 404 | B10 |
 | GET `/api/v1/products?category=&workshop=&q=&page=` | api.v1.products.index | Api\V1\ProductApiController | Danh sách sản phẩm phân trang | 200 | B01 |
 | GET `/api/v1/lots/{qr_token}` | api.v1.lots.show | Api\V1\LotApiController | Toàn bộ hành trình lô (mốc, ảnh, nguyên liệu) | 200, 404 | B07 |
@@ -303,7 +321,7 @@ Lỗi 422 dùng khuôn mặc định của Laravel (kèm `errors` theo từng tr
 | 302 | Sau khi POST form thành công (mẫu Post–Redirect–Get), hoặc chưa đăng nhập |
 | 403 | Đã đăng nhập nhưng sai vai trò hoặc không phải chủ dữ liệu (nghệ nhân A sửa sản phẩm của B) |
 | 404 | Sai slug/token, hoặc lô chưa công khai |
-| 409 | Xung đột trạng thái báo giá (T04) |
+| 409 | Xung đột trạng thái báo giá (T04), chỉ khi gửi JSON (AJAX/`fetch`). Gửi form web thì quay lại trang kèm lỗi (302) – D13 |
 | 419 | Thiếu/hết hạn CSRF token |
 | 422 | Dữ liệu không hợp lệ (kèm danh sách lỗi từng trường) |
 | 429 | Đăng nhập sai quá nhiều lần |

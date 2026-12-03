@@ -35,7 +35,7 @@ Chỉ được hủy khi chưa chốt (`draft`, `sent`, `bidding`). Từ `accept
 
 | Từ | Sang | Ai thực hiện | Điều kiện (sai thì báo lỗi) | Tác động phụ |
 | --- | --- | --- | --- | --- |
-| draft | sent | Người mua (chủ yêu cầu) | Đủ trường bắt buộc; `bidding_deadline` > bây giờ; với `open` phải tìm được ≥ 1 hộ phù hợp | Tạo `quote_invitations`: `open` = mọi hộ `active` có cùng `category_id`; `direct` = chỉ `target_workshop_id`. Ghi `sent_at` |
+| draft | sent | Người mua (chủ yêu cầu) | Đủ trường bắt buộc; `bidding_deadline` > bây giờ; với `open` phải tìm được ≥ 1 hộ phù hợp | Tạo `quote_invitations`: `open` = mọi hộ active (D12) có cùng `category_id`; `direct` = chỉ `target_workshop_id`. Ghi `sent_at` |
 | sent | bidding | Hệ thống | Chào giá đầu tiên được lưu | – |
 | sent, bidding | (giữ nguyên) | Admin | Yêu cầu chưa chốt | "Mời thêm hộ" (C05): thêm dòng `quote_invitations` có `invited_by` |
 | bidding | accepted | Người mua | Chọn ≥ 1 chào giá `submitted`; nhập `allocated_quantity` cho từng cái (≤ `quantity_offered`); **tổng = `quantity`** của yêu cầu | Chào giá được chọn → `accepted`, còn lại → `rejected`; ghi `accepted_at` |
@@ -43,8 +43,13 @@ Chỉ được hủy khi chưa chốt (`draft`, `sent`, `bidding`). Từ `accept
 | in_production | delivered | Người mua | – | Ghi `delivered_at`; hiện QR của các lô gắn với đơn |
 | draft, sent, bidding | cancelled | Người mua hoặc Admin | Nhập lý do | Chào giá đang mở → `rejected`; ghi `cancelled_at`, `cancel_reason` |
 
+- **Hộ active** (D12): `workshops.approved_at` khác null **và** `users.status = active` (user chủ hộ). Bảng `workshops` không có cột trạng thái riêng; hộ bị khóa (`locked`) hoặc chưa duyệt không được mời và không hiện trên bản đồ.
+- **Tạo nháp** (D13): `buyer.quotes.store` tạo `quote_requests` với `status = draft` trong một `DB::transaction`, cùng giao tác ghi 1 dòng `quote_status_logs` (`from_status = null`, `to_status = draft`, `actor_id` = người mua) và 1 dòng `activity_logs` (action `quote_status_changed`). Đây không phải một lần chuyển trạng thái nên không gọi `transition()`.
+
 - Mọi lần chuyển đều ghi một dòng `quote_status_logs` và một dòng `activity_logs` (action `quote_status_changed`).
-- Chuyển không có trong bảng → ném `InvalidQuoteTransition` → trả **HTTP 409** (AJAX, JSON `{"message": "...", "code": "QUOTE_LOCKED"}`) hoặc quay lại trang với thông báo lỗi.
+- Chuyển không có trong bảng → ném `InvalidQuoteTransition` (D13):
+    - gửi JSON (AJAX/`fetch`, `Accept: application/json`) → **HTTP 409**, JSON `{"message": "...", "code": "QUOTE_LOCKED"}`;
+    - gửi form web → **302** quay lại trang (`back()->withErrors(...)`) kèm thông báo lỗi.
 
 ## 8.2. Quy tắc khóa bản ghi (T04)
 
@@ -112,9 +117,10 @@ Ghi chú: các cột thời điểm (`sent_at`, `accepted_at`…) và dòng `act
 
 ## Tiêu chí chấp nhận (Khi… thì…)
 
-- Khi yêu cầu đã `accepted`, nghệ nhân gửi/sửa chào giá thì nhận **409** "Yêu cầu đã chốt".
+- Khi yêu cầu đã `accepted`, nghệ nhân gửi/sửa chào giá bằng form thì quay lại trang kèm lỗi "Yêu cầu đã chốt" (**302**); gửi bằng JSON thì nhận **409** (D13).
+- Khi người mua tạo yêu cầu thì có 1 dòng `quote_status_logs` null → `draft` (D13).
 - Khi người mua gọi PUT sửa yêu cầu không ở `draft` thì bị từ chối.
-- Khi 2 tab cùng bấm Chốt thì 1 tab thành công, tab kia nhận **409**; dữ liệu không bị ghi đôi.
-- Khi tổng `allocated_quantity` ≠ `quantity` thì nút Chốt bị khóa; gọi API thẳng nhận **422**.
+- Khi 2 tab cùng bấm Chốt (trang so sánh gửi bằng `fetch`, JSON) thì 1 tab thành công, tab kia nhận **409**; dữ liệu không bị ghi đôi.
+- Khi tổng `allocated_quantity` ≠ `quantity` thì nút Chốt bị khóa; gửi JSON thẳng nhận **422**.
 - Khi hộ không có trong `quote_invitations` gửi chào giá thì nhận **403**.
 - Khi lô chưa đủ điều kiện C04 mà bật công khai thì bị chặn và hiện danh sách còn thiếu.

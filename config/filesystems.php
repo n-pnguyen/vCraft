@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false, // D09: không sinh route storage.local, ảnh riêng tư chỉ trả qua route Admin
             'throw' => false,
             'report' => false,
         ],

@@ -210,7 +210,7 @@ Giả định thi khoảng tuần 21/12. Nếu lịch thi muộn hơn, kéo dài
 | --- | --- | --- | --- | --- | --- |
 | 0 – Tài liệu & nền | 30/11 – 02/12 | Repo, dự án Laravel, vhost, `AGENTS.md`, `02`, `03`, `04`, migration + model toàn bộ | `06-giao-dien.md`: sitemap, wireframe 8 trang chính, bảng màu, font | `01-yeu-cau.md`, `07-kiem-thu.md` khung, `08-noi-dung-mau.md`; sưu tầm ảnh, viết câu chuyện 2 hộ | `php artisan migrate --seed` chạy trên 3 máy |
 | 1 – Nền tảng | 03/12 – 08/12 | Đăng nhập/đăng ký/đăng xuất, middleware vai trò, đơn đăng ký hộ + Admin duyệt, layout Admin | `base.css`, layout công khai, trang chủ có bản đồ + ghim + popup, danh sách hộ | `ImageService`, hồ sơ xưởng, chứng nhận, CRUD sản phẩm, CRUD lô + mốc | Nghệ nhân được duyệt, đăng lô có ảnh, hộ hiện trên bản đồ |
-| 2 – Nghiệp vụ chính | 09/12 – 13/12 | Yêu cầu báo giá (chung + trực tiếp), chào giá, so sánh, chốt nhiều hộ, máy trạng thái + khóa, tin tức, giám sát báo giá | Showroom, danh mục + lọc + "Xem thêm" AJAX, tìm kiếm gợi ý, landing truy xuất, tin tức | QR + trang in nhãn, nguyên liệu + QR, bài kể chuyện, hộp thư báo giá phía nghệ nhân | Chạy trọn luồng báo giá Draft → Delivered; quét QR ra landing |
+| 2 – Nghiệp vụ chính | 09/12 – 13/12 | Yêu cầu báo giá (chung + trực tiếp), hộp thư báo giá + chào giá phía nghệ nhân, so sánh, chốt nhiều hộ, máy trạng thái + khóa, tin tức, giám sát báo giá | Showroom, danh mục + lọc + "Xem thêm" AJAX, tìm kiếm gợi ý, landing truy xuất, tin tức | QR + trang in nhãn, nguyên liệu + QR, bài kể chuyện, điều kiện công khai lô | Chạy trọn luồng báo giá Draft → Delivered; quét QR ra landing |
 | 3 – Hoàn thiện | 14/12 – 17/12 | Nhật ký hoạt động, thống kê (PDO), script nhập hộ (MySQLi), trang lỗi, rate limit, `.htaccess` | Widget linh thú React, responsive, hiệu ứng CSS, kiểm thử Chrome/Firefox/điện thoại | Seed 300 sản phẩm + 30 câu hỏi linh thú, chạy checklist Mục 14, quay video dự phòng | Bản đóng băng 17/12 |
 | Thi | 18/12 → ngày thi | Sửa lỗi, tập demo 2 lần | Tập demo | Chuẩn bị máy demo + điện thoại + tunnel | Diễn tập đúng kịch bản Mục 15 |
 
@@ -574,7 +574,7 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 | production\_lot\_id | FK production\_lots | lô sản xuất cho đơn này → người mua quét QR được; null |
 | confirmed\_at | DATETIME | hộ xác nhận bắt đầu sản xuất |
 
-**quote\_status\_logs**: `quote_request_id`, `from_status`, `to_status`, `actor_id` (FK users, null = hệ thống), `note`, `created_at`. Hiển thị dòng thời gian trạng thái cho người mua.
+**quote\_status\_logs**: `quote_request_id` (FK, xóa theo), `from_status`, `to_status`, `actor_id` (FK users, null = hệ thống), `note`, `created_at`. Hiển thị dòng thời gian trạng thái cho người mua.
 
 ### 7.4. Tin tức, nhật ký, linh thú
 
@@ -605,7 +605,7 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 | Seeder | Số lượng | Ghi chú |
 | --- | --- | --- |
 | UserSeeder | 1 admin, 10 artisan, 3 buyer | + **1 artisan `pending`** để demo duyệt |
-| WorkshopSeeder | 10 hộ | 2 hộ chính nội dung thật (Mục 6.6), 8 hộ phụ; tọa độ trong làng; 6 hộ mở cửa |
+| WorkshopSeeder | 10 hộ | 2 hộ chính nội dung thật (Mục 6.6), 8 hộ phụ; tọa độ trong làng; 7 hộ mở cửa (D11) |
 | CategorySeeder | 7 |  |
 | LotSeeder | 20 lô, \~120 mốc, 10 lô nguyên liệu | 2 lô của hộ chính có ảnh thật từng mốc |
 | ProductSeeder | **300** (factory) | chứng minh T09; ảnh mẫu dùng chung đã resize sẵn; ≥ 100 sản phẩm danh mục Bình lọ để TC27 bấm "Xem thêm" 3 lần (cần > 72) |
@@ -1137,7 +1137,7 @@ Copy, thay phần trong `< >` nếu cần. Các task còn lại viết theo khu�
 Task S0-1: tạo migration cho đúng 19 bảng trong tài liệu và Model Eloquent tương ứng.
 Ràng buộc:
 - Không thêm/bớt cột so với tài liệu. Khóa ngoại dùng foreignId()->constrained();
-  cascadeOnDelete cho lot_milestones, certificates, bảng nối.
+  cascadeOnDelete cho lot_milestones, certificates, quote_status_logs, bảng nối.
 - Sắp thứ tự migration để khóa ngoại không lỗi.
 - Model có $fillable, $casts (encrypted cho delivery_address, contact_phone; array cho
   options, hints, meta; date/datetime cho cột ngày), đủ quan hệ ở mục 7.5

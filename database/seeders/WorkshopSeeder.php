@@ -67,10 +67,10 @@ class WorkshopSeeder extends Seeder
         $workshop->categories()->attach([$categoryIds['bat-dia'], $categoryIds['am-chen']]);
     }
 
-    // Ảnh mẫu "giấy xác nhận hội viên" vẽ bằng GD, lưu ở disk public để Admin xem trong modal (C01)
+    // Ảnh mẫu "giấy xác nhận hội viên" vẽ bằng GD, lưu ở disk local (private) – chỉ Admin xem qua route riêng (D09, C01)
     private function makeSampleProof(string $slug): string
     {
-        $path = "membership-proofs/{$slug}.jpg";
+        $path = "proofs/{$slug}.jpg";
 
         $img = imagecreatetruecolor(800, 560);
         imagefill($img, 0, 0, imagecolorallocate($img, 250, 246, 236));
@@ -82,7 +82,7 @@ class WorkshopSeeder extends Seeder
 
         ob_start();
         imagejpeg($img, null, 85);
-        Storage::disk('public')->put($path, ob_get_clean());
+        Storage::disk('local')->put($path, ob_get_clean());
         imagedestroy($img);
 
         return $path;
@@ -153,7 +153,7 @@ class WorkshopSeeder extends Seeder
             ['Gốm Lam Việt', 'gom-lam-viet', 20.9762, 105.9161, ['binh-lo', 'qua-tang-in-logo'], true, 'mixed'],
             ['Xưởng Tre Đất', 'xuong-tre-dat', 20.9790, 105.9140, ['bat-dia'], true, 'modern'],
             ['Gốm Hồng Sa', 'gom-hong-sa', 20.9733, 105.9132, ['gom-trang-tri'], false, 'modern'],
-            ['Nhà gốm Bình Minh', 'nha-gom-binh-minh', 20.9801, 105.9157, ['qua-tang-in-logo'], true, 'mixed'],
+            ['Nhà gốm Bình Minh', 'nha-gom-binh-minh', 20.9801, 105.9157, ['am-chen', 'qua-tang-in-logo'], true, 'mixed'],
         ];
 
         return array_map(fn ($r) => [
