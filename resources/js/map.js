@@ -53,7 +53,7 @@ if (element) {
             const title = document.createElement('span'); title.className = 'home-map__item-name'; title.textContent = item.name;
             const status = document.createElement('span'); status.className = `home-map__item-status${item.is_open ? ' home-map__item-status--open' : ''}`; status.textContent = item.is_open ? 'Đang mở cửa' : 'Đang đóng cửa';
             button.append(title, status);
-            button.addEventListener('click', () => { map.setView([item.lat,item.lng], 17); marker.openPopup(); }); row.append(button); list.append(row);
+            button.addEventListener('click', () => { map.setView([item.lat,item.lng], 17, { animate: false }); marker.openPopup(); }); row.append(button); list.append(row);
         });
         message.textContent = visible.length ? `${visible.length} xưởng trên bản đồ` : 'Chưa có xưởng phù hợp.';
     }
