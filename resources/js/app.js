@@ -1,3 +1,5 @@
+import './upload';
+
 // GT 4.4.4: điều khiển menu trên màn hình nhỏ.
 const toggle = document.querySelector('[data-menu-toggle]');
 const menu = document.querySelector('[data-menu]');
