@@ -86,3 +86,30 @@
   - TV1: merge theo thứ tự #14 → #15 → #16 → #17 (sau review); ghi D06, D15, tin tức trên `docs/S0-1-chot-d06-d15`; seeder Bình Minh trên `fix/S0-2-seed-danh-muc-binh-minh`; bật branch protection; S1-2 trên `feature/S1-2-C01-duyet-ho-admin`.
   - TV2: review #13, #16; S1-3 trên `feature/S1-3-B10-trang-chu-ban-do`.
   - TV3: sửa #13 (test + hợp đồng upload) trên chính `feature/S1-5-T08-image-service`; sau khi #13 merge: S1-6 trên `feature/S1-6-A01-ho-so-xuong`.
+
+### 03/12/2026 – Sprint 1
+- Đã làm (merge vào main qua PR):
+  - S1-1 (TV1, n-pnguyen): PR #14 (D09), #15 (D12–D14), #16 (đăng nhập, đăng ký, đơn đăng ký hộ, middleware role), #17 (D17, test dùng MySQL) merge tối 02/12.
+  - S1-5 (TV3, thuir184): ImageService + `POST /ajax/anh` + upload.js (PR #13, 3f21927), khớp docs/05 mục 9.6 (`owner_type`/`owner_id`, `auth` + `role:artisan`, `max:10240`).
+  - S0-2 (TV1): thêm danh mục `am-chen` cho Nhà gốm Bình Minh (PR #19, 87bdfb7).
+  - Chạy thử trên MariaDB 10.11 (main 8db3aae): `migrate:fresh --seed` không lỗi; 15 user (1 admin, 10 artisan active + 1 pending, 3 buyer), 11 hộ (10 đã duyệt, 7 mở cửa), 7 danh mục, 20 lô (mã không trùng), 120 mốc, 50 sản phẩm; hộ chờ duyệt không có lô; Bình Minh = `am-chen`, `qua-tang-in-logo`. `route:list` 13 route. `npm run build` đạt; `php artisan test` 13/13 đạt trên `vcraft_test`.
+- Đang làm:
+  - TV1: S1-2 PR #21 `feature/S1-2-C01-duyet-ho-admin` (duyệt/từ chối AJAX, xem giấy xác nhận; 9/9 test đạt). Chưa có phần "quản lý người dùng (tạo hộ, khóa/mở)" của S1-2.
+  - TV2: `feature/S1-3-B10-trang-chu-ban-do` (trang chủ, bản đồ Leaflet, `api.v1.workshops.map`; chưa mở PR); `feature/B06-cai-dat-tai-khoan` (cài đặt tài khoản người mua, chế độ tối, menu tài khoản; chưa mở PR, không thuộc task nào trong HD 12.2).
+  - TV3: S1-6 `feature/S1-6-A01-ho-so-xuong` (hồ sơ xưởng, ảnh xưởng, chứng nhận; 18/18 test đạt; chưa mở PR).
+- Trễ so với lịch: không (Sprint 1 đến 08/12). Việc của 03/12 chưa làm: ghi D06/D15/tin tức (PR #20 đóng vì chứa nhầm commit seeder), bật branch protection.
+- Vi phạm quy trình Git: PR #13, #18, #19 merge không có review Approve (#19 tự merge); main chưa bật branch protection; nhánh `docs/S0-1-chot-d06-d15` trỏ vào commit đã merge, chưa xóa; nhánh `feature/B06-cai-dat-tai-khoan` đặt theo ID yêu cầu, không theo mã task.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 8 · Thấp 5):
+  - [TB] `vite.config.js`: mỗi nhánh sửa cùng một dòng `input` → xung đột main↔S1-3, B06↔S1-6, S1-3↔B06. Đề xuất mỗi entry một dòng – TV1, cần chốt.
+  - [TB] `routes/ajax.php`: PR #21 xung đột với main (route `ajax.images.store` của S1-5) – TV1.
+  - [TB] S1-6 thêm `ImageService::storeDocumentImage()` (ảnh chứng nhận, lưu `uploads/certificates/{id}`), docs/02 mục 3 chưa có – TV3 (TV1 duyệt docs/02).
+  - [TB] Nhánh B06: cài đặt tài khoản, chế độ tối (`[data-theme="dark"]` trong base.css) không có trong docs/01, docs/06, docs/09; docs/05 mục 9.4 gắn nhầm ID B06 (B06 = khách xem không cần tài khoản) – TV2, cần chốt.
+  - [TB] S1-3 `WorkshopMapService`: `thumb` lấy ảnh đầu mà không `orderBy('sort_order')` (docs/03: ảnh đầu tiên = ảnh đại diện) – TV2.
+  - [TB] D06 "chỉ dùng fetch" lệch `$.ajax` (Admin, #21) và XHR (`upload.js`, đã trên main) – TV1.
+  - [TB] D15 (quy đổi danh mục docs/08 → 7 danh mục) chưa ghi docs/09 – TV1.
+  - [TB] Trang tin tức công khai: HD 12.2 giao S2-4 (TV1), HD 5.2 ghi cả TV2 – chưa chốt – TV1.
+- Quyết định/thay đổi thiết kế phát hiện được: ảnh chứng nhận dạng ảnh đi qua `ImageService::storeDocumentImage()` (1 cỡ 1600px, không tạo bản ghi `images`), PDF lưu thẳng disk `public` (S1-6); duyệt/từ chối hộ trả 409 `ARTISAN_NOT_PENDING` khi đơn đã được xử lý, từ chối đổi `users.status = rejected` (#21, docs/02); chế độ tối + menu tài khoản trong `layouts/public` (nhánh B06, chưa có mục D).
+- Việc ngày mai (04/12):
+  - TV1: merge main vào `feature/S1-2-C01-duyet-ho-admin`, sửa xung đột, merge #21 sau review; xóa nhánh cũ rồi tạo lại `docs/S0-1-chot-d06-d15` (D06, D15, tin tức, quy ước vite); bật branch protection; `feature/S1-2-C01-quan-ly-nguoi-dung` (admin.users.*, khóa/mở).
+  - TV2: merge main vào `feature/S1-3-B10-trang-chu-ban-do`, sửa vite + thumb, mở PR; tạm dừng nhánh B06 chờ chốt; `feature/S1-4-B01-danh-sach-ho` sau khi S1-3 merge.
+  - TV3: bổ sung docs/02 cho `storeDocumentImage`, mở PR S1-6; `feature/S1-7-A02-crud-san-pham`.
