@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*'); // chạy sau proxy HTTPS khi demo qua tunnel (GT 1.12)
+        // role:artisan, role:buyer, role:admin (GT 8.2.2, docs/02)
+        $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
