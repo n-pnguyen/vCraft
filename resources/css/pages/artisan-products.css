@@ -1,0 +1,31 @@
+.products-page { display: grid; gap: var(--space-4); max-width: var(--container); margin: 0 auto; }
+.products-page--form { max-width: 920px; }
+.products-page h1, .products-page h2 { margin-top: 0; }
+.products-page__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.products-page__eyebrow { margin: 0 0 var(--space-1); color: var(--color-accent); font-weight: 700; }
+.products-alert { margin: 0; padding: var(--space-3); border: 1px solid var(--color-celadon); border-radius: var(--radius-sm); background: var(--color-surface); }
+.products-grid, .product-form__grid, .product-images__grid, .upload-preview { display: grid; gap: var(--space-3); }
+.product-card { display: grid; align-content: start; }
+.product-card__image, .product-card__placeholder { width: 100%; aspect-ratio: 4 / 3; }
+.product-card__image { object-fit: cover; }
+.product-card__placeholder { display: grid; place-items: center; background: var(--color-line); color: var(--color-muted); }
+.product-card__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); font-size: .875rem; }
+.product-field { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); font-weight: 600; }
+.product-field input, .product-field select, .product-field textarea { width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); font-weight: 400; }
+.product-field textarea { resize: vertical; }
+.product-field__error { display: block; color: var(--color-danger); font-size: .9rem; font-weight: 500; }
+.product-help { color: var(--color-muted); }
+.product-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-bottom: var(--space-3); }
+.product-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.product-actions form { margin: 0; }
+.products-empty { grid-column: 1 / -1; }
+.product-images { display: grid; gap: var(--space-3); }
+.product-images__grid figure, .upload-preview__item { margin: 0; display: grid; gap: var(--space-2); }
+.product-images__grid img, .upload-preview__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
+.product-progress { width: 100%; }
+@media (min-width: 600px) {
+    .products-grid, .product-form__grid, .product-images__grid, .upload-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+    .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
