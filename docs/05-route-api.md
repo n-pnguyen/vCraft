@@ -149,9 +149,9 @@ Controller nằm trong `App\Http\Controllers\Admin\` (docs/02 mục 2). Duyệt 
 | GET `/quan-tri` | admin.dashboard (số liệu từ StatsRepository – PDO) | DashboardController@index | C06 |
 | GET `/quan-tri/duyet-ho` | admin.approvals.index (nút Duyệt/Từ chối gọi AJAX `ajax.admin.approvals.approve` / `.reject`, mục 9.6) | ArtisanApprovalController@index | C01 |
 | GET `/quan-tri/duyet-ho/{user}/giay-xac-nhan` | admin.approvals.proof (trả ảnh từ disk `local` bằng `Storage::disk('local')->response()`, D09) | ArtisanApprovalController@proof | C01 |
-| resource `/quan-tri/nguoi-dung` | admin.users.* | UserController (resource) | C01 |
-| PATCH `/quan-tri/nguoi-dung/{user}/khoa` | admin.users.lock | UserController@lock | C01 |
-| PATCH `/quan-tri/nguoi-dung/{user}/mo-khoa` | admin.users.unlock | UserController@unlock | C01 |
+| resource `/quan-tri/nguoi-dung` `->only(['index','create','store'])` | admin.users.index, admin.users.create, admin.users.store (Admin tạo thẳng tài khoản hộ, mật khẩu tạm hiện 1 lần). Không có show/edit/update/destroy: `workshops.user_id` chặn xóa user, khóa tài khoản thay cho xóa | UserController (resource) | C01 |
+| PATCH `/quan-tri/nguoi-dung/{user}/khoa` | admin.users.lock (chỉ khóa tài khoản `active`, không tự khóa mình; xung đột → JSON 409 `code: USER_STATUS_CONFLICT`, form → 302 kèm lỗi) | UserController@lock | C01 |
+| PATCH `/quan-tri/nguoi-dung/{user}/mo-khoa` | admin.users.unlock (chỉ khi `locked`; xung đột như trên) | UserController@unlock | C01 |
 | resource `/quan-tri/tin-tuc` | admin.news.* (ảnh tin tức upload qua form này, controller gọi `ImageService` trực tiếp, không dùng `ajax.images.store`) | NewsController (resource) | C02, C03 |
 | resource `/quan-tri/danh-muc` | admin.categories.* | CategoryController (resource) | B01 |
 | GET `/quan-tri/bao-gia` | admin.quotes.index | QuoteMonitorController@index | C05 |
@@ -319,6 +319,7 @@ Lỗi 422 dùng khuôn mặc định của Laravel (kèm `errors` theo từng tr
 | 200 / 201 / 204 | Đọc thành công / tạo mới / xóa xong |
 | 301 | `/qr/{token}` → `/truy-xuat/{token}` |
 | 302 | Sau khi POST form thành công (mẫu Post–Redirect–Get), hoặc chưa đăng nhập |
+| 401 | Gửi JSON khi tài khoản đang đăng nhập đã bị khóa/không còn `active`: `EnsureAccountActive` đăng xuất và trả `{"message": "...", "code": "ACCOUNT_INACTIVE"}` (TC04). Gửi trang web thì 302 về `/dang-nhap` |
 | 403 | Đã đăng nhập nhưng sai vai trò hoặc không phải chủ dữ liệu (nghệ nhân A sửa sản phẩm của B) |
 | 404 | Sai slug/token, hoặc lô chưa công khai |
 | 409 | Xung đột trạng thái báo giá (T04), chỉ khi gửi JSON (AJAX/`fetch`). Gửi form web thì quay lại trang kèm lỗi (302) – D13 |

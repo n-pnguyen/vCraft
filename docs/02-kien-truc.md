@@ -93,11 +93,14 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | --- | --- | --- | --- |
 | `App\Services\ImageProcessor` (interface) | `store(UploadedFile $file, Model $owner, string $folder): Image` | GT 6.2.8; bind interface → `ImageService` trong `AppServiceProvider` | S1-5 |
 | `App\Services\ImageService` implements `ImageProcessor` | `store(...)` như trên | Intervention Image v3, driver GD: xoay theo EXIF, `scaleDown` cạnh dài 1600/800/400px, JPEG quality 80; lưu `storage/app/public/uploads/{folder}/{id}/{uuid}_{size}.jpg`; **không lưu ảnh gốc**; tạo bản ghi `images` (morph); `try/catch`, lỗi thì ném exception thân thiện | S1-5 |
+| | `storeDocumentImage(UploadedFile $file, string $folder, int $ownerId): string` | Ảnh chứng nhận (A01) vẫn đi qua `ImageService`: xoay theo EXIF, `scaleDown` cạnh dài tối đa 1600px, encode JPEG quality 80, không lưu ảnh gốc; trả đường dẫn để ghi vào `certificates.file_path`. PDF không phải ảnh nên lưu trực tiếp trên disk `public` | S1-6 |
 | `App\Services\QrService` | `svgForLot(ProductionLot $lot, int $size = 200): string` | Nội dung QR = `rtrim(config('app.url'), '/') . '/qr/' . $lot->qr_token`; sinh lúc hiển thị nên đổi tên miền không cần sinh lại | S2-8 |
 | | `svgForMaterial(...)` | "Tương tự `svgForLot`" (HD chưa ghi tham số) cho `material_batches` | S2-8 |
 | `App\Services\QuoteStateMachine` | `const TRANSITIONS` (bên dưới) | Cách **duy nhất** để đổi `quote_requests.status` | S2-1 |
 | | `transition(int $quoteId, string $to, ?User $actor, ?callable $work = null): QuoteRequest` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu; sai bảng → ném `InvalidQuoteTransition`; chạy `$work($quote)`; lưu status; ghi `quote_status_logs` + `activity_logs` | S2-1, S2-3 |
 | `App\Services\ActivityLogger` | `log(string $action, ?Model $subject = null, array $meta = [], ?User $user = null): ActivityLog`; `$user` mặc định là người đang đăng nhập, tự ghi `ip`, `user_agent` | Ghi `activity_logs` với các action trong docs/03 (`login_success`, `login_failed`, `logout`, `forbidden_access`, ...) | S1-1 |
+| `App\Services\ArtisanApprovalService` | `approve(User $artisan, User $admin): User`; `reject(User $artisan, User $admin, string $reason): User` | Trong `DB::transaction`, `lockForUpdate()` dòng user; chỉ xử lý artisan đang `pending` có hồ sơ xưởng, sai thì ném `ConflictHttpException` (controller trả **409** JSON `code: ARTISAN_NOT_PENDING`). Duyệt: `status = active`, ghi `workshops.approved_by/approved_at`, log `artisan_approved`. Từ chối: `status = rejected`, ghi `workshops.reject_reason`, log `artisan_rejected` (C01, docs/04 mục 8.3) | S1-2 |
+| `App\Services\UserAccountService` | `createArtisan(array $data, User $admin): array` (`['user' => User, 'password' => string]`); `lock(User $target, User $admin): User`; `unlock(User $target, User $admin): User` | Tạo hộ: user `active` + workshop có `approved_by/approved_at` trong `DB::transaction`, mật khẩu tạm `Str::password(12)`. Khóa/mở: `lockForUpdate()` dòng user; khóa chỉ khi `active` và không phải chính mình, mở chỉ khi `locked`; sai thì `ConflictHttpException` (409 `code: USER_STATUS_CONFLICT`). Log `user_locked` / `user_unlocked` (D20) | S1-2 |
 | `App\Repositories\StatsRepository` | `incrementView()` | PDO: `UPDATE products SET view_count = view_count + 1 WHERE id = ?` (GT 7.3.4); tham số chưa chốt | S2-6 |
 | | 4 truy vấn thống kê, **tên hàm chưa chốt** | `$pdo = DB::connection()->getPdo()`, `prepare` + `execute([...])` + `fetch(PDO::FETCH_ASSOC)`; số hộ theo trạng thái, yêu cầu theo trạng thái, sản phẩm theo danh mục, đăng nhập sai 24h. Không dùng Eloquent trong lớp này | S3-3 |
 | `App\Exceptions\InvalidQuoteTransition` | `new InvalidQuoteTransition("Không thể chuyển từ $from sang $to")` | Render trong `bootstrap/app.php`: AJAX → **409** JSON; web → `back()->withErrors(...)` | S2-1 |
@@ -123,9 +126,10 @@ public const TRANSITIONS = [
 | `auth` | Laravel | `/xuong`, `/tai-khoan`, `/quan-tri`, AJAX cần đăng nhập | Chưa đăng nhập → chuyển về `/dang-nhap` |
 | `role:artisan`, `role:buyer`, `role:admin` | `App\Http\Middleware\EnsureRole`, alias `role` đăng ký trong `bootstrap/app.php` | Nhóm route `artisan.*`, `buyer.*`, `admin.*` | Sai vai trò → **403** và ghi `activity_logs` (`forbidden_access`) |
 | `throttle:5,1` | Laravel | `POST /dang-nhap` | Tối đa 5 lần/phút; kèm khóa tài khoản 15 phút qua `failed_logins`/`locked_until` |
+| `App\Http\Middleware\EnsureAccountActive` | `bootstrap/app.php`: `$middleware->web(append: [...])` | Mọi route nhóm `web` (trang web + `/ajax`) | User đang đăng nhập mà `status ≠ active` → `Auth::guard('web')->logout()` (xóa cả cookie "Ghi nhớ") + `session()->invalidate()` + `regenerateToken()`. `expectsJson()` → **401** JSON `code: ACCOUNT_INACTIVE`; còn lại → 302 về `/dang-nhap` kèm lỗi. Thông báo lấy từ `User::inactiveMessage()`, dùng chung với `LoginController` (C01, TC04) |
 
 Quy tắc phân quyền khác (GT 8.2.2):
 
 - Tài khoản `status ≠ active` không đăng nhập được (báo "đang chờ duyệt" hoặc "bị khóa").
-- Tài khoản bị Admin khóa sẽ bị đăng xuất ở lần yêu cầu kế tiếp (HD 8.3). HD chưa ghi kiểm tra này đặt ở middleware nào.
+- Tài khoản bị Admin khóa sẽ bị đăng xuất ở lần yêu cầu kế tiếp (HD 8.3), do `EnsureAccountActive` thực hiện.
 - Ngoài vai trò còn kiểm tra quyền sở hữu: nghệ nhân chỉ sửa dữ liệu của workshop mình, sai → 403.
