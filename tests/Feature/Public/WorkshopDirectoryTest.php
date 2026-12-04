@@ -52,7 +52,8 @@ class WorkshopDirectoryTest extends TestCase
             ->assertJsonPath('data.0.url', route('workshops.show', $workshop->slug))
             ->assertJsonPath('data.0.thumb', Storage::disk('public')->url('test/thumb-1.jpg'));
         $this->withoutVite()->get(route('workshops.index'))->assertOk()
-            ->assertSee('/storage/test/thumb-1.jpg')->assertDontSee('/storage/test/thumb-2.jpg');
+            ->assertSee('/storage/test/thumb-1.jpg')->assertDontSee('/storage/test/thumb-2.jpg')
+            ->assertDontSee('/storage/test/medium-1.jpg')->assertDontSee('/storage/test/large-1.jpg');
     }
 
     private function workshop(string $slug, string $status, bool $approved): Workshop

@@ -16,7 +16,7 @@
 
 @if ($path)
     <img {{ $attributes->class(['workshop-image', $class]) }} src="{{ Storage::disk('public')->url($path) }}"
-         @if ($srcset) srcset="{{ implode(', ', $srcset) }}" sizes="{{ $sizes }}" @endif
+         @if ($srcset && $size !== 'thumb') srcset="{{ implode(', ', $srcset) }}" sizes="{{ $sizes }}" @endif
          alt="{{ $alt ?: ($image->alt ?: 'Ảnh hộ sản xuất') }}" loading="lazy" width="{{ $image->width }}" height="{{ $image->height }}">
 @else
     <div {{ $attributes->class(['workshop-image', 'workshop-image--placeholder', $class]) }} role="img" aria-label="{{ $alt ?: 'Chưa có ảnh hộ sản xuất' }}"><span>Ảnh xưởng đang được cập nhật</span></div>
