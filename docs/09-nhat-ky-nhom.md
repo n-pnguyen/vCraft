@@ -122,7 +122,7 @@
 - Tạo lại nhánh `docs/S0-1-chot-d06-d15` từ main (bỏ bản 03/12). Ghi D15 (quy đổi danh mục, "Cốc" theo mục đích bán), sửa D06 (`fetch` ở trang công khai/nghệ nhân/người mua, `$.ajax` ở Admin, XHR khi upload), thêm D18 (trang tin tức công khai thuộc TV2, S2-7; docs/00 Mục 5.2, 12.2 sửa theo) và D19 (Vite tự lấy entry trong thư mục `pages/`, không sửa `vite.config.js` khi thêm trang; docs/06 mục 10.2 sửa theo). Đóng các mục [TB] ngày 01/12 và 02/12 về D06, D15 ("Cốc") và trang tin tức.
 - TV3 cần sửa docs/08: mục 3.5 Cốc logo Dáng Trụ, Cốc Men Xanh Rêu → Quà tặng in logo; mục 2.1, 3.1 "Danh mục chính" dùng tên trong 7 danh mục chuẩn.
 - Áp dụng D19:
-  - TV1: PR nhỏ chỉ sửa `vite.config.js` trên `fix/S1-2-vite-tu-dong-entry`, merge trước.
+  - TV1: PR nhỏ sửa `vite.config.js` trên `fix/S1-2-vite-tu-dong-entry` (kèm đổi tên `map.js` và câu chữ D19, docs/06 ở dưới), merge trước.
   - Sau đó S1-3, S1-4, S1-6, B06 merge main vào; xung đột ở `vite.config.js` chọn **Accept incoming** (bản main), không cần gộp tay vì tệp mới trong `pages/` tự thành entry.
   - TV2: đổi `resources/js/map.js` thành `resources/js/pages/home.js`, sửa `@vite` trong `public/home.blade.php` theo tên mới.
 
@@ -150,3 +150,4 @@
   - TV1: `fix/S1-2-vite-tu-dong-entry` (D19, merge trước tiên); bật branch protection cho main; `docs/S1-2-bo-sung-service-02` (docs/02 mục 3); sau khi PR ảnh của TV3 merge: `fix/S0-2-seed-anh-ho` (D21); review PR S1-4, S1-8; chuẩn bị `feature/S2-1-T03-quote-state-machine`.
   - TV2: sau khi D19 merge – `fix/S1-3-doi-map-js-home` (map.js → pages/home.js); merge main vào `feature/S1-4-B01-danh-sach-ho`, lấy `vite.config.js` của main, mở PR; nhánh B06 tạm dừng chờ chốt.
   - TV3: `docs/S0-4-sua-08-theo-d15` (docs/08 + docs/01 C02); `feature/S0-4-anh-mau-seed` (ảnh + manifest + CREDITS theo D21); `feature/S1-8-A05-lo-moc-nguyen-lieu`.
+  - Đổi `resources/js/map.js` thành `resources/js/pages/home.js`, sửa `@vite` trong `public/home.blade.php`: đã làm luôn trong PR `fix/S1-2-vite-tu-dong-entry` (không còn là việc của TV2). TV2 merge main vào nhánh S1-3 trước khi sửa tiếp bản đồ, sửa ở `pages/home.js`.
