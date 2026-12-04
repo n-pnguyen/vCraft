@@ -105,7 +105,7 @@ Nguồn: S01, S04, S05.
 - Mở cửa đón khách: Có
 - Hoạt động: tham quan xưởng, xem vẽ men lam, trải nghiệm vuốt và trang trí gốm
 - Giá trải nghiệm demo: 120.000 VNĐ/người, bao gồm một sản phẩm nhỏ
-- Danh mục chính: bình lọ, ấm chén, đồ trang trí, sản phẩm độc bản
+- Danh mục chính: Bình lọ, Ấm chén, Gốm trang trí
 - Phong cách: truyền thống, men lam vẽ tay, sản xuất số lượng nhỏ
 
 ### 2.2. Lịch sử gia đình
@@ -244,7 +244,7 @@ Nhật ký sản xuất không làm đôi tay người thợ bớt thủ công. 
 - Mở cửa đón khách: Có, cần đặt lịch với đoàn trên 10 người
 - Hoạt động: tham quan dây chuyền, thiết kế cốc theo logo, xem in thử
 - Giá trải nghiệm demo: 150.000 VNĐ/người
-- Danh mục chính: cốc, bộ quà tặng, ấm chén doanh nghiệp, đơn hàng số lượng lớn
+- Danh mục chính: Quà tặng in logo, Ấm chén, Bình lọ, Gốm trang trí
 - Phong cách: hiện đại, tối giản, có khả năng cá nhân hóa và nhận đơn sỉ
 
 ### 3.2. Câu chuyện xưởng
@@ -283,9 +283,9 @@ Câu chuyện Ông Lý đại diện cho hướng phát triển hiện đại: v
 
 | Tên | Danh mục | Giá (VNĐ) | Độc bản? | Mô tả | Lô |
 | --- | --- | ---: | --- | --- | --- |
-| Cốc logo Dáng Trụ | Ấm chén | 95.000 | Không | Cốc trắng tối giản, nhận in logo | BT-2026-0003 |
+| Cốc logo Dáng Trụ | Quà tặng in logo | 95.000 | Không | Cốc trắng tối giản, nhận in logo | BT-2026-0003 |
 | Cốc Quai Vuông | Ấm chén | 110.000 | Không | Cốc quà tặng có quai vuông | BT-2026-0003 |
-| Cốc Men Xanh Rêu | Ấm chén | 125.000 | Không | Cốc men mờ, logo một màu | BT-2026-0003 |
+| Cốc Men Xanh Rêu | Quà tặng in logo | 125.000 | Không | Cốc men mờ, logo một màu | BT-2026-0003 |
 | Cốc Espresso Mini | Ấm chén | 75.000 | Không | Cốc nhỏ dùng cho bộ quà tặng | BT-2026-0003 |
 | Bình nước Office | Bình lọ | 320.000 | Không | Bình có nắp, thiết kế cho văn phòng | BT-2026-0003 |
 | Bộ trà Doanh Nghiệp | Ấm chén | 1.450.000 | Không | Một ấm, sáu chén và hộp quà | BT-2026-0004 |
