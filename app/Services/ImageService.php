@@ -92,6 +92,37 @@ class ImageService implements ImageProcessor
         }
     }
 
+    // Ảnh chứng nhận có cột file_path riêng, vẫn phải được tối ưu qua ImageService (A01, T08).
+    public function storeDocumentImage(UploadedFile $file, string $folder, int $ownerId): string
+    {
+        $folder = trim($folder, '/');
+
+        if (! preg_match('/^[a-z0-9_-]+$/', $folder)) {
+            throw new InvalidArgumentException('Thư mục lưu ảnh không hợp lệ.');
+        }
+
+        $path = "uploads/{$folder}/{$ownerId}/".Str::uuid().'.jpg';
+
+        try {
+            $image = $this->manager->read($file->getPathname())->orient();
+            $image->scaleDown(width: self::SIZES['large'], height: self::SIZES['large']);
+            $encoded = $image->encode(new JpegEncoder(quality: self::QUALITY, strip: true));
+
+            if (! Storage::disk('public')->put($path, (string) $encoded)) {
+                throw new RuntimeException('Không thể ghi ảnh chứng nhận vào bộ nhớ.');
+            }
+
+            return $path;
+        } catch (Throwable $exception) {
+            Storage::disk('public')->delete($path);
+
+            throw new RuntimeException(
+                'Không thể xử lý ảnh chứng nhận. Vui lòng kiểm tra tệp và thử lại.',
+                previous: $exception,
+            );
+        }
+    }
+
     private function imageRelation(Model $owner): MorphMany
     {
         if (! $owner->exists || ! method_exists($owner, 'images')) {

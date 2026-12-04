@@ -57,13 +57,15 @@ Quy tắc: chỉ dùng biến, không viết mã màu rời trong tệp khác. �
 | `base.css` | Biến, reset, kiểu mặc định cho thẻ (h1–h6, a, img, table, form) |
 | `layout.css` | `.container`, header, footer, lưới (Grid/Flex), sidebar khu nghệ nhân |
 | `components.css` | Nút, thẻ sản phẩm, thẻ hộ, nhãn (badge), form, bảng, tab, toast, modal tự viết, dòng thời gian |
-| `pages/*.css` | Riêng từng trang: home, map, showroom, catalog, product, trace, quote, workspace |
+| `pages/*.css` | Riêng từng trang: home (gồm bản đồ), showroom, catalog, product, trace, quote, workspace |
 | `print.css` | `@media print` cho trang in nhãn QR và trang truy xuất |
 | `admin.css` | Chỉ vài dòng chỉnh thêm cho Bootstrap trong khu Admin |
 
 ### Nạp CSS và JavaScript riêng từng trang
 
-Trong Blade kế thừa `layouts.public`, dùng `@push('styles')` kết hợp `@vite('resources/css/pages/<ten-trang>.css')` cho CSS trang và `@push('scripts')` kết hợp `@vite('resources/js/<ten-tap>.js')` cho JavaScript trang. Các entry tương ứng phải được khai báo trong `vite.config.js` khi thực sự thêm trang. Layout xuất hai stack tại `<head>` và cuối `<body>`.
+Trong Blade kế thừa `layouts.public`, dùng `@push('styles')` kết hợp `@vite('resources/css/pages/<ten-trang>.css')` cho CSS trang và `@push('scripts')` kết hợp `@vite('resources/js/pages/<ten-trang>.js')` cho JavaScript trang (trang Admin: `resources/js/admin/<ten-trang>.js`). Layout xuất hai stack tại `<head>` và cuối `<body>`.
+
+Theo D19, `vite.config.js` tự lấy mọi tệp trong `resources/css/pages/`, `resources/js/pages/`, `resources/js/admin/` làm entry (chỉ quét một cấp: tệp trong thư mục con như `resources/js/pages/lot-form/` là module được import, không thành entry), nên **không sửa `vite.config.js` khi thêm trang** (thêm tệp mới khi đang chạy `npm run dev` thì tắt và chạy lại). Module JS dùng chung (ví dụ `upload.js`) đặt ngoài `pages/` và được `import`, không thành entry. `app.js` chỉ chứa thứ cần trên mọi trang (menu, nút sáng/tối). Muốn đổi `vite.config.js` thì làm PR riêng chỉ sửa tệp đó.
 
 ### 10.3. Sitemap
 

@@ -210,7 +210,7 @@ Giả định thi khoảng tuần 21/12. Nếu lịch thi muộn hơn, kéo dài
 | --- | --- | --- | --- | --- | --- |
 | 0 – Tài liệu & nền | 30/11 – 02/12 | Repo, dự án Laravel, vhost, `AGENTS.md`, `02`, `03`, `04`, migration + model toàn bộ | `06-giao-dien.md`: sitemap, wireframe 8 trang chính, bảng màu, font | `01-yeu-cau.md`, `07-kiem-thu.md` khung, `08-noi-dung-mau.md`; sưu tầm ảnh, viết câu chuyện 2 hộ | `php artisan migrate --seed` chạy trên 3 máy |
 | 1 – Nền tảng | 03/12 – 08/12 | Đăng nhập/đăng ký/đăng xuất, middleware vai trò, đơn đăng ký hộ + Admin duyệt, layout Admin | `base.css`, layout công khai, trang chủ có bản đồ + ghim + popup, danh sách hộ | `ImageService`, hồ sơ xưởng, chứng nhận, CRUD sản phẩm, CRUD lô + mốc | Nghệ nhân được duyệt, đăng lô có ảnh, hộ hiện trên bản đồ |
-| 2 – Nghiệp vụ chính | 09/12 – 13/12 | Yêu cầu báo giá (chung + trực tiếp), hộp thư báo giá + chào giá phía nghệ nhân, so sánh, chốt nhiều hộ, máy trạng thái + khóa, tin tức, giám sát báo giá | Showroom, danh mục + lọc + "Xem thêm" AJAX, tìm kiếm gợi ý, landing truy xuất, tin tức | QR + trang in nhãn, nguyên liệu + QR, bài kể chuyện, điều kiện công khai lô | Chạy trọn luồng báo giá Draft → Delivered; quét QR ra landing |
+| 2 – Nghiệp vụ chính | 09/12 – 13/12 | Yêu cầu báo giá (chung + trực tiếp), hộp thư báo giá + chào giá phía nghệ nhân, so sánh, chốt nhiều hộ, máy trạng thái + khóa, Admin CRUD tin tức, giám sát báo giá | Showroom, danh mục + lọc + "Xem thêm" AJAX, tìm kiếm gợi ý, landing truy xuất, trang tin tức công khai | QR + trang in nhãn, nguyên liệu + QR, bài kể chuyện, điều kiện công khai lô | Chạy trọn luồng báo giá Draft → Delivered; quét QR ra landing |
 | 3 – Hoàn thiện | 14/12 – 17/12 | Nhật ký hoạt động, thống kê (PDO), script nhập hộ (MySQLi), trang lỗi, rate limit, `.htaccess` | Widget linh thú React, responsive, hiệu ứng CSS, kiểm thử Chrome/Firefox/điện thoại | Seed 300 sản phẩm + 30 câu hỏi linh thú, chạy checklist Mục 14, quay video dự phòng | Bản đóng băng 17/12 |
 | Thi | 18/12 → ngày thi | Sửa lỗi, tập demo 2 lần | Tập demo | Chuẩn bị máy demo + điện thoại + tunnel | Diễn tập đúng kịch bản Mục 15 |
 
@@ -369,7 +369,7 @@ app/
 resources/
   css/   base.css (biến, reset) layout.css components.css print.css
          pages/home.css pages/showroom.css pages/trace.css ... admin.css
-  js/    app.js map.js catalog.js search.js upload.js lot-form.js
+  js/    app.js pages/home.js catalog.js search.js upload.js lot-form.js
          quote-compare.js qr-print.js admin.js
          mascot/main.jsx Mascot.jsx QuestionCard.jsx HintBubble.jsx
   views/ layouts/ components/ partials/ public/ auth/ artisan/ buyer/
@@ -1109,10 +1109,10 @@ Mẹo: một prompt chỉ nên sinh 3–8 tệp. Task lớn hơn thì tách: ví
 | S2-1 | TV1 | `QuoteStateMachine` + tạo/sửa/gửi yêu cầu (open + direct), tự mời hộ phù hợp | 03, 04 (8.1–8.2) | Chuyển sai bảng → 409; gửi xong không sửa được | 6.2.4, 6.2.7, 6.2.10 |
 | S2-2 | TV1 | Hộp thư báo giá của nghệ nhân + gửi/sửa/rút chào giá có khóa | 04, 05 (9.3) | Hộ không được mời → 403; quá hạn/đã chốt → 409 | 7.3.7 |
 | S2-3 | TV1 | So sánh chào giá (AJAX tự làm mới), chốt nhiều hộ, hộ xác nhận + chọn lô, người mua xác nhận đã nhận | 04, 05, 06 (So sánh) | Chạy đủ Draft → Delivered; bấm chốt 2 lần không tạo dữ liệu sai | 2.13.4, 4.4.7, 7.2.6 |
-| S2-4 | TV1 | Admin: CRUD tin tức + ảnh, giám sát báo giá, mời thêm hộ, hủy; trang tin tức công khai | 03, 05 | C02, C03, C05 đạt | 5.3.4 |
+| S2-4 | TV1 | Admin: CRUD tin tức + ảnh, giám sát báo giá, mời thêm hộ, hủy (trang tin tức công khai thuộc S2-7 – D18) | 03, 05 | C02, C03, C05 đạt | 5.3.4 |
 | S2-5 | TV2 | Showroom đầy đủ: tab neo, lịch sử, lightbox, video, audio, chứng nhận `object`, lô, bài viết, bản đồ nhỏ, chỉ đường, nút đặt trực tiếp | 06 (Showroom) | G05 đạt | 2.11–2.15, 3.9, 4.3 |
 | S2-6 | TV2 | Danh mục + lọc (query string) + "Xem thêm" trả mẩu HTML + tìm kiếm gợi ý + trang chi tiết sản phẩm + cookie "đã xem gần đây" | 05, 06 | 300 sản phẩm tải trang đầu < 1,5 giây; lọc giữ được khi F5 | 1.8, 6.5, 8.1.1 |
-| S2-7 | TV2 | Landing truy xuất + trang nguyên liệu + Open Graph | 06 (Landing) | B07 đạt trên điện thoại | 2.7, 2.13.1, 3.2.7 |
+| S2-7 | TV2 | Landing truy xuất + trang nguyên liệu + Open Graph; trang tin tức công khai `news.index`/`news.show` (D18) | 05, 06 (Landing) | B07 đạt trên điện thoại; `/tin-tuc` chỉ hiện tin có `published_at` khác null (C02) | 2.7, 2.13.1, 3.2.7 |
 | S2-8 | TV3 | `QrService`, QR trên trang lô/sản phẩm, `.htaccess` viết lại `/qr/{token}`, trang in nhãn (`window.open`, `@media print`) | 04 (8.4), 05 | Quét QR bằng điện thoại ra landing | 9.2, 4.4.6–4.4.7, 3.10 |
 | S2-9 | TV3 | Bài kể chuyện (A04); điều kiện công khai lô (C04); Admin ẩn sản phẩm/lô (phối hợp TV1) | 03, 04 | Lô thiếu ảnh không bật công khai được | 8.2.1 |
 
@@ -1197,7 +1197,7 @@ Xong khi: duyệt/từ chối không tải lại trang; hộ vừa duyệt đăn
 Đọc AGENTS.md, docs/05 (mục 9.7 mẫu JSON), docs/06 (Trang chủ).
 Task S1-3 (B02, B09, B10, B13, T05):
 - Api\V1\WorkshopMapController trả đúng mẫu JSON, lọc ?open=1, chỉ hộ active.
-- resources/js/map.js (ES module, import L from 'leaflet' + CSS của leaflet): khởi tạo bản đồ ở zoom cấp làng,
+- resources/js/pages/home.js (ES module, import L from 'leaflet' + CSS của leaflet): khởi tạo bản đồ ở zoom cấp làng,
   vẽ polygon đường bao làng từ mảng tọa độ trong docs/08, fetch API rồi tạo marker cho từng hộ
   (icon xanh men ngọc = đang mở, xám = đóng). Popup dựng bằng template string: ảnh thumb, tên,
   trạng thái, giờ mở, nút "Vào showroom". Click polygon thì flyToBounds vào các ghim.

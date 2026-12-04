@@ -237,7 +237,7 @@ Hiển thị dòng thời gian trạng thái cho người mua.
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
 | user_id | FK users | null |
-| action | VARCHAR(50) | `login_success`, `login_failed`, `logout`, `artisan_approved`, `artisan_rejected`, `user_locked`, `bid_submitted`, `bid_accepted`, `quote_status_changed`, `forbidden_access` |
+| action | VARCHAR(50) | `login_success`, `login_failed`, `logout`, `artisan_approved`, `artisan_rejected`, `user_locked`, `user_unlocked`, `bid_submitted`, `bid_accepted`, `quote_status_changed`, `forbidden_access` |
 | subject_type, subject_id | VARCHAR(255), BIGINT (`nullableMorphs`) | null |
 | ip | VARCHAR(45) | |
 | user_agent | VARCHAR(255) | |
