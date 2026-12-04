@@ -1,10 +1,10 @@
-{{-- Trang tạm (S1-1); S1-2 đổi sang layouts.admin, S3-3 thay bằng Admin\DashboardController@index --}}
-@extends('layouts.public')
+{{-- Trang tạm; S3-3 thay bằng Admin\DashboardController@index --}}
+@extends('layouts.admin')
 
-@section('title', 'Quản trị | vCraft')
+@section('title', 'Tổng quan | Quản trị vCraft')
 
 @section('content')
-    <div class="container">
-        <h1>Xin chào, {{ auth()->user()->name }}</h1>
-    </div>
+    <h1 class="h3 mb-3">Xin chào, {{ auth()->user()->name }}</h1>
+    <p class="text-muted">Số liệu tổng quan sẽ có ở S3-3.</p>
+    <a class="btn btn-primary" href="{{ route('admin.approvals.index') }}">Xem đơn hộ chờ duyệt</a>
 @endsection

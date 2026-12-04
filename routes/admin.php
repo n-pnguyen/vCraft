@@ -2,9 +2,24 @@
 
 // Khu quản trị /quan-tri, tên route admin.* (HD 9.5)
 
+use App\Http\Controllers\Admin\ArtisanApprovalController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('quan-tri')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
-    // Trang tạm (S1-1); S1-2 đổi sang layouts.admin, S3-3 thay bằng Admin\DashboardController@index
+    // Trang tạm; S3-3 thay bằng Admin\DashboardController@index
     Route::view('/', 'admin.dashboard')->name('dashboard');
+
+    // C01: duyệt hộ (nút Duyệt/Từ chối gọi AJAX trong routes/ajax.php, D14)
+    Route::get('/duyet-ho', [ArtisanApprovalController::class, 'index'])->name('approvals.index');
+    Route::get('/duyet-ho/{user}/giay-xac-nhan', [ArtisanApprovalController::class, 'proof'])->name('approvals.proof');
+
+    // C01: quản lý người dùng, chỉ index/create/store (bỏ destroy vì workshops.user_id chặn xóa)
+    Route::resource('nguoi-dung', UserController::class)
+        ->only(['index', 'create', 'store'])
+        ->parameters(['nguoi-dung' => 'user'])
+        ->names('users');
+    // Khóa/mở: jQuery $.ajax gửi JSON (409 khi xung đột), form web thì quay lại trang
+    Route::patch('/nguoi-dung/{user}/khoa', [UserController::class, 'lock'])->name('users.lock');
+    Route::patch('/nguoi-dung/{user}/mo-khoa', [UserController::class, 'unlock'])->name('users.unlock');
 });

@@ -63,7 +63,9 @@ Quy tắc: chỉ dùng biến, không viết mã màu rời trong tệp khác. �
 
 ### Nạp CSS và JavaScript riêng từng trang
 
-Trong Blade kế thừa `layouts.public`, dùng `@push('styles')` kết hợp `@vite('resources/css/pages/<ten-trang>.css')` cho CSS trang và `@push('scripts')` kết hợp `@vite('resources/js/<ten-tap>.js')` cho JavaScript trang. Các entry tương ứng phải được khai báo trong `vite.config.js` khi thực sự thêm trang. Layout xuất hai stack tại `<head>` và cuối `<body>`.
+Trong Blade kế thừa `layouts.public`, dùng `@push('styles')` kết hợp `@vite('resources/css/pages/<ten-trang>.css')` cho CSS trang và `@push('scripts')` kết hợp `@vite('resources/js/pages/<ten-trang>.js')` cho JavaScript trang (trang Admin: `resources/js/admin/<ten-trang>.js`). Layout xuất hai stack tại `<head>` và cuối `<body>`.
+
+Theo D19, `vite.config.js` tự lấy mọi tệp trong `resources/css/pages/`, `resources/js/pages/`, `resources/js/admin/` làm entry, nên **không sửa `vite.config.js` khi thêm trang** (thêm tệp mới khi đang chạy `npm run dev` thì tắt và chạy lại). Module JS dùng chung (ví dụ `upload.js`, `map.js`) đặt ngoài `pages/` và được `import`, không thành entry. `app.js` chỉ chứa thứ cần trên mọi trang (menu, nút sáng/tối). Muốn đổi `vite.config.js` thì làm PR riêng chỉ sửa tệp đó.
 
 ### 10.3. Sitemap
 
