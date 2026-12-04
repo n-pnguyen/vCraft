@@ -62,3 +62,27 @@
 ### 02/12/2026 – Sprint 0
 - Đồng bộ docs/00 Mục 5.2 theo HD rev 30 (Sprint 2: hộp thư báo giá + chào giá phía nghệ nhân thuộc TV1, TV3 nhận điều kiện công khai lô); không phải quyết định mới, Mục 12.2 đã ghi S2-2 thuộc TV1. Sửa "6 hộ mở cửa" thành 7 trong docs/00 (D11).
 - D15 để dành cho bảng quy đổi danh mục docs/08 → 7 danh mục (hiện chỉ có trong comment WorkshopSeeder); chờ chốt "Cốc" cùng TV3.
+- Đã làm (merge vào main qua PR):
+  - S0-3 (TV2, Tda2611): stack `styles`/`scripts` + menu `@auth`/`@guest` (PR #9, 907930a); `layouts/workspace.blade.php` + `pages/workspace.css` (PR #10, dd6dc75).
+  - S0-4 (TV3, thuir184): ảnh + dữ liệu seed 2 hộ (PR #8, 272e63b); đồng bộ docs/01, 07, 08 – ca kiểm thử còn thiếu, danh mục chuẩn (PR #11, 9ded478).
+  - S0-1 (TV1, n-pnguyen): migration mới `2026_12_02_000001` cho `quote_status_logs.quote_request_id` xóa theo (PR #12, 4885670).
+  - Chạy thử trên MariaDB 10.11 (main ddfd56d): `migrate:fresh --seed` không lỗi; 15 user, 11 hộ (7 mở cửa), 7 danh mục, 20 lô (BT-2026-0005…), 120 mốc, 50 sản phẩm; mã lô không trùng; hộ chờ duyệt không có lô. `npm run build` đạt.
+- Đang làm (PR mở, chưa có review):
+  - TV1: #14 `fix/S0-2-proof-private-disk` (D09), #15 `docs/S0-1-dong-bo-04-05` (D12–D14, docs/00 Mục 5.2), #16 `feature/S1-1-A08-xac-thuc-phan-quyen` (S1-1, D16; chứa luôn commit của #15), #17 `fix/S0-1-phpunit-mysql-v2` (D17).
+  - TV3: #13 `feature/S1-5-T08-image-service` (S1-5; 9/9 test đạt với SQLite).
+  - Thử gộp cả 5 PR: chỉ #17 xung đột ở docs/09 (dòng D16/D17).
+- Trễ so với lịch: không. Sprint 0 xong phần chính; S1-1 và S1-5 bắt đầu sớm.
+- Điểm chưa đồng nhất (Cao 2 · Trung bình 6 · Thấp 8):
+  - [Cao] `tests/ImageTestCase.php` (#13) tự `Schema::create` bảng; với cấu hình D17 (#17, MySQL `vcraft_test`) cả bộ test lỗi "Table 'users' already exists". Chuẩn theo D17: dùng `RefreshDatabase` + migration thật – TV3.
+  - [Cao] `POST /ajax/anh`: docs/05 ở #15 ghi `owner_type`/`owner_id`, kiểm tra sở hữu, `Artisan\ImageUploadController`, `auth` + `role:artisan`, `max:8192`; code #13 là `Ajax\ImageController`, luôn gắn ảnh vào workshop, chỉ `auth`, `max:10240`. Chuẩn: docs/05 (#15) cho owner/role/controller, `max:10240` theo HD 12.3 – TV3 sửa code, TV1 sửa số trong docs/05; cần chốt.
+  - [TB] D09 chưa áp dụng trên main (seeder vẫn disk `public`, route `storage.local` còn) – chờ #14 – TV1.
+  - [TB] D12–D14 và docs/00 Mục 5.2 chỉ có trên #15; main còn lệch HD rev 30 – TV1.
+  - [TB] docs/08 Mục 4: "Nhà gốm Bình Minh" = Ấm chén + Quà tặng in logo; WorkshopSeeder chỉ `qua-tang-in-logo`. docs/08 đã quy "Cốc" → Ấm chén nhưng D15 chưa ghi – TV1 (cùng TV3).
+  - [TB] D06 "chỉ dùng fetch" lệch `$.ajax` (Admin, docs/05) và XHR (`upload.js`, HD 12.3) – TV1.
+  - [TB] Trang tin tức công khai: HD 12.2 giao S2-4 (TV1), HD 5.2 ghi cả cột TV2 – chưa chốt – TV1.
+  - [TB] #17 và #16 cùng thêm dòng cuối bảng D ở docs/09 → xung đột khi merge – TV1.
+- Quyết định/thay đổi thiết kế phát hiện được: D12–D14 (#15), D16 giấy xác nhận không qua ImageService + ngoại lệ trong AGENTS.md (#16), D17 test dùng MySQL (#17), D09 sửa nội dung (#14), D15 để dành cho quy đổi danh mục; docs/06 thêm quy ước `@push` + `@vite` cho CSS/JS từng trang; `layouts/workspace` do TV2 làm. Ghi chú tay của TV1 cho ngày này nằm ở #15, khi merge gộp vào mục này.
+- Việc ngày mai (03/12, ngày 1 Sprint 1):
+  - TV1: merge theo thứ tự #14 → #15 → #16 → #17 (sau review); ghi D06, D15, tin tức trên `docs/S0-1-chot-d06-d15`; seeder Bình Minh trên `fix/S0-2-seed-danh-muc-binh-minh`; bật branch protection; S1-2 trên `feature/S1-2-C01-duyet-ho-admin`.
+  - TV2: review #13, #16; S1-3 trên `feature/S1-3-B10-trang-chu-ban-do`.
+  - TV3: sửa #13 (test + hợp đồng upload) trên chính `feature/S1-5-T08-image-service`; sau khi #13 merge: S1-6 trên `feature/S1-6-A01-ho-so-xuong`.
