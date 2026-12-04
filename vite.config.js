@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     laravel({
       input: [
-        'resources/css/app.css', 'resources/css/pages/workspace.css', 'resources/css/pages/home.css', 'resources/js/app.js', 'resources/js/map.js',
+        'resources/css/app.css', 'resources/css/pages/workspace.css', 'resources/css/pages/home.css', 'resources/css/pages/workshops.css', 'resources/js/app.js', 'resources/js/map.js',
         'resources/css/pages/auth.css', 'resources/js/pages/artisan-register.js',
         'resources/css/admin.css', 'resources/js/admin.js',
         'resources/js/mascot/main.jsx',

@@ -1,0 +1,30 @@
+/* GT 3.8, 3.10, 3.11: danh sách hộ và khung showroom. */
+.workshop-directory, .workshop-showroom { padding-block: var(--space-5) var(--space-6); }
+.workshop-directory__header { max-width: 720px; margin-bottom: var(--space-5); }
+.workshop-directory__eyebrow { color: var(--color-accent); font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+.workshop-directory__header h1, .workshop-showroom__heading h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(2.25rem, 5vw, 4.5rem); letter-spacing: -.035em; }
+.workshop-directory__header p:last-child, .workshop-card__intro, .workshop-showroom__heading p { color: var(--color-muted); }
+.workshop-directory__grid { display: grid; gap: var(--space-4); }
+.workshop-card { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.workshop-card__image-link { display: block; }
+.workshop-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--color-line); }
+.workshop-image--placeholder { display: grid; place-items: center; padding: var(--space-3); color: var(--color-muted); text-align: center; }
+.workshop-card__body { padding: var(--space-4); }
+.workshop-card__status { display: inline-block; padding: var(--space-1) var(--space-2); border-radius: var(--radius-lg); background: var(--color-bg); color: var(--color-muted); font-size: .8rem; font-weight: 600; }
+.workshop-card__status--open { background: var(--color-celadon); color: var(--color-ink); }
+.workshop-card__title { margin: var(--space-3) 0 var(--space-2); font-size: 1.5rem; }
+.workshop-card__title a { color: var(--color-ink); text-decoration: none; }
+.workshop-card__title a:hover, .workshop-card__link:hover { text-decoration: underline; }
+.workshop-card__link, .workshop-showroom__back { display: inline-flex; align-items: center; min-height: 44px; gap: var(--space-2); color: var(--color-accent); font-weight: 600; text-decoration: none; }
+.workshop-directory__pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }
+.workshop-directory__pagination a { display: inline-flex; align-items: center; min-height: 44px; }
+.workshop-directory__pagination [aria-disabled] { color: var(--color-muted); }
+.workshop-showroom__hero { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.workshop-showroom__hero .workshop-image { border-radius: var(--radius-lg); }
+.workshop-showroom__heading { align-self: center; }
+.workshop-showroom__content { display: grid; gap: var(--space-4); padding-block: var(--space-5); }
+.workshop-showroom__story { white-space: pre-line; }
+.workshop-showroom__content dt { margin-top: var(--space-3); font-weight: 600; }
+.workshop-showroom__content dd { margin: var(--space-1) 0 0; color: var(--color-muted); }
+@media (min-width: 600px) { .workshop-directory__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .workshop-directory__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .workshop-showroom__hero { grid-template-columns: 1fr 1fr; gap: var(--space-5); } .workshop-showroom__content { grid-template-columns: 2fr 1fr; gap: var(--space-6); } }
