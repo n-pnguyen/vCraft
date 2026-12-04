@@ -11,3 +11,7 @@
 .approval-details__history { white-space: pre-line; }
 .approval-proof { max-height: 420px; object-fit: contain; }
 .approval-map { height: 320px; }
+
+/* Trang người dùng (C01) */
+.user-map { height: 320px; }
+.user-temp-password { user-select: all; }   /* bấm 1 lần chọn hết để chép */

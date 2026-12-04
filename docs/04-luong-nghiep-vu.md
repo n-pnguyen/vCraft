@@ -103,7 +103,7 @@ Ghi chú: các cột thời điểm (`sent_at`, `accepted_at`…) và dòng `act
 3. Admin mở `/quan-tri/duyet-ho`, xem hồ sơ + ảnh giấy xác nhận + vị trí trên bản đồ nhỏ.
 4. Duyệt → `status = active`, ghi `approved_by`/`approved_at`, ghi nhật ký `artisan_approved`. Từ chối → `status = rejected` + `reject_reason` (bắt buộc), ghi nhật ký `artisan_rejected`.
 5. Cách thứ hai: Admin tạo thẳng tài khoản hộ tại `/quan-tri/nguoi-dung/tao` ("BQL cấp tài khoản"), mật khẩu tạm hiện 1 lần.
-6. Admin khóa/mở khóa bất kỳ tài khoản nào (ghi `user_locked`); tài khoản `locked` bị đăng xuất ở lần yêu cầu kế tiếp.
+6. Admin khóa/mở khóa bất kỳ tài khoản nào (khóa ghi `user_locked`, mở khóa ghi `user_unlocked` – D20); tài khoản `locked` bị đăng xuất ở lần yêu cầu kế tiếp.
 
 ## 8.4. Luồng lô sản xuất và QR (A05, A06, T01, T02, C04)
 

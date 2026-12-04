@@ -54,14 +54,8 @@ class LoginController extends Controller
         }
 
         // B4. Mật khẩu đúng mới báo lý do tài khoản chưa active
-        if ($user->status !== User::STATUS_ACTIVE) {
-            return $this->fail(match ($user->status) {
-                User::STATUS_PENDING => 'Tài khoản đang chờ Ban quản lý duyệt.',
-                User::STATUS_REJECTED => 'Đơn đăng ký của bạn đã bị từ chối'
-                    .($user->workshop?->reject_reason ? ': '.$user->workshop->reject_reason : '.'),
-                User::STATUS_LOCKED => 'Tài khoản đã bị Ban quản lý khóa.',
-                default => __('auth.failed'),
-            });
+        if ($message = $user->inactiveMessage()) {
+            return $this->fail($message);
         }
 
         // B5. Không dùng Auth::attempt vì hàm này đăng nhập trước khi kịp xét status

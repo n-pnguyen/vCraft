@@ -36,6 +36,8 @@
                        href="{{ route('admin.dashboard') }}">Tổng quan</a>
                     <a class="nav-link @if (request()->routeIs('admin.approvals.*')) active fw-semibold @endif"
                        href="{{ route('admin.approvals.index') }}">Duyệt hộ</a>
+                    <a class="nav-link @if (request()->routeIs('admin.users.*')) active fw-semibold @endif"
+                       href="{{ route('admin.users.index') }}">Người dùng</a>
                 </nav>
             </aside>
 
