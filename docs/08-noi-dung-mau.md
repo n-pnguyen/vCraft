@@ -120,11 +120,11 @@ Hiện nay, thế hệ thứ tư phụ trách chụp ảnh, ghi nhật ký sản
 
 | Tệp dự kiến | Mô tả sử dụng trong demo | Nguồn | Giấy phép |
 | --- | --- | --- | --- |
-| `ba-xoan-dat-set.jpg` | Đất sét chuẩn bị cho sản xuất | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_clay.jpg | CC BY-SA 2.0, Charles Haynes |
-| `ba-xoan-khuon-lon.jpg` | Khuôn tạo hình sản phẩm kích thước lớn | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_big_molds.jpg | CC BY-SA 2.0, Charles Haynes |
-| `ba-xoan-tao-hinh.jpg` | Sản phẩm vừa tháo khuôn | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_molded_ware.jpg | CC BY-SA 2.0, Charles Haynes |
-| `ba-xoan-xuong.jpg` | Không gian xưởng gốm minh họa | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_studio.jpg | CC BY-SA 2.0, Charles Haynes |
-| `ba-xoan-tia-gom.jpg` | Công đoạn sửa và tỉa dáng bình | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_vase_trimming.jpg | CC BY-SA 2.0, Charles Haynes |
+| `ba-xoan-dat-set.jpg` | Không gian chuẩn bị phôi gốm trong xưởng | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village9.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ba-xoan-khuon-lon.jpg` | Các ấm gốm mộc vừa hoàn thiện tạo hình | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village7.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ba-xoan-tao-hinh.jpg` | Người thợ tạo hình sản phẩm gốm thủ công | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village8.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ba-xoan-xuong.jpg` | Không gian trang trí sản phẩm trong xưởng | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village3.jpg | CC BY-SA 4.0, Steven C. Price |
+| `ba-xoan-tia-gom.jpg` | Người thợ trang trí họa tiết trên ấm gốm | https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village6.jpg | CC BY-SA 4.0, Steven C. Price |
 | `ba-xoan-tuong-lo.jpg` | Than được phơi theo phương pháp truyền thống tại Bát Tràng | https://commons.wikimedia.org/wiki/File:B%C3%A1t_Tr%C3%A0ng,_t%C6%B0%E1%BB%9Dng_than.JPG | CC BY-SA 4.0, Greenknight dv |
 | `ba-xoan-ngo-lang.jpg` | Ngõ nhỏ trong làng gốm | https://commons.wikimedia.org/wiki/File:Mallar%C4%9Da_strateto_en_ceramikista_vila%C4%9Do_B%C3%A1t_Tr%C3%A0ng_(Vjetnamio)_01.jpg | CC BY-SA 4.0, RG72 |
 | `ba-xoan-trung-bay.jpg` | Cửa hàng trưng bày sản phẩm gốm Bát Tràng | https://commons.wikimedia.org/wiki/File:Ceramics_shop_in_B%C3%A1t_Tr%C3%A0ng,_Hanoi_(1_March_2018)_51.jpg | CC BY-SA 4.0, Donald Trung |
@@ -381,6 +381,8 @@ vCraft ghi lại cả phần thủ công và phần quản lý. Người xem có
 | Xưởng Tre Đất | `xuong-tre-dat` | 20.9790 | 105.9140 | Bát đĩa | Có | `ho-phu-tre-dat.jpg` |
 | Gốm Hồng Sa | `gom-hong-sa` | 20.9733 | 105.9132 | Gốm trang trí | Không | `ho-phu-hong-sa.jpg` |
 | Nhà gốm Bình Minh | `nha-gom-binh-minh` | 20.9801 | 105.9157 | Ấm chén, Quà tặng in logo | Có | `ho-phu-binh-minh.jpg` |
+
+Tám ảnh `ho-phu-*.jpg` hiện tạm dùng lại lần lượt tám nguồn ảnh `ba-xoan-*.jpg` theo D21. Tác giả, giấy phép và URL nguồn của từng tệp được ghi đầy đủ trong `database/seeders/images/manifest.json` và `CREDITS.md`; các ảnh này sẽ được thay bằng nguồn riêng ở S3-5.
 
 ## 5. Câu hỏi linh thú
 
