@@ -49,6 +49,20 @@ class User extends Authenticatable
         ];
     }
 
+    // Lý do tài khoản không dùng được; null khi đang active.
+    // Dùng chung cho LoginController và middleware EnsureAccountActive (C01, TC04)
+    public function inactiveMessage(): ?string
+    {
+        return match ($this->status) {
+            self::STATUS_ACTIVE => null,
+            self::STATUS_PENDING => 'Tài khoản đang chờ Ban quản lý duyệt.',
+            self::STATUS_REJECTED => 'Đơn đăng ký của bạn đã bị từ chối'
+                .($this->workshop?->reject_reason ? ': '.$this->workshop->reject_reason : '.'),
+            self::STATUS_LOCKED => 'Tài khoản đã bị Ban quản lý khóa.',
+            default => __('auth.failed'),
+        };
+    }
+
     // 1–1: tài khoản artisan có một hồ sơ xưởng
     public function workshop(): HasOne
     {
