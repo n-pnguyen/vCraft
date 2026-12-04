@@ -13,7 +13,7 @@ class WorkshopMapService
     public function workshops(bool $openOnly = false): Collection
     {
         return Workshop::query()
-            ->with(['images' => fn ($query) => $query->limit(1)])
+            ->with(['images' => fn ($query) => $query->orderBy('sort_order')->limit(1)])
             ->whereNotNull('approved_at')
             ->whereNotNull('latitude')->whereNotNull('longitude')
             ->whereHas('user', fn ($query) => $query->where('status', User::STATUS_ACTIVE))
