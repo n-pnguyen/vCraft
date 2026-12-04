@@ -2,9 +2,19 @@
 
 // Khu nghệ nhân /xuong, tên route artisan.* (HD 9.3)
 
+use App\Http\Controllers\Artisan\CertificateController;
+use App\Http\Controllers\Artisan\GalleryController;
+use App\Http\Controllers\Artisan\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->group(function () {
     // Trang tạm (S1-1) để kiểm thử "vào đúng khu"; thay bằng Artisan\DashboardController@index
     Route::view('/', 'artisan.dashboard')->name('dashboard');
+    Route::get('/ho-so', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/ho-so', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/anh-xuong', [GalleryController::class, 'store'])->name('gallery.store');
+    Route::delete('/anh-xuong/{image}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+    Route::resource('/chung-nhan', CertificateController::class)
+        ->parameters(['chung-nhan' => 'certificate'])
+        ->names('certificates');
 });
