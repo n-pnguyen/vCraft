@@ -68,7 +68,7 @@ app/
 resources/
   css/   base.css (biến, reset) layout.css components.css print.css
          pages/home.css pages/showroom.css pages/trace.css ... admin.css
-  js/    app.js map.js catalog.js search.js upload.js lot-form.js
+  js/    app.js pages/home.js catalog.js search.js upload.js lot-form.js
          quote-compare.js qr-print.js admin.js
          mascot/main.jsx Mascot.jsx QuestionCard.jsx HintBubble.jsx
   views/ layouts/ components/ partials/ public/ auth/ artisan/ buyer/

@@ -369,7 +369,7 @@ app/
 resources/
   css/   base.css (biến, reset) layout.css components.css print.css
          pages/home.css pages/showroom.css pages/trace.css ... admin.css
-  js/    app.js map.js catalog.js search.js upload.js lot-form.js
+  js/    app.js pages/home.js catalog.js search.js upload.js lot-form.js
          quote-compare.js qr-print.js admin.js
          mascot/main.jsx Mascot.jsx QuestionCard.jsx HintBubble.jsx
   views/ layouts/ components/ partials/ public/ auth/ artisan/ buyer/
@@ -1197,7 +1197,7 @@ Xong khi: duyệt/từ chối không tải lại trang; hộ vừa duyệt đăn
 Đọc AGENTS.md, docs/05 (mục 9.7 mẫu JSON), docs/06 (Trang chủ).
 Task S1-3 (B02, B09, B10, B13, T05):
 - Api\V1\WorkshopMapController trả đúng mẫu JSON, lọc ?open=1, chỉ hộ active.
-- resources/js/map.js (ES module, import L from 'leaflet' + CSS của leaflet): khởi tạo bản đồ ở zoom cấp làng,
+- resources/js/pages/home.js (ES module, import L from 'leaflet' + CSS của leaflet): khởi tạo bản đồ ở zoom cấp làng,
   vẽ polygon đường bao làng từ mảng tọa độ trong docs/08, fetch API rồi tạo marker cho từng hộ
   (icon xanh men ngọc = đang mở, xám = đóng). Popup dựng bằng template string: ảnh thumb, tên,
   trạng thái, giờ mở, nút "Vào showroom". Click polygon thì flyToBounds vào các ghim.
