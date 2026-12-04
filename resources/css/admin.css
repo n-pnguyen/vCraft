@@ -1,2 +1,13 @@
 /* Khu Admin (/quan-tri): Bootstrap 5 chỉ dùng ở đây */
 @import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Sidebar cao bằng màn hình trên desktop */
+@media (min-width: 768px) {
+  .admin-sidebar { min-height: calc(100vh - 56px); }
+}
+
+/* Trang duyệt hộ (C01) */
+.approval-details { display: none; max-width: 640px; }   /* mở bằng .slideToggle() */
+.approval-details__history { white-space: pre-line; }
+.approval-proof { max-height: 420px; object-fit: contain; }
+.approval-map { height: 320px; }

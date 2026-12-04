@@ -10,6 +10,7 @@ export default defineConfig({
         'resources/css/pages/auth.css', 'resources/js/pages/artisan-register.js',             // đăng nhập / đăng ký (S1-1)
         'resources/css/pages/workshop-profile.css', 'resources/js/pages/workshop-profile.js',
         'resources/css/admin.css', 'resources/js/admin.js',   // khu Admin (Bootstrap + jQuery)
+        'resources/js/admin/approvals.js',                    // trang duyệt hộ (S1-2)
         'resources/js/mascot/main.jsx',                       // đảo React linh thú
       ],
       refresh: true,
