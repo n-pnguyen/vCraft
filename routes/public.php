@@ -2,7 +2,7 @@
 
 // Trang công khai, không cần đăng nhập (HD 9.1, B06)
 
+use App\Http\Controllers\Public\HomeController;
 use Illuminate\Support\Facades\Route;
 
-// Trang tạm; thay bằng Public\HomeController@index (B09, B13)
-Route::view('/', 'welcome')->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
