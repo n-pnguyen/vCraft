@@ -124,3 +124,28 @@
   - TV1: PR nhỏ chỉ sửa `vite.config.js` trên `fix/S1-2-vite-tu-dong-entry`, merge trước.
   - Sau đó S1-3, S1-4, S1-6, B06 merge main vào; xung đột ở `vite.config.js` chọn **Accept incoming** (bản main), không cần gộp tay vì tệp mới trong `pages/` tự thành entry.
   - TV2: đổi `resources/js/map.js` thành `resources/js/pages/home.js`, sửa `@vite` trong `public/home.blade.php` theo tên mới.
+
+### 04/12/2026 – Sprint 1 (tổng hợp cuối ngày)
+- Đã làm (merge vào main qua PR):
+  - S1-2 (TV1, n-pnguyen): duyệt/từ chối hộ bằng jQuery AJAX (PR #21); quản lý người dùng – tạo tài khoản hộ, khóa/mở khóa, `EnsureAccountActive` đăng xuất tài khoản bị khóa, D20 (PR #26). S1-2 xong.
+  - S1-3 (TV2, Tda2611): trang chủ + bản đồ Leaflet, đường bao làng, lọc "Chỉ xưởng đang mở cửa", `api.v1.workshops.map`, ảnh đại diện theo `sort_order` (PR #24). S1-3 xong.
+  - S1-6 (TV3, thuir184): hồ sơ xưởng, ảnh xưởng, chứng nhận PDF/ảnh (PR #23). S1-6 xong.
+  - S1-7 (TV3, thuir184): CRUD sản phẩm – bắt buộc chọn lô của xưởng mình, ảnh qua `ajax.images.store`, sửa sản phẩm hộ khác → 403 (PR #27). S1-7 xong.
+  - Docs (TV1): D06, D15, D18, D19 (PR #25); nhật ký 03/12 (PR #22).
+  - Chạy thử trên MariaDB 10.11 (main f1ecdfc): `migrate:fresh --seed` không lỗi; 15 user (1 admin, 10 artisan active + 1 pending, 3 buyer), 11 hộ (10 đã duyệt, 7 mở cửa), 7 danh mục, 20 lô (mã không trùng), 120 mốc, 50 sản phẩm, **0 ảnh**; hộ chờ duyệt không có lô/sản phẩm; sản phẩm đều cùng xưởng với lô và thuộc danh mục của xưởng. `route:list` 38 route, khớp docs/05. `php artisan test` 41/41 đạt. `npm run build` đạt.
+- Đang làm:
+  - TV2: `feature/S1-4-B01-danh-sach-ho` (danh sách hộ, khung showroom, `x-workshop-card`, `x-image`; 16/16 test đạt trên nhánh; chưa mở PR; xung đột `vite.config.js` với main). `feature/B06-cai-dat-tai-khoan` (từ 03/12, chưa mở PR, chờ chốt).
+  - TV3: S1-8 chưa có nhánh.
+- Trễ so với lịch: không – S1-1, S1-2, S1-3, S1-5, S1-6, S1-7 đã xong (hạn Sprint 1 là 08/12). Còn S1-4 (TV2), S1-8 (TV3).
+- Vi phạm quy trình Git: PR #21, #23, #24, #25, #26, #27 merge không có review Approve (#21, #25, #26, #27 do chính tác giả merge); main vẫn chưa bật branch protection; nhánh `feature/B06-cai-dat-tai-khoan` không có mã task. Các nhánh đã merge đều đã xóa.
+- Điểm chưa đồng nhất (Cao 1 · Trung bình 3 · Thấp 8):
+  - [Cao] D19 chưa áp dụng: `vite.config.js` trên main vẫn liệt kê tay từng entry (có BOM ở đầu tệp), chưa có PR `fix/S1-2-vite-tu-dong-entry`; `resources/js/map.js` chưa thành `resources/js/pages/home.js` (`public/home.blade.php` dòng 62). S1-4 và B06 đang xung đột `vite.config.js` với main – TV1 (vite), TV2 (home.js).
+  - [TB] Seeder không tạo ảnh nào (`images` = 0): S1-4 "Danh sách 10 hộ có ảnh" không đạt được, bản đồ/danh sách chỉ có ảnh giữ chỗ; 8 ảnh Wikimedia `ba-xoan-*.jpg` ở docs/08 mục 2 chưa có tệp trong repo – TV3 (ảnh) + TV1 (seeder), cần chốt.
+  - [TB] docs/08 chưa sửa theo D15: dòng 108, 247 "Danh mục chính" dùng tên ngoài 7 danh mục; dòng 286, 288 (Cốc logo Dáng Trụ, Cốc Men Xanh Rêu) vẫn "Ấm chén" thay vì "Quà tặng in logo" – TV3.
+  - [TB] Nhánh B06: cài đặt tài khoản + chế độ tối (`[data-theme="dark"]` trong base.css) chưa có trong docs/01, docs/06, docs/09; docs/05 mục 9.4 gắn nhầm ID B06 – TV2, cần chốt.
+  - [Thấp] docs/02 mục 3 thiếu `ProductService`, `WorkshopMapService` (và `WorkshopDirectoryService` của S1-4); docs/01 C02 chưa ghi phần trang công khai thuộc TV2 (D18); `ImageService` chưa có hàm xóa ảnh, đoạn xóa 3 cỡ ảnh lặp ở `GalleryController` và `ProductService`; docs/09 thiếu mục 1 và bảng D lệch thứ tự (D17, D20); HD (Claude Doc) Mục 12.2 S2-4/S2-7 chưa cập nhật theo D18; trang sửa sản phẩm chưa xóa được từng ảnh; tiêu đề PR #24 tự sinh.
+- Quyết định/thay đổi thiết kế phát hiện được: D18, D19, D20 (đã ghi ở trên); `EnsureAccountActive` trả 401 `ACCOUNT_INACTIVE` cho JSON (docs/02, docs/05 mục 9.8); `admin.users` chỉ index/create/store, khóa thay cho xóa (docs/05 mục 9.5).
+- Việc ngày mai (05/12):
+  - TV1: `fix/S1-2-vite-tu-dong-entry` (D19, merge trước tiên); bật branch protection cho main; `docs/S1-2-bo-sung-service-02` (docs/02 mục 3); chốt ảnh seed cùng TV3 rồi `fix/S0-2-seed-anh-ho`; review PR S1-4, S1-8; chuẩn bị `feature/S2-1-T03-quote-state-machine`.
+  - TV2: sau khi D19 merge – `fix/S1-3-doi-map-js-home` (map.js → pages/home.js); merge main vào `feature/S1-4-B01-danh-sach-ho`, lấy `vite.config.js` của main, mở PR; nhánh B06 tạm dừng chờ chốt.
+  - TV3: `docs/S0-4-sua-08-theo-d15` (docs/08 + docs/01 C02); tải 8 ảnh docs/08 vào repo (theo phương án chốt); `feature/S1-8-A05-lo-moc-nguyen-lieu`.
