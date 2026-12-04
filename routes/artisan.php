@@ -4,6 +4,7 @@
 
 use App\Http\Controllers\Artisan\CertificateController;
 use App\Http\Controllers\Artisan\GalleryController;
+use App\Http\Controllers\Artisan\ProductController;
 use App\Http\Controllers\Artisan\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +18,8 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
     Route::resource('/chung-nhan', CertificateController::class)
         ->parameters(['chung-nhan' => 'certificate'])
         ->names('certificates');
+    Route::resource('/san-pham', ProductController::class)
+        ->except('show')
+        ->parameters(['san-pham' => 'product'])
+        ->names('products');
 });
