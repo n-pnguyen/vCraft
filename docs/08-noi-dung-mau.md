@@ -105,7 +105,7 @@ Nguồn: S01, S04, S05.
 - Mở cửa đón khách: Có
 - Hoạt động: tham quan xưởng, xem vẽ men lam, trải nghiệm vuốt và trang trí gốm
 - Giá trải nghiệm demo: 120.000 VNĐ/người, bao gồm một sản phẩm nhỏ
-- Danh mục chính: Bình lọ, Ấm chén, Gốm trang trí
+- Danh mục chính: Bình lọ, Ấm chén, Bát đĩa, Gốm trang trí
 - Phong cách: truyền thống, men lam vẽ tay, sản xuất số lượng nhỏ
 
 ### 2.2. Lịch sử gia đình
