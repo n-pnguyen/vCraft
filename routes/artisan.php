@@ -4,6 +4,8 @@
 
 use App\Http\Controllers\Artisan\CertificateController;
 use App\Http\Controllers\Artisan\GalleryController;
+use App\Http\Controllers\Artisan\LotController;
+use App\Http\Controllers\Artisan\MaterialBatchController;
 use App\Http\Controllers\Artisan\ProductController;
 use App\Http\Controllers\Artisan\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -22,4 +24,13 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
         ->except('show')
         ->parameters(['san-pham' => 'product'])
         ->names('products');
+    Route::patch('/lo-san-xuat/{lot}/cong-khai', [LotController::class, 'publish'])->name('lots.publish');
+    Route::resource('/lo-san-xuat', LotController::class)
+        ->except('show')
+        ->parameters(['lo-san-xuat' => 'lot'])
+        ->names('lots');
+    Route::resource('/nguyen-lieu', MaterialBatchController::class)
+        ->except('show')
+        ->parameters(['nguyen-lieu' => 'material'])
+        ->names('materials');
 });

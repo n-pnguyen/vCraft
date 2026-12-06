@@ -92,6 +92,16 @@ class ImageService implements ImageProcessor
         }
     }
 
+    public function delete(Image $image): void
+    {
+        Storage::disk('public')->delete([
+            $image->path_thumb,
+            $image->path_medium,
+            $image->path_large,
+        ]);
+        $image->delete();
+    }
+
     // Ảnh chứng nhận có cột file_path riêng, vẫn phải được tối ưu qua ImageService (A01, T08).
     public function storeDocumentImage(UploadedFile $file, string $folder, int $ownerId): string
     {
