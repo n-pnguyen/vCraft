@@ -28,8 +28,17 @@
                     @if (Route::has('explore'))<li><a class="site-nav__link" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
                     @guest
                         @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập</a></li>@endif
+                        @if (Route::has('register.buyer'))<li><a class="site-nav__link" href="{{ route('register.buyer') }}">Đăng ký</a></li>@endif
                     @endguest
                     @auth
+                        @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN && Route::has('admin.dashboard'))
+                            <li><a class="site-nav__link" href="{{ route('admin.dashboard') }}">Quản trị</a></li>
+                        @elseif (auth()->user()->role === \App\Models\User::ROLE_ARTISAN && Route::has('artisan.dashboard'))
+                            <li><a class="site-nav__link" href="{{ route('artisan.dashboard') }}">Xưởng của tôi</a></li>
+                        @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))
+                            <li><a class="site-nav__link" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá</a></li>
+                        @endif
+                        <li><span class="site-nav__link site-nav__name">{{ auth()->user()->name }}</span></li>
                         @if (Route::has('logout'))
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">
