@@ -84,10 +84,7 @@
             <h2>Đón khách và vị trí</h2>
             <label class="profile-switch"><input type="checkbox" name="is_open_for_visit" value="1" @checked(old('is_open_for_visit', $workshop->is_open_for_visit))> Đang mở cửa đón khách</label>
             <div class="profile-form__grid">
-                <label class="profile-field">Giờ mở cửa
-                    <input name="opening_hours" value="{{ old('opening_hours', $workshop->opening_hours) }}" maxlength="100" placeholder="08:00–17:30, T2–CN">
-                    @error('opening_hours')<span class="profile-field__error">{{ $message }}</span>@enderror
-                </label>
+                <x-opening-hours-select :value="$workshop->opening_hours" :times="$openingTimes" :days="$openingDays" />
                 <label class="profile-field">Địa chỉ
                     <input name="address" value="{{ old('address', $workshop->address) }}" maxlength="255" required>
                     @error('address')<span class="profile-field__error">{{ $message }}</span>@enderror

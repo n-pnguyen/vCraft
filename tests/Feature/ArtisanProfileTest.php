@@ -33,7 +33,9 @@ class ArtisanProfileTest extends TestCase
             'latitude' => 20.9769000,
             'longitude' => 105.9134000,
             'is_open_for_visit' => '1',
-            'opening_hours' => '08:00–17:00',
+            'opening_time' => '08:00',
+            'closing_time' => '17:00',
+            'opening_days' => 'T2–CN',
             'experience_info' => 'Trải nghiệm vuốt gốm.',
             'video_url' => 'https://www.youtube.com/watch?v=test',
             'categories' => [$category->id],
@@ -43,7 +45,39 @@ class ArtisanProfileTest extends TestCase
         $this->assertSame('Xưởng gốm mới', $workshop->name);
         $this->assertTrue($workshop->is_open_for_visit);
         $this->assertSame('20.9769000', $workshop->latitude);
+        $this->assertSame('08:00–17:00, T2–CN', $workshop->opening_hours);
         $this->assertTrue($workshop->categories->contains($category));
+    }
+
+    public function test_opening_hours_form_preselects_existing_d22_value(): void
+    {
+        [$user, $workshop] = $this->artisanWithWorkshop('ong-ly');
+        $workshop->update(['opening_hours' => '08:00–18:00, T2–T7']);
+
+        $this->actingAs($user)->get(route('artisan.profile.edit'))
+            ->assertOk()
+            ->assertSee('name="opening_time"', false)
+            ->assertSee('value="08:00" selected', false)
+            ->assertSee('name="closing_time"', false)
+            ->assertSee('value="18:00" selected', false)
+            ->assertSee('name="opening_days"', false)
+            ->assertSee('value="T2–T7" selected', false);
+    }
+
+    public function test_profile_rejects_closing_time_before_opening_time(): void
+    {
+        [$user] = $this->artisanWithWorkshop('gio-sai');
+        $category = Category::query()->create(['name' => 'Bát đĩa', 'slug' => 'bat-dia']);
+
+        $this->actingAs($user)
+            ->from(route('artisan.profile.edit'))
+            ->put(route('artisan.profile.update'), $this->profilePayload($category, [
+                'opening_time' => '17:00',
+                'closing_time' => '08:00',
+                'opening_days' => 'T2–T7',
+            ]))
+            ->assertRedirect(route('artisan.profile.edit'))
+            ->assertSessionHasErrors(['closing_time']);
     }
 
     public function test_profile_rejects_coordinates_outside_bat_trang(): void
@@ -109,6 +143,22 @@ class ArtisanProfileTest extends TestCase
         $this->assertTrue($paths->contains(fn (string $path) => str_ends_with($path, '.pdf')));
         $this->assertTrue($paths->contains(fn (string $path) => str_ends_with($path, '.jpg')));
         $paths->each(fn (string $path) => Storage::disk('public')->assertExists($path));
+    }
+
+    /** @return array<string, mixed> */
+    private function profilePayload(Category $category, array $overrides = []): array
+    {
+        return array_merge([
+            'name' => 'Xưởng kiểm thử',
+            'owner_name' => 'Nghệ nhân kiểm thử',
+            'style' => 'traditional',
+            'short_intro' => 'Giới thiệu xưởng.',
+            'family_history' => 'Lịch sử gia đình.',
+            'address' => 'Bát Tràng, Hà Nội',
+            'latitude' => 20.9769,
+            'longitude' => 105.9134,
+            'categories' => [$category->id],
+        ], $overrides);
     }
 
     /** @return array{User, Workshop} */
