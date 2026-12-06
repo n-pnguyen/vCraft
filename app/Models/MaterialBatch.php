@@ -10,6 +10,15 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 // Lô nguyên liệu (docs/03 mục 7.2, A06)
 class MaterialBatch extends Model
 {
+    public const TYPE_LABELS = [
+        'dat_set' => 'Đất sét',
+        'cao_lanh' => 'Cao lanh',
+        'men' => 'Men',
+        'chat_dot' => 'Chất đốt',
+        'mau_ve' => 'Màu vẽ',
+        'khac' => 'Khác',
+    ];
+
     protected $fillable = [
         'workshop_id',
         'code',

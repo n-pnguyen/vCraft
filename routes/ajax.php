@@ -5,6 +5,7 @@
 
 use App\Http\Controllers\Admin\ArtisanApprovalController;
 use App\Http\Controllers\Artisan\ImageUploadController;
+use App\Http\Controllers\Artisan\MilestoneController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('ajax')->name('ajax.')->group(function () {
@@ -12,6 +13,12 @@ Route::prefix('ajax')->name('ajax.')->group(function () {
     Route::post('anh', [ImageUploadController::class, 'store'])
         ->middleware(['auth', 'role:artisan'])
         ->name('images.store');
+
+    Route::middleware(['auth', 'role:artisan'])->group(function () {
+        Route::post('/lo/{lot}/moc', [MilestoneController::class, 'store'])->name('milestones.store');
+        Route::put('/moc/{milestone}', [MilestoneController::class, 'update'])->name('milestones.update');
+        Route::delete('/moc/{milestone}', [MilestoneController::class, 'destroy'])->name('milestones.destroy');
+    });
 
     // C01: Admin duyệt / từ chối hộ bằng jQuery $.ajax (S1-2, D14)
     Route::middleware(['auth', 'role:admin'])->prefix('quan-tri')->name('admin.')->group(function () {

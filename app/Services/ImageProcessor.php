@@ -10,4 +10,6 @@ use Illuminate\Http\UploadedFile;
 interface ImageProcessor
 {
     public function store(UploadedFile $file, Model $owner, string $folder): Image;
+
+    public function delete(Image $image): void;
 }

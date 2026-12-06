@@ -12,6 +12,18 @@ class LotMilestone extends Model
 {
     use HasFactory;
 
+    public const STAGE_LABELS = [
+        'chon_dat' => 'Chọn đất',
+        'nhao_dat' => 'Nhào đất',
+        'tao_hinh' => 'Tạo hình',
+        'phoi_say' => 'Phơi, sấy',
+        've_hoa_van' => 'Vẽ hoa văn',
+        'trang_men' => 'Tráng men',
+        'nung' => 'Nung',
+        'hoan_thien' => 'Hoàn thiện',
+        'khac' => 'Khác',
+    ];
+
     protected $fillable = [
         'production_lot_id',
         'stage',
