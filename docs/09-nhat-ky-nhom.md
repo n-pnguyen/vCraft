@@ -151,3 +151,36 @@
   - TV2: sau khi D19 merge – `fix/S1-3-doi-map-js-home` (map.js → pages/home.js); merge main vào `feature/S1-4-B01-danh-sach-ho`, lấy `vite.config.js` của main, mở PR; nhánh B06 tạm dừng chờ chốt.
   - TV3: `docs/S0-4-sua-08-theo-d15` (docs/08 + docs/01 C02); `feature/S0-4-anh-mau-seed` (ảnh + manifest + CREDITS theo D21); `feature/S1-8-A05-lo-moc-nguyen-lieu`.
   - Đổi `resources/js/map.js` thành `resources/js/pages/home.js`, sửa `@vite` trong `public/home.blade.php`: đã làm luôn trong PR `fix/S1-2-vite-tu-dong-entry` (không còn là việc của TV2). TV2 merge main vào nhánh S1-3 trước khi sửa tiếp bản đồ, sửa ở `pages/home.js`.
+
+### 05/12/2026 – Sprint 1
+- Đã làm (merge vào main qua PR):
+  - D19 (TV1, n-pnguyen): `vite.config.js` tự quét `resources/{css,js}/pages/` và `resources/js/admin/`; `map.js` → `resources/js/pages/home.js` (PR #30, 04/12 tối). Đóng mục [Cao] D19 ngày 04/12.
+  - S1-4 (TV2, Tda2611): danh sách hộ `/ho-san-xuat`, khung showroom `/ho-san-xuat/{slug}`, `WorkshopDirectoryService` (chỉ hộ `approved_at` khác null + user `active`, D12), `x-workshop-card`, `x-image`, 4 test (PR #32). Còn thiếu điều kiện "10 hộ có ảnh" vì seeder chưa tạo ảnh (xem [Cao] D21).
+  - S0-4 (TV3, thuir184): 24 ảnh mẫu + `manifest.json` + `CREDITS.md` trong `database/seeders/images/` theo D21 (PR #33). 8 ảnh `ho-phu-*.jpg` tạm dùng lại nguồn `ba-xoan-*.jpg`, đã ghi trong CREDITS.
+  - Chạy thử trên MariaDB 10.11 (main baa6998): `migrate:fresh --seed` không lỗi; 15 user, 11 hộ (10 đã duyệt, 7 mở cửa), 7 danh mục, 20 lô, 120 mốc, 50 sản phẩm, **0 ảnh**. `route:list` 40 route, đều có tên, khớp docs/05. `npm run build` đạt; `php artisan test` 44/44 đạt.
+- Đang làm:
+  - PR #29 `docs/S0-4-sua-08-theo-d15` (TV3): docs/08 theo D15 (Danh mục chính Bà Xoan/Ông Lý, 2 cốc in logo → Quà tặng in logo) + docs/01 C02/C03 theo D18. Không xung đột, chờ duyệt.
+  - PR #31 `docs/S1-2-bo-sung-service-02` (TV1): thêm `ProductService`, `WorkshopMapService` vào docs/02 mục 3; còn thiếu `WorkshopDirectoryService`.
+  - `feature/S2-1-T03-quote-state-machine` (TV1): mới tạo, chưa có commit (đang trỏ 068ce14, cũ hơn main).
+  - `feature/B06-cai-dat-tai-khoan` (TV2): commit duy nhất 03/12, chưa mở PR, xung đột `vite.config.js` với main.
+- Trễ so với lịch: chưa. Sprint 1 còn S1-8 (TV3) chưa có nhánh, hạn 08/12.
+- Vi phạm quy trình Git: PR #32, #33 merge không có review Approve; main chưa bật branch protection (API trả "Branch not protected"); nhánh B06 quá 2 ngày chưa mở PR và đặt tên không có mã task. Nhánh đã merge đều đã xóa.
+- Ghi chú trưởng nhóm:
+  - N1 (TV3, S1-6, A07 – giờ mở cửa bằng `<select>`): **Chưa làm**. `artisan/profile/edit.blade.php:88` vẫn là `<input>` tự do; `UpdateProfileRequest` chỉ `string|max:100`.
+  - N2 (TV2 + TV1, B06, C01 – header theo trạng thái đăng nhập): **Chưa xong**. Header `layouts/public` trên main chỉ có "Đăng nhập"/"Đăng xuất": thiếu "Đăng ký", tên người dùng, link về khu theo vai trò. Nhánh B06 (chưa PR) có menu tài khoản theo vai trò nhưng chưa có "Đăng ký" và link khu người mua. `layouts/admin` và `layouts/workspace` đã có link "Trang chủ".
+  - N3 (TV2, S2-5/S2-6, B01, G05 – điều kiện hiển thị sản phẩm): chưa đến lịch (Sprint 2 từ 09/12), theo dõi. `WorkshopDirectoryService::visible()` đã có điều kiện hộ; S2-6 cần thêm `products.status = published`, `hidden_by_admin = false`.
+- Điểm chưa đồng nhất (Cao 2 · Trung bình 6 · Thấp 14):
+  - [Cao] D21 chưa áp dụng: `DatabaseSeeder` không tạo ảnh từ `database/seeders/images/manifest.json` qua `ImageService` → `images` = 0, danh sách hộ/bản đồ/showroom chỉ có ảnh giữ chỗ – TV1.
+  - [Cao] N1 ↔ dữ liệu: Ông Lý `opening_hours = '08:00–18:00, T2–T7'` (`WorkshopSeeder.php:134`, docs/08:36) không thuộc 3 lựa chọn ngày đã gợi ý (T2–CN, T2–T6, T7–CN); nếu kiểm tra bằng `Rule::in` thì Ông Lý không lưu được hồ sơ. Đề xuất D22: danh sách ngày gồm T2–CN, T2–T7, T2–T6, T7–CN – TV1 ghi D22, TV3 làm theo.
+  - [TB] Định dạng giờ mở cửa lệch: docs/03:41 `"8:00–17:00, T2–CN"` (giờ 1 chữ số, không ghi cột được null), placeholder ở `auth/register-artisan.blade.php:115`, `admin/users/create.blade.php:98`, docs/05:260 `"8:00–17:00"` thiếu ngày; seeder/docs/08 dùng `HH:MM`. Hai form đăng ký hộ và Admin tạo hộ vẫn gõ tự do – TV1 (docs/03, 05, 2 form), TV3 (component dùng chung).
+  - [TB] docs/06 chưa mô tả header theo trạng thái đăng nhập (N2) và form hồ sơ xưởng (N1) – TV2 (header), TV3 (form hồ sơ, trong PR N1).
+  - [TB] docs/08:55 (mục 0.2) còn ghi "Tải từ đúng URL trang tệp Wikimedia", trái D21 – TV3.
+  - [TB] `ProductFactory.php:101` chọn danh mục ngẫu nhiên ngoài danh mục của hộ (chỉ `DatabaseSeeder` ghi đè); S3-5 tạo 300 sản phẩm sẽ sai nếu dùng factory mặc định; TC27 cần ≥ 100 sản phẩm Bình lọ nhưng chỉ 4/10 hộ có `binh-lo` – TV1.
+  - [TB] Nhánh B06: cài đặt tài khoản + chế độ tối chưa có trong docs/01, 06, 09; docs/05 mục 9.4 gắn ID B06 (B06 = khách không cần tài khoản); phần menu tài khoản trùng việc N2 – cần họp chốt.
+  - [TB] PR #29 (D15, D18 cho docs/08, docs/01) đã sẵn sàng nhưng chưa merge, các mục [TB] D15 ngày 04/12 vẫn mở trên main – TV1 duyệt.
+  - [Thấp] `vite.config.js` còn BOM; docs/02 mục 3 thiếu `WorkshopDirectoryService`; docs/03 thiếu bảng mặc định `cache_locks`, `job_batches`, `failed_jobs`; docs/03:205 `bids.confirmed_at` thiếu "null"; docs/03:284 "ảnh mẫu dùng chung đã resize sẵn" lệch D21; docs/03:283 "20 lô" sẽ thành 24 khi thêm 4 lô thật docs/08; thiếu vài quan hệ ngược mục 7.5 (`Category::quoteRequests`, `User::news`, `ProductionLot::bids`, `Workshop::approver`); enum chưa có hằng (`Workshop.style`, `LotMilestone.stage`, `MaterialBatch.material_type`, `News.category`); docs/07 chưa có ca G01–G04; `x-image` gắn class `workshop-image` và alt mặc định "Ảnh hộ sản xuất" (sẽ dùng cho sản phẩm); 8 ảnh `ho-phu-*` trùng byte với `ba-xoan-*`; docs/06 tiêu đề "Bản nháp … S0-3"; HD (Claude Doc) 12.2 S2-4 chưa theo D18; `laravel/sail` (Docker) còn trong require-dev.
+- Quyết định/thay đổi thiết kế phát hiện được: D19 đã áp dụng (PR #30); ảnh hộ phụ tạm dùng lại nguồn ảnh Bà Xoan đến S3-5 (CREDITS.md); `x-image` sinh `srcset` 3 cỡ từ `width`/`height` của bản ghi `images`. Đề xuất D22 (danh sách ngày mở cửa có T2–T7) – chưa chốt.
+- Việc ngày mai (06/12):
+  - TV1: duyệt + merge PR #29, #31 (thêm `WorkshopDirectoryService`); `fix/S0-2-seed-anh-ho` (D21, seeder ảnh qua `ImageService`); ghi D22 + sửa docs/03:41, docs/05:260 trên `docs/S1-6-d22-gio-mo-cua`; bật branch protection; merge main vào `feature/S2-1-T03-quote-state-machine` trước khi code.
+  - TV2: `feature/S1-4-B06-header-auth-links` (N2: header theo vai trò, "Đăng ký", tên + "Đăng xuất", docs/06); họp chốt nhánh B06.
+  - TV3: `feature/S1-8-A05-lo-moc-nguyen-lieu` (S1-8, ưu tiên – hạn 08/12); `fix/S1-6-A07-opening-hours-select` (N1, sau D22); sửa docs/08:55 trong PR #29 hoặc PR mới.
