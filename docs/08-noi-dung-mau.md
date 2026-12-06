@@ -52,7 +52,7 @@ Phần này là hợp đồng dữ liệu giữa tài liệu và seeder cho hai 
 | `material_batches` | Dùng bảng Mục 2.7 và 3.7; mã enum, số lượng và mô tả đã tách thành cột. |
 | `lot_material` | Liên kết theo dòng “Nguyên liệu liên kết” của từng lô. |
 | `posts` | Tiêu đề và `body` lấy từ Mục 2.8, 3.8; `slug = Str::slug(title)`, `excerpt` là đoạn đầu rút gọn tối đa 300 ký tự, `published_at = '2026-11-20 08:00:00'`. |
-| `images` | Tải từ đúng URL trang tệp Wikimedia, lưu tệp nguồn theo tên dự kiến rồi đưa qua `ImageService`; `path_thumb`, `path_medium`, `path_large`, `width`, `height`, `size_kb` lấy từ kết quả xử lý, không tự bịa. `alt` là cột mô tả và `sort_order` là thứ tự dòng bắt đầu từ 0. |
+| `images` | Đọc tệp nguồn cục bộ theo `database/seeders/images/manifest.json` (D21), rồi đưa qua `ImageService`; không tải ảnh từ mạng khi seed. `path_thumb`, `path_medium`, `path_large`, `width`, `height`, `size_kb` lấy từ kết quả xử lý, không tự bịa. `alt` và `sort_order` lấy từ manifest. |
 
 Ảnh có giấy phép CC BY-SA phải giữ tên tác giả, URL trang tệp, liên kết giấy phép và ghi chú nếu đã cắt/resize. Ảnh ở Mục 2.3 và 3.3 gắn mặc định vào `Workshop`; khi dùng lại làm bằng chứng mốc, tạo bản ghi `Image` riêng gắn vào `LotMilestone` tương ứng (C04, T08).
 
