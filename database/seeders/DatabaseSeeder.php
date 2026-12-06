@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             CategorySeeder::class,
             WorkshopSeeder::class,
+            WorkshopImageSeeder::class, // D21: ảnh mẫu hộ qua ImageService
         ]);
 
         $this->seedDemoLotsAndProducts();
