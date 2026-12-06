@@ -54,8 +54,8 @@ Có **42 yêu cầu** gom từ 3 nguồn: **Đề** = tệp vCraft.pdf (kèm s�
 | ID | Yêu cầu | Nguồn | Cách đáp ứng | Phụ trách | Xong |
 | --- | --- | --- | --- | --- | --- |
 | C01 | Kiểm duyệt và cấp tài khoản hộ (đúng người trong làng, tránh hàng nhái) | Đề 3, GV | Danh sách đơn chờ duyệt kèm ảnh giấy xác nhận hội viên; Duyệt/Từ chối (có lý do); Admin cũng tạo trực tiếp được tài khoản hộ; khóa/mở khóa | TV1 |  |
-| C02 | Quản lý tin tức cộng đồng: giá nguyên vật liệu, lịch cúp điện, chính sách hỗ trợ | Đề 3 | CRUD `news` với 4 chuyên mục, có ảnh bìa, bật/tắt công bố | TV1 |  |
-| C03 | Quảng bá, xúc tiến đầu tư | GV | Chuyên mục tin "Xúc tiến – quảng bá"; tin nổi bật lên trang chủ | TV1 |  |
+| C02 | Quản lý tin tức cộng đồng: giá nguyên vật liệu, lịch cúp điện, chính sách hỗ trợ | Đề 3 | CRUD `news` với 4 chuyên mục, có ảnh bìa, bật/tắt công bố | TV1 (+TV2 trang công khai – D18) |  |
+| C03 | Quảng bá, xúc tiến đầu tư | GV | Chuyên mục tin "Xúc tiến – quảng bá"; tin nổi bật lên trang chủ | TV1 (+TV2 trang chủ – D18) |  |
 | C04 | BQL yêu cầu mỗi lô phải có thông tin truy xuất | GV | Lô chỉ được công khai khi có ≥ 3 mốc, mỗi mốc ≥ 1 ảnh và có ít nhất 1 lô nguyên liệu; Admin ẩn được lô/sản phẩm vi phạm | TV3 (+TV1) |  |
 | C05 | Hỗ trợ phân bổ đơn lớn | Đề 2 | Trang giám sát mọi yêu cầu báo giá; nút "Mời thêm hộ"; hủy yêu cầu vi phạm | TV1 |  |
 | C06 | Thống kê, nhật ký hoạt động | GT (HD Mục 8.2.3) | Dashboard số liệu + bảng `activity_logs` (đăng nhập, duyệt, chấp nhận chào giá, truy cập trái phép) | TV1 |  |
