@@ -807,7 +807,7 @@ Mẫu phản hồi `GET /api/v1/workshops/map`:
       "lat": 20.9752,
       "lng": 105.9135,
       "is_open": true,
-      "opening_hours": "8:00–17:00",
+      "opening_hours": "08:00–17:00, T2–CN",
       "style": "traditional",
       "thumb": "/storage/uploads/workshops/1/abc_thumb.jpg",
       "short_intro": "Bốn đời giữ nghề men lam vẽ tay",

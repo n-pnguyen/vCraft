@@ -38,7 +38,7 @@ CSDL `vcraft` có **19 bảng nghiệp vụ** + các bảng mặc định của 
 | address | VARCHAR(255) | |
 | latitude, longitude | DECIMAL(10,7) | null trong CSDL; bắt buộc khi duyệt (kiểm tra ở Form Request); trong vùng làng (A07, T05) |
 | is_open_for_visit | BOOLEAN | đang mở cửa đón khách (B02) |
-| opening_hours | VARCHAR(100) | ví dụ "8:00–17:00, T2–CN" |
+| opening_hours | VARCHAR(100) | dạng `HH:MM–HH:MM, <ngày>` (D22), ví dụ "08:00–17:00, T2–CN"; giờ trong 06:00–22:00, giờ mở < giờ đóng; ngày là một trong `T2–CN`, `T2–T7`, `T2–T6`, `T7–CN`; null |
 | experience_info | TEXT | hoạt động trải nghiệm, giá vé; null |
 | video_url | VARCHAR(255) | link YouTube để nhúng iframe; null |
 | membership_proof_path | VARCHAR(255) | ảnh giấy xác nhận hội viên làng nghề, dùng khi duyệt (C01); null khi Admin tạo thẳng tài khoản (HD 8.3 bước 5) |
