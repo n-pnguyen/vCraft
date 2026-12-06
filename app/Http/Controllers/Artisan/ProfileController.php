@@ -25,6 +25,8 @@ class ProfileController extends Controller
                 [ArtisanApplicationRequest::LAT_MIN, ArtisanApplicationRequest::LNG_MIN],
                 [ArtisanApplicationRequest::LAT_MAX, ArtisanApplicationRequest::LNG_MAX],
             ],
+            'openingTimes' => UpdateProfileRequest::openingTimes(),
+            'openingDays' => UpdateProfileRequest::OPENING_DAYS,
         ]);
     }
 
@@ -33,7 +35,7 @@ class ProfileController extends Controller
         $workshop = $request->user()->workshop()->firstOrFail();
         $data = $request->validated();
         $categoryIds = $data['categories'];
-        unset($data['categories']);
+        unset($data['categories'], $data['opening_time'], $data['closing_time'], $data['opening_days']);
         $data['is_open_for_visit'] = $request->boolean('is_open_for_visit');
 
         $workshop->getConnection()->transaction(function () use ($workshop, $data, $categoryIds): void {
