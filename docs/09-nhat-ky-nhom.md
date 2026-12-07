@@ -220,3 +220,38 @@
   - TV1: duyệt + merge PR #37 (D22) rồi #36 (D21), #35 (N2); sửa docs/02 dòng 100, 108 trong PR #38; bật branch protection; xóa nhánh `docs/S0-4-sua-08-theo-d15`; sau N1: `fix/S1-1-A07-opening-hours-forms` (2 form đăng ký hộ + Admin tạo hộ theo D22).
   - TV2: theo dõi PR #35 đến khi merge; họp chốt nhánh B06; chuẩn bị `feature/S2-6-B01-danh-muc-san-pham` (N3) sau 09/12.
   - TV3: mở PR cho `feature/S1-8-A05-lo-moc-nguyen-lieu` và `docs/S0-4-d21-anh-seed`; sau khi PR #37 merge: `fix/S1-6-A07-opening-hours-select` (N1 + docs/06).
+
+### 07/12/2026 – Sprint 1
+- Đã làm (merge vào main qua PR, từ tối 06/12 đến 07/12):
+  - PR #41 `docs/S0-4-d21-anh-seed` (TV3, thuir184): docs/08 mục 0.2 theo D21 (đọc ảnh cục bộ qua manifest). Đóng mục [TB] docs/08:55.
+  - PR #40 `feature/S1-8-A05-lo-moc-nguyen-lieu` (TV3): S1-8 – CRUD lô, mốc AJAX (`ajax.milestones.*`), lô nguyên liệu, `artisan.lots.publish` (C04). Route khớp docs/05 mục 9.3, 9.6.
+  - PR #37 `docs/S1-6-d22-gio-mo-cua` (TV1): ghi D22. Đóng mục [Cao] D22.
+  - PR #42 `fix/S1-6-A07-opening-hours-select` (TV3, commit 1ae16d3): N1 – `<x-opening-hours-select>`, `UpdateProfileRequest` kiểm tra giờ/ngày theo D22, docs/06 mục 10.4.
+  - PR #36 `fix/S0-2-seed-anh-ho` (TV1): D21 – `WorkshopImageSeeder`. Đóng mục [Cao] D21.
+  - PR #35 `feature/S1-4-B06-header-auth-links` (TV2, Tda2611): N2 – header theo vai trò, docs/06 mục 10.4.
+  - PR #39: nhật ký 06/12.
+  - Chạy thử trên MariaDB 10.11 (main aaff7af): `migrate:fresh --seed` không lỗi; 15 user, 11 hộ (10 đã duyệt), 20 lô (mã không trùng, hộ chưa duyệt không có lô), 120 mốc, 50 sản phẩm (43 published), **24 ảnh**; `opening_hours` đều đúng D22 (4 hộ null). `route:list` 58 route. `npm run build` đạt; `php artisan test` 59/59 đạt.
+- Đang làm (PR mở; gộp thử main + #38 + #43 + #44: không xung đột, seed không lỗi, 95/95 test đạt):
+  - PR #38 `feature/S2-1-T03-quote-state-machine` (TV1): `QuoteStateMachine` + docs/02 mục 3, docs/04 mục 8.2 (commit 8fe1ec1 đã sửa docs/02 theo `transition(..., ?string $note)`, `cancel()`, `render()`). Còn phần "tạo/sửa/gửi yêu cầu, tự mời hộ" của S2-1.
+  - PR #43 `fix/S1-2-C01-opening-hours-select` (TV1): trait `ValidatesOpeningHours`, dùng chung `<x-opening-hours-select>` cho đơn đăng ký hộ và Admin tạo hộ (D22); có sửa `UpdateProfileRequest` của TV3.
+  - PR #44 `feature/S2-6-B01-danh-muc-san-pham` (TV2): `/san-pham`, `/danh-muc/{slug}`, `ajax.products.index` ("Xem thêm"), `ProductCatalogService` (điều kiện N3 đủ). Chưa có chi tiết sản phẩm, gợi ý tìm kiếm, cookie "đã xem".
+  - `feature/B06-cai-dat-tai-khoan` (TV2): vẫn commit 03/12, chưa PR, xung đột với main.
+- Trễ so với lịch: không. Sprint 1 (S1-1…S1-8) đã xong trên main trước hạn 08/12; S2-1, S2-6 làm sớm.
+- Vi phạm quy trình Git: PR #35–#42 merge không có review Approve (#36, #39, #40, #42 do chính tác giả merge); main chưa bật branch protection; `feature/B06-cai-dat-tai-khoan` 4 ngày chưa PR, tên không có mã task. Nhánh đã merge đều đã xóa.
+- Ghi chú trưởng nhóm:
+  - N1 (TV3, S1-6, A07): **Đã xong ở commit 1ae16d3 (PR #42)**. Hai form còn lại (đăng ký hộ, Admin tạo hộ) làm trong PR #43.
+  - N2 (TV2 + TV1, B06, C01): **Đã xong ở merge 2f4c7d2 (PR #35)**. Liên kết "Yêu cầu báo giá" của người mua tự hiện khi có route `buyer.quotes.index` (S2-1 phần 2) – kiểm tra lại khi merge.
+  - N3 (TV2, S2-5/S2-6, B01, G05): **Đang làm trên nhánh `feature/S2-6-B01-danh-muc-san-pham` (PR #44)** – `ProductCatalogService::paginate()` đủ 4 điều kiện. Còn showroom (S2-5) và chi tiết sản phẩm.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 6 · Thấp 14):
+  - [TB] D22 chưa áp dụng cho `auth/register-artisan.blade.php`, `admin/users/create.blade.php` (vẫn gõ tự do) – PR #43 sẵn sàng – TV1, TV3 duyệt.
+  - [TB] docs/02 mục 3 trên main còn chữ ký cũ `transition()`/`InvalidQuoteTransition` – đã sửa trong PR #38 – TV1.
+  - [TB] PR #44: `x-product-card` dùng `path_medium` và tự viết `<img>`, trái docs/06:101, 105, 131 (danh sách dùng thumb 400px qua `<x-image>`, T09) – TV2.
+  - [TB] PR #44: mẩu HTML `public/products/_grid.blade.php` lệch docs/02:88, docs/05:171 (`partials/product-grid`); `ProductCatalogService` chưa có trong docs/02 mục 3 – TV2 (TV1 duyệt docs/02).
+  - [TB] `ProductFactory.php:42` chọn danh mục ngẫu nhiên ngoài danh mục của hộ; TC27 cần ≥ 100 sản phẩm Bình lọ – TV1 (trước S3-5).
+  - [TB] Nhánh B06 (cài đặt tài khoản + chế độ tối) chưa có trong docs/01, 06, 09; phần header đã làm ở PR #35; xung đột `layouts/public`, `vite.config.js` (D19) – cần họp chốt.
+  - [Thấp] `vite.config.js` còn BOM; docs/02 thiếu `WorkshopDirectoryService`; docs/03 thiếu bảng mặc định `cache_locks`, `job_batches`, `failed_jobs`; docs/03:205 `bids.confirmed_at` thiếu "null"; docs/03:283–284 lệch docs/08/D21; thiếu quan hệ ngược `Category::quoteRequests`, `User::news`, `ProductionLot::bids`, `Workshop::approver`; chưa có hằng nhãn `Workshop.style`, `News.category`; docs/07 chưa có ca G01–G04; `x-image` class `workshop-image`/alt mặc định riêng cho hộ; 8 ảnh `ho-phu-*` trùng byte `ba-xoan-*`; docs/06 tiêu đề "Bản nháp … S0-3"; `laravel/sail` (Docker) trong require-dev; docs/05 không ghi `except('show')` cho `artisan.lots`, `artisan.materials`; HD (Claude Doc) mục 7 còn ví dụ `"8:00–17:00, T2–CN"` (repo đã đổi theo D22).
+- Quyết định/thay đổi thiết kế phát hiện được: trait `App\Http\Requests\Concerns\ValidatesOpeningHours` (PR #43); `ProductCatalogService` thay cho việc lọc trong controller (PR #44); route `ajax.products.index` trả mẩu HTML; sản phẩm seed chưa có ảnh (chờ S3-5 theo D21).
+- Việc ngày mai (08/12):
+  - TV1: merge PR #43 (sau khi TV3 duyệt) và PR #38 (cần 1 người duyệt); `fix/S0-2-product-factory-danh-muc`; sau #38: `feature/S2-1-B03-gui-yeu-cau-bao-gia` (tạo/sửa/gửi yêu cầu, tự mời hộ, route `buyer.quotes.*`); bật branch protection.
+  - TV2: sửa PR #44 (thumb qua `<x-image>`, đổi tên `partials/product-grid`, thêm `ProductCatalogService` vào docs/02) rồi merge; sau đó `feature/S2-6-B01-chi-tiet-san-pham`; họp chốt nhánh B06.
+  - TV3: duyệt PR #43; `feature/S2-8-T02-qr-in-nhan` (QrService, `.htaccess`, in nhãn); `docs/S0-4-g01-g04-kiem-thu` (ca G01–G04 trong docs/07).
