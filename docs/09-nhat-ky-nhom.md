@@ -185,3 +185,38 @@
   - TV1: duyệt + merge PR #29, #31 (thêm `WorkshopDirectoryService`); `fix/S0-2-seed-anh-ho` (D21, seeder ảnh qua `ImageService`); ghi D22 + sửa docs/03:41, docs/05:260 trên `docs/S1-6-d22-gio-mo-cua`; bật branch protection; merge main vào `feature/S2-1-T03-quote-state-machine` trước khi code.
   - TV2: `feature/S1-4-B06-header-auth-links` (N2: header theo vai trò, "Đăng ký", tên + "Đăng xuất", docs/06); họp chốt nhánh B06.
   - TV3: `feature/S1-8-A05-lo-moc-nguyen-lieu` (S1-8, ưu tiên – hạn 08/12); `fix/S1-6-A07-opening-hours-select` (N1, sau D22); sửa docs/08:55 trong PR #29 hoặc PR mới.
+
+### 06/12/2026 – Sprint 1
+- Đã làm (merge vào main qua PR):
+  - PR #29 `docs/S0-4-sua-08-theo-d15` (TV3, thuir184): docs/08 theo D15 (Danh mục chính Bà Xoan/Ông Lý, 2 cốc in logo → Quà tặng in logo), docs/01 C02/C03 theo D18. Đóng mục [TB] D15 ngày 04/12 và 05/12.
+  - PR #31 `docs/S1-2-bo-sung-service-02` (TV1): `ProductService`, `WorkshopMapService` vào docs/02 mục 3 (vẫn thiếu `WorkshopDirectoryService`).
+  - PR #34: nhật ký 05/12.
+  - Chạy thử trên MariaDB 10.11 (main 65b4631): `migrate:fresh --seed` không lỗi; 15 user (1 admin, 10 artisan active + 1 pending, 3 buyer), 11 hộ (10 đã duyệt), 7 danh mục, 20 lô (mã không trùng), 120 mốc, 50 sản phẩm, **0 ảnh**; hộ chờ duyệt không có lô. `route:list` 40 route. `npm run build` đạt; `php artisan test` 44/44 đạt.
+- Đang làm (PR mở, đều merge sạch vào main; gộp thử cả 6 nhánh: seed không lỗi, 85/85 test đạt):
+  - PR #35 `feature/S1-4-B06-header-auth-links` (TV2, Tda2611) – N2: header công khai theo vai trò + "Đăng ký" + tên người dùng, docs/06 mục 10.4, 4 test (48/48 đạt). Chưa có review.
+  - PR #36 `fix/S0-2-seed-anh-ho` (TV1) – D21: `WorkshopImageSeeder` đọc manifest, ảnh qua `ImageService`; seed ra 24 ảnh cho 10 hộ đã duyệt (Bà Xoan 8, Ông Lý 8, mỗi hộ phụ 1; lớn nhất 355 KB). 46/46 test đạt.
+  - PR #37 `docs/S1-6-d22-gio-mo-cua` (TV1) – ghi D22 (giờ mở cửa `HH:MM–HH:MM, <ngày>`, ngày ∈ T2–CN, T2–T7, T2–T6, T7–CN), sửa docs/03, docs/05 mục 9.7, docs/00.
+  - PR #38 `feature/S2-1-T03-quote-state-machine` (TV1) – `QuoteStateMachine` (TRANSITIONS, TIMESTAMP_COLUMNS, `transition()`, `cancel()`), `InvalidQuoteTransition` (409 `QUOTE_LOCKED` / 302), 72/72 test đạt. Làm sớm (S2-1 thuộc Sprint 2).
+  - `feature/S1-8-A05-lo-moc-nguyen-lieu` (TV3, 18:32) – S1-8: CRUD lô, mốc AJAX (`ajax.milestones.*`), lô nguyên liệu, N–N, `publish` kiểm tra C04, `ImageService::delete()`, docs/02; 51/51 test đạt. Chưa mở PR.
+  - `docs/S0-4-d21-anh-seed` (TV3) – sửa docs/08 mục 0.2 theo D21. Chưa mở PR.
+- Trễ so với lịch: không. Sprint 1 còn S1-8 (hạn 08/12) – code đã có trên nhánh, cần mở PR.
+- Vi phạm quy trình Git: PR #29, #31, #34 merge không có review Approve; main chưa bật branch protection; nhánh `docs/S0-4-sua-08-theo-d15` đã merge (PR #29) nhưng chưa xóa và còn bị push thêm commit 2259088 (trùng nội dung với `docs/S0-4-d21-anh-seed`); `feature/B06-cai-dat-tai-khoan` 3 ngày chưa mở PR, tên không có mã task, xung đột `vite.config.js`.
+- Ghi chú trưởng nhóm:
+  - N1 (TV3, S1-6, A07): **Chưa làm**. `artisan/profile/edit.blade.php:88` vẫn là `<input>` tự do. Điều kiện trước (D22) nằm ở PR #37, chưa merge.
+  - N2 (TV2 + TV1, B06, C01): **Đang làm trên nhánh `feature/S1-4-B06-header-auth-links` (PR #35)**. Đủ khách/admin/artisan; người mua chưa có liên kết khu vì chưa có route `buyer.quotes.index` (sẽ tự hiện khi S2-1 thêm route). `layouts/admin`, `layouts/workspace` đã có link "Trang chủ".
+  - N3 (TV2, S2-5/S2-6, B01, G05): chưa đến lịch (từ 09/12), theo dõi.
+- Điểm chưa đồng nhất (Cao 2 · Trung bình 6 · Thấp 14):
+  - [Cao] D21 chưa có trên main (`images` = 0) – PR #36 sẵn sàng – TV1 duyệt/merge (cần 1 người khác duyệt).
+  - [Cao] D22 chưa có trên main, chặn N1 và lệch dữ liệu Ông Lý `T2–T7` – PR #37 sẵn sàng – TV1.
+  - [TB] Theo D22 còn: placeholder `8:00–17:00, T2–CN` ở `auth/register-artisan.blade.php:115`, `admin/users/create.blade.php:98`; `ArtisanApplicationRequest`, `UpdateProfileRequest`, `Admin\StoreArtisanAccountRequest` chưa kiểm tra định dạng – TV3 (N1, hồ sơ) rồi TV1 (2 form còn lại).
+  - [TB] docs/02:100 `transition()` thiếu tham số `?string $note`, chưa có `cancel()`; docs/02:108 ghi render trong `bootstrap/app.php` nhưng PR #38 dùng `render()` trong lớp ngoại lệ – TV1 sửa trong PR #38.
+  - [TB] docs/08:55 vẫn "Tải từ đúng URL trang tệp Wikimedia" (trái D21) – đã sửa trên `docs/S0-4-d21-anh-seed`, chưa PR – TV3.
+  - [TB] docs/06 chưa mô tả form hồ sơ xưởng giờ mở cửa dạng select (N1) – TV3.
+  - [TB] `ProductFactory.php:42` chọn danh mục ngẫu nhiên ngoài danh mục của hộ; TC27 cần ≥ 100 sản phẩm Bình lọ – TV1 (trước S3-5).
+  - [TB] Nhánh B06 (cài đặt tài khoản + chế độ tối) chưa có trong docs/01, 06, 09; trùng vùng `layouts/public` với PR #35; docs/05 mục 9.4 gắn nhầm ID B06 – cần họp chốt.
+  - [Thấp] `vite.config.js` còn BOM; docs/02 thiếu `WorkshopDirectoryService`; docs/03 thiếu bảng mặc định `cache_locks`, `job_batches`, `failed_jobs`; docs/03:205 `bids.confirmed_at` thiếu "null"; docs/03:283–284 (20 lô, "ảnh mẫu dùng chung đã resize sẵn") lệch docs/08/D21; thiếu quan hệ ngược `Category::quoteRequests`, `User::news`, `ProductionLot::bids`, `Workshop::approver`; chưa có hằng nhãn `Workshop.style`, `News.category` (S1-8 đã thêm cho mốc, nguyên liệu); docs/07 chưa có ca G01–G04; `x-image` class `workshop-image`/alt mặc định riêng cho hộ; 8 ảnh `ho-phu-*` trùng byte `ba-xoan-*`; docs/06 tiêu đề "Bản nháp … S0-3"; `laravel/sail` (Docker) trong require-dev; người mua chưa có liên kết khu trong header (N2, chờ S2-1); HD (Claude Doc) mục 7 còn ví dụ `"8:00–17:00, T2–CN"` (repo đã đổi theo D22 – quyết định mới).
+- Quyết định/thay đổi thiết kế phát hiện được: D22 (PR #37, chưa merge); `ImageProcessor::delete(Image)` mới (S1-8, docs/02 đã ghi); mã lô `BT-YYYY-NNNN`, mã nguyên liệu `NL-YYYY-NNNN` sinh theo số lớn nhất trong năm; `QuoteStateMachine::cancel()` và `TIMESTAMP_COLUMNS` (PR #38); header công khai ẩn liên kết khu khi route chưa có (`Route::has`).
+- Việc ngày mai (07/12):
+  - TV1: duyệt + merge PR #37 (D22) rồi #36 (D21), #35 (N2); sửa docs/02 dòng 100, 108 trong PR #38; bật branch protection; xóa nhánh `docs/S0-4-sua-08-theo-d15`; sau N1: `fix/S1-1-A07-opening-hours-forms` (2 form đăng ký hộ + Admin tạo hộ theo D22).
+  - TV2: theo dõi PR #35 đến khi merge; họp chốt nhánh B06; chuẩn bị `feature/S2-6-B01-danh-muc-san-pham` (N3) sau 09/12.
+  - TV3: mở PR cho `feature/S1-8-A05-lo-moc-nguyen-lieu` và `docs/S0-4-d21-anh-seed`; sau khi PR #37 merge: `fix/S1-6-A07-opening-hours-select` (N1 + docs/06).
