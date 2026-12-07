@@ -82,6 +82,8 @@ Admin (/quan-tri): Dashboard ─ Duyệt hộ ─ Người dùng ─ Tin tức �
 
 ### 10.4. Mô tả các trang chính (wireframe bằng chữ)
 
+Header công khai (N2, B06): khách thấy **Đăng nhập** và **Đăng ký**; người đã đăng nhập thấy tên, nút **Đăng xuất** và liên kết theo vai trò: admin đến **Quản trị**, nghệ nhân đến **Xưởng của tôi**, người mua đến **Yêu cầu báo giá** khi route `buyer.quotes.index` đã có. Form đăng xuất dùng POST và `@csrf`. Khu quản trị và khu làm việc có liên kết về trang chủ.
+
 | Trang | Bố cục từ trên xuống | Kỹ thuật CSS/JS nổi bật |
 | --- | --- | --- |
 | **Trang chủ** `/` | (1) Header trong suốt đè lên bản đồ. (2) Bản đồ cao 80vh: đường bao làng, ghim hộ; cột nổi bên trái 360px: ô tìm kiếm 2 chế độ (Sản phẩm / Hộ), bộ lọc "Đang mở cửa", danh sách hộ rút gọn. (3) "Câu chuyện làng Bát Tràng" – ảnh trái, chữ phải. (4) "Ông tổ nghề" – trích dẫn lớn `blockquote`. (5) "Hai xưởng tiêu biểu" – 2 thẻ lớn ảnh nền. (6) Lưới 8 sản phẩm nổi bật. (7) 3 tin tức. (8) Footer. Linh thú nổi góc phải dưới. | `position: absolute` cho cột nổi, `position: fixed` cho linh thú, Leaflet, `fetch` ghim, gợi ý tìm kiếm AJAX có trễ 300ms |
