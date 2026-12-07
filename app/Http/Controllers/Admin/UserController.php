@@ -67,6 +67,8 @@ class UserController extends Controller
                 [ArtisanApplicationRequest::LAT_MIN, ArtisanApplicationRequest::LNG_MIN],
                 [ArtisanApplicationRequest::LAT_MAX, ArtisanApplicationRequest::LNG_MAX],
             ],
+            'openingTimes' => ArtisanApplicationRequest::openingTimes(),
+            'openingDays' => ArtisanApplicationRequest::OPENING_DAYS,
         ]);
     }
 
