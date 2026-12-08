@@ -65,36 +65,107 @@ Vì sao cần khóa: nếu nghệ nhân đang sửa giá đúng lúc người mu
 ### Mẫu code (AI viết đúng khuôn này)
 
 ```php
-// app/Services/QuoteStateMachine.php  (GT 6.2.7 lớp, 6.2.10 ngoại lệ, 7.3.7 giao tác)
+// app/Services/QuoteStateMachine.php  (GT 6.2.7 lớp, 7.3.7 giao tác)
 class QuoteStateMachine
 {
     public const TRANSITIONS = [
-        'draft'         => ['sent', 'cancelled'],
-        'sent'          => ['bidding', 'cancelled'],
-        'bidding'       => ['accepted', 'cancelled'],
-        'accepted'      => ['in_production'],
-        'in_production' => ['delivered'],
+        QuoteRequest::STATUS_DRAFT => [QuoteRequest::STATUS_SENT, QuoteRequest::STATUS_CANCELLED],
+        QuoteRequest::STATUS_SENT => [QuoteRequest::STATUS_BIDDING, QuoteRequest::STATUS_CANCELLED],
+        QuoteRequest::STATUS_BIDDING => [QuoteRequest::STATUS_ACCEPTED, QuoteRequest::STATUS_CANCELLED],
+        QuoteRequest::STATUS_ACCEPTED => [QuoteRequest::STATUS_IN_PRODUCTION],
+        QuoteRequest::STATUS_IN_PRODUCTION => [QuoteRequest::STATUS_DELIVERED],
     ];
 
-    public function transition(int $quoteId, string $to, ?User $actor, ?callable $work = null): QuoteRequest
+    // Cột thời điểm ghi khi chuyển sang trạng thái tương ứng (docs/03 mục 7.3)
+    public const TIMESTAMP_COLUMNS = [
+        QuoteRequest::STATUS_SENT => 'sent_at',
+        QuoteRequest::STATUS_ACCEPTED => 'accepted_at',
+        QuoteRequest::STATUS_IN_PRODUCTION => 'production_started_at',
+        QuoteRequest::STATUS_DELIVERED => 'delivered_at',
+        QuoteRequest::STATUS_CANCELLED => 'cancelled_at',
+    ];
+
+    public function __construct(private ActivityLogger $logger) {}
+
+    // Dùng cho giao diện ẩn/hiện nút (T04); server vẫn kiểm tra lại trong transition()
+    public static function canTransition(string $from, string $to): bool
     {
-        return DB::transaction(function () use ($quoteId, $to, $actor, $work) {
+        return in_array($to, self::TRANSITIONS[$from] ?? [], true);
+    }
+
+    public function transition(int $quoteId, string $to, ?User $actor, ?callable $work = null, ?string $note = null): QuoteRequest
+    {
+        return DB::transaction(function () use ($quoteId, $to, $actor, $work, $note) {
+            // GT 7.2.6, 7.3.7: SELECT … FOR UPDATE, giao tác thứ hai phải chờ
             $quote = QuoteRequest::whereKey($quoteId)->lockForUpdate()->firstOrFail();
-            $from  = $quote->status;
-            if (! in_array($to, self::TRANSITIONS[$from] ?? [], true)) {
-                throw new InvalidQuoteTransition("Không thể chuyển từ $from sang $to");
+            $from = $quote->status;
+
+            if (! self::canTransition($from, $to)) {
+                throw new InvalidQuoteTransition("Không thể chuyển yêu cầu {$quote->code} từ \"$from\" sang \"$to\".");
             }
-            if ($work) { $work($quote); }          // việc riêng: tạo lời mời, chốt chào giá...
+
+            if ($work) {
+                $work($quote);   // tạo lời mời, chốt chào giá, hủy chào giá...
+            }
+
             $quote->status = $to;
+            if (isset(self::TIMESTAMP_COLUMNS[$to])) {
+                $quote->{self::TIMESTAMP_COLUMNS[$to]} = now();
+            }
             $quote->save();
-            $quote->statusLogs()->create(['from_status' => $from, 'to_status' => $to, 'actor_id' => $actor?->id]);
+
+            $quote->statusLogs()->create([
+                'from_status' => $from,
+                'to_status' => $to,
+                'actor_id' => $actor?->id,
+                'note' => $note,
+            ]);
+
+            // C06: actor null = hệ thống
+            $this->logger->log('quote_status_changed', $quote, ['from' => $from, 'to' => $to], $actor);
+
             return $quote;
         });
+    }
+
+    // Hủy (người mua S2-1, Admin S2-4 cùng gọi): chào giá đang mở → rejected
+    public function cancel(int $quoteId, User $actor, string $reason): QuoteRequest
+    {
+        return $this->transition($quoteId, QuoteRequest::STATUS_CANCELLED, $actor,
+            function (QuoteRequest $quote) use ($reason) {
+                // Chỉ bid submitted là "đang mở"; withdrawn giữ nguyên
+                $quote->bids()->where('status', Bid::STATUS_SUBMITTED)
+                    ->update(['status' => Bid::STATUS_REJECTED]);
+                $quote->cancel_reason = $reason;
+            },
+            $reason,
+        );
     }
 }
 ```
 
-Ghi chú: các cột thời điểm (`sent_at`, `accepted_at`…) và dòng `activity_logs` ở bảng 8.1 cũng được ghi bên trong `transition()` (hoặc trong `$work`), cùng giao tác.
+```php
+// app/Exceptions/InvalidQuoteTransition.php  (GT 6.2.10 ngoại lệ)
+// Laravel tự gọi render(), không cần khai báo trong bootstrap/app.php
+class InvalidQuoteTransition extends RuntimeException
+{
+    public const CODE = 'QUOTE_LOCKED';
+
+    public function render(Request $request): JsonResponse|RedirectResponse
+    {
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $this->getMessage(), 'code' => self::CODE], 409);
+        }
+
+        return back()->withInput()->withErrors(['quote' => $this->getMessage()]);
+    }
+}
+```
+
+Ghi chú:
+
+- Cột thời điểm (`sent_at`, `accepted_at`, `production_started_at`, `delivered_at`, `cancelled_at`) do `transition()` ghi qua `TIMESTAMP_COLUMNS`. Các tác động phụ còn lại ở bảng 8.1 (tạo `quote_invitations`, chốt/từ chối chào giá, `cancel_reason`) làm trong `$work`, cùng giao tác.
+- Hủy luôn gọi `cancel()`, không gọi thẳng `transition(..., 'cancelled')`. Lý do hủy được lưu vào cả `cancel_reason` và `quote_status_logs.note`.
 
 ## 8.3. Luồng cấp tài khoản hộ (A08, C01)
 
