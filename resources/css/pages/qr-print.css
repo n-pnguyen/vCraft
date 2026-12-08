@@ -1,0 +1,23 @@
+@page { size: A4; margin: 10mm; }
+
+.qr-print-page { margin: 0; background: #ece8df; color: #1f1a17; }
+.qr-print-toolbar { max-width: 190mm; margin: 0 auto; padding: var(--space-3) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.qr-print-toolbar p { margin: var(--space-1) 0 0; }
+.qr-label-sheet { width: 190mm; min-height: 277mm; margin: 0 auto 10mm; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); background: #fff; }
+.qr-label { min-width: 0; padding: 4mm; border: .2mm dashed #8b8178; display: grid; place-items: center; align-content: center; gap: 1.5mm; text-align: center; break-inside: avoid; }
+.qr-label img { width: 38mm; height: 38mm; }
+.qr-label strong, .qr-label span, .qr-label small { max-width: 100%; overflow-wrap: anywhere; }
+.qr-label strong { font-size: 11pt; }
+.qr-label span { font-size: 9pt; }
+.qr-label small { font-size: 8pt; color: #554d47; }
+
+@media (max-width: 800px) {
+  .qr-print-toolbar { padding-inline: var(--space-3); }
+  .qr-label-sheet { width: 100%; min-height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  .qr-print-page { background: #fff; }
+  .qr-print-toolbar { display: none; }
+  .qr-label-sheet { width: 190mm; height: 277mm; min-height: 0; margin: 0; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
+}

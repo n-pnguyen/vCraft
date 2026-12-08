@@ -64,3 +64,24 @@ document.querySelectorAll('[data-milestone-delete]').forEach((button) => {
 document.querySelectorAll('[data-image-upload]').forEach((form) => {
   form.addEventListener('images:stored', () => window.location.reload());
 });
+
+document.querySelectorAll('[data-qr-print]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const popup = window.open(link.href, link.dataset.printWindow || 'inqr', 'width=900,height=700');
+    const status = document.querySelector('[data-qr-print-status]');
+    if (!popup && status) status.textContent = 'Trình duyệt đã chặn cửa sổ in. Vui lòng cho phép cửa sổ bật lên.';
+  });
+});
+
+document.querySelector('[data-print-labels]')?.addEventListener('click', () => window.print());
+
+window.addEventListener('afterprint', () => {
+  window.opener?.postMessage({ type: 'vcraft:qr-printed' }, window.location.origin);
+});
+
+window.addEventListener('message', (event) => {
+  if (event.origin !== window.location.origin || event.data?.type !== 'vcraft:qr-printed') return;
+  const status = document.querySelector('[data-qr-print-status]');
+  if (status) status.textContent = 'Đã gửi lệnh in nhãn QR.';
+});

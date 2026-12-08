@@ -22,6 +22,8 @@ class ArtisanApplicationController extends Controller
     {
         return view('auth.register-artisan', [
             'categories' => Category::orderBy('sort_order')->get(['id', 'name']),
+            'openingTimes' => ArtisanApplicationRequest::openingTimes(),
+            'openingDays' => ArtisanApplicationRequest::OPENING_DAYS,
         ]);
     }
 
