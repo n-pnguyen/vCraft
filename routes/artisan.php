@@ -8,6 +8,7 @@ use App\Http\Controllers\Artisan\LotController;
 use App\Http\Controllers\Artisan\MaterialBatchController;
 use App\Http\Controllers\Artisan\ProductController;
 use App\Http\Controllers\Artisan\ProfileController;
+use App\Http\Controllers\Artisan\QrPrintController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->group(function () {
@@ -25,6 +26,7 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
         ->parameters(['san-pham' => 'product'])
         ->names('products');
     Route::patch('/lo-san-xuat/{lot}/cong-khai', [LotController::class, 'publish'])->name('lots.publish');
+    Route::get('/lo-san-xuat/{lot}/in-qr', [QrPrintController::class, 'show'])->name('lots.print');
     Route::resource('/lo-san-xuat', LotController::class)
         ->except('show')
         ->parameters(['lo-san-xuat' => 'lot'])

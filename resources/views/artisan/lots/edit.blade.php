@@ -13,6 +13,19 @@
 
     <form class="card card__body lot-form" method="POST" action="{{ route('artisan.lots.update', $lot) }}">@include('artisan.lots._form')</form>
 
+    <section class="card card__body lot-section lot-qr">
+        <div>
+            <h2>Mã QR truy xuất</h2>
+            <p class="lot-help">T02 · QR dùng URL ngắn <code>/qr/{{ $lot->qr_token }}</code>.</p>
+            <div class="lot-actions">
+                <a class="btn" href="{{ route('artisan.lots.print', $lot) }}"
+                   data-qr-print data-print-window="inqr">In 12 nhãn QR</a>
+            </div>
+            <p class="lot-help" data-qr-print-status aria-live="polite"></p>
+        </div>
+        <img class="lot-qr__image" src="{{ $qrDataUri }}" alt="Mã QR truy xuất lô {{ $lot->code }}">
+    </section>
+
     <section class="card card__body lot-section">
         <div class="lots-page__header"><div><h2>Ảnh đại diện lô</h2><p class="lot-help">Ảnh được xử lý qua ImageService.</p></div></div>
         <form method="POST" action="{{ route('ajax.images.store') }}" enctype="multipart/form-data" data-image-upload>
