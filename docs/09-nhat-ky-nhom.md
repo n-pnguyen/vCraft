@@ -255,3 +255,35 @@
   - TV1: merge PR #43 (sau khi TV3 duyệt) và PR #38 (cần 1 người duyệt); `fix/S0-2-product-factory-danh-muc`; sau #38: `feature/S2-1-B03-gui-yeu-cau-bao-gia` (tạo/sửa/gửi yêu cầu, tự mời hộ, route `buyer.quotes.*`); bật branch protection.
   - TV2: sửa PR #44 (thumb qua `<x-image>`, đổi tên `partials/product-grid`, thêm `ProductCatalogService` vào docs/02) rồi merge; sau đó `feature/S2-6-B01-chi-tiet-san-pham`; họp chốt nhánh B06.
   - TV3: duyệt PR #43; `feature/S2-8-T02-qr-in-nhan` (QrService, `.htaccess`, in nhãn); `docs/S0-4-g01-g04-kiem-thu` (ca G01–G04 trong docs/07).
+
+### 08/12/2026 – Sprint 1 (ngày cuối)
+- Đã làm (merge vào main qua PR):
+  - PR #46 `docs/S0-4-g01-g04-kiem-thu` (TV3, thuir184): docs/07 thêm TC38–TC41 cho G01–G04. Đóng mục [Thấp] "docs/07 chưa có ca G01–G04".
+  - PR #47 `feature/S2-8-T02-qr-in-nhan` (TV3, commit 27601f3): S2-8 – `QrService` (SVG, URL `/qr/{token}`), QR trên trang sửa lô, `public/.htaccess` 301 `/qr/{token}` → `/truy-xuat/{token}`, trang in 12 nhãn `artisan.lots.print` (`window.open`, `@media print`). Khớp docs/02, docs/05 mục 9.1, 9.3. Làm sớm (Sprint 2).
+  - PR #38 `feature/S2-1-T03-quote-state-machine` (TV1, n-pnguyen): `QuoteStateMachine`, `InvalidQuoteTransition`; docs/02 mục 3 và docs/04 mục 8.2 đã theo chữ ký mới. TRANSITIONS khớp docs/04. Đóng mục [TB] chữ ký `transition()` ở docs/02.
+  - PR #43 `fix/S1-2-C01-opening-hours-select` (TV1): trait `ValidatesOpeningHours`, `<x-opening-hours-select>` dùng chung cho đơn đăng ký hộ và Admin tạo hộ (D22). Đóng mục [TB] D22 ở 2 form.
+  - Chạy thử trên MariaDB 10.11 (main 8e104c7): `migrate:fresh --seed` không lỗi; 15 user (1 admin, 10 artisan active + 1 pending, 3 buyer), 11 hộ (10 đã duyệt, 7 mở cửa), 20 lô (mã không trùng, hộ chưa duyệt không có lô), 120 mốc, 50 sản phẩm, 24 ảnh hộ; `opening_hours` đúng D22. `route:list` 58 route (chỉ `up` không tên). `npm run build` đạt; `phpunit` 97/97 đạt.
+- Đang làm (PR mở, đều merge sạch; gộp thử main + #44 + #48 + #49: seed không lỗi, 0 sản phẩm ngoài danh mục của hộ, 70 route đều có trong docs/05, 116/116 test đạt, build đạt):
+  - PR #44 `feature/S2-6-B01-danh-muc-san-pham` (TV2, Tda2611): `/san-pham`, `/danh-muc/{slug}`, `ajax.products.index`; commit 5fe10c4 đã dùng thumb qua `<x-image>`, đổi sang `partials/product-grid`, thêm `ProductCatalogService` vào docs/02. Chưa có review. Còn chi tiết sản phẩm, gợi ý tìm kiếm, cookie "đã xem".
+  - PR #48 `fix/S0-2-product-factory-danh-muc` (TV1): `ProductFactory` lấy danh mục trong danh mục của hộ.
+  - PR #49 `feature/S2-1-B03-gui-yeu-cau-bao-gia` (TV1): tạo/sửa/xóa/gửi/hủy yêu cầu (`buyer.quotes.*`), tự mời hộ active cùng danh mục (B03), đặt thẳng `?ho=` (B04), D23; test header người mua thấy "Yêu cầu báo giá".
+  - PR #45 nhật ký 07/12 (nhánh này) chưa merge.
+  - `feature/B06-cai-dat-tai-khoan` (TV2): vẫn commit 03/12, chưa PR, sau main 67 commit.
+- Trễ so với lịch: không. Sprint 1 (S1-1…S1-8) xong trên main đúng hạn 08/12; S2-1 (một phần), S2-6 (một phần), S2-8 làm sớm.
+- Vi phạm quy trình Git: PR #38, #43, #46, #47 merge không có review Approve, đều do chính tác giả merge; main chưa bật branch protection; `feature/B06-cai-dat-tai-khoan` 5 ngày chưa PR, tên không có mã task. Nhánh đã merge đều đã xóa.
+- Ghi chú trưởng nhóm:
+  - N1 (TV3, S1-6, A07): **Đã xong ở commit 1ae16d3 (PR #42)**; 2 form còn lại xong ở 8e104c7 (PR #43). Thôi theo dõi.
+  - N2 (TV2 + TV1, B06, C01): **Đã xong ở 2f4c7d2 (PR #35)**; liên kết "Yêu cầu báo giá" của người mua hiện khi PR #49 merge (test đã cập nhật trong #49).
+  - N3 (TV2, S2-5/S2-6, B01, G05): **Đang làm trên nhánh `feature/S2-6-B01-danh-muc-san-pham` (PR #44)** – danh sách đủ 4 điều kiện; còn chi tiết sản phẩm (S2-6) và tab sản phẩm showroom (S2-5).
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 5 · Thấp 14):
+  - [TB] QR (S2-8) trỏ về `/truy-xuat/{token}` nhưng route `trace.lot` (S2-7) chưa có → quét nhãn in ra 404; tiêu chí "quét QR ra landing" của S2-8 chưa kiểm được; QR trên trang sản phẩm chờ chi tiết sản phẩm (S2-6) – TV2.
+  - [TB] docs/02 mục 3 thiếu `QuoteRequestService` (PR #49) và `WorkshopDirectoryService` – TV1.
+  - [TB] Điều kiện "hộ active" (D12) viết lặp ở `WorkshopDirectoryService`, `ProductCatalogService` (#44), `QuoteRequestService::activeWorkshops()` (#49); S2-5, chi tiết sản phẩm sẽ chép thêm → dễ lệch N3. Đề xuất scope `Workshop::scopeActive()` + ghi docs/02 – cần chốt, TV1.
+  - [TB] `ProductFactory` chọn danh mục ngoài danh mục hộ – PR #48 sẵn sàng, chưa merge; TC27 (≥ 100 Bình lọ) để S3-5 – TV1.
+  - [TB] Nhánh B06 (cài đặt tài khoản + chế độ tối) chưa có trong docs/01, 06, 09; trùng `layouts/public` với PR #35 – cần họp chốt.
+  - [Thấp] `vite.config.js` còn BOM; docs/03 thiếu bảng `cache_locks`, `job_batches`, `failed_jobs`; docs/03:205 `bids.confirmed_at` thiếu "null"; docs/03:283–284 lệch docs/08/D21; thiếu quan hệ ngược `Category::quoteRequests`, `User::news`, `ProductionLot::bids`, `Workshop::approver`; chưa có hằng nhãn `Workshop.style`, `News.category`; `x-image` class/alt mặc định riêng cho hộ; 8 ảnh `ho-phu-*` trùng `ba-xoan-*`; docs/06 tiêu đề "Bản nháp … S0-3"; `laravel/sail` trong require-dev; docs/05 không ghi `except('show')` cho `artisan.lots`, `artisan.materials`; HD (Claude Doc) mục 7 còn ví dụ `"8:00–17:00, T2–CN"`; PR #49 gán `status = draft` tay dù cột mặc định `draft`; `ProductCatalogService` (#44) nhiều lệnh trên một dòng.
+- Quyết định/thay đổi thiết kế phát hiện được: D23 (`quote_requests.description` chỉ văn bản, ảnh mẫu để sau – PR #49, chưa merge); QR sinh lúc hiển thị dạng data URI SVG, trang in 12 nhãn/A4; mã yêu cầu `YC-YYYY-NNNN`; gửi yêu cầu không tìm được hộ phù hợp thì giữ `draft` và báo lỗi.
+- Việc ngày mai (09/12, ngày 1 Sprint 2):
+  - TV1: duyệt + merge PR #44 (TV2), cho TV2/TV3 duyệt #48, #49 rồi merge; thêm `QuoteRequestService`, `WorkshopDirectoryService` vào docs/02 trong #49; bật branch protection; `feature/S2-2-A03-hop-thu-chao-gia` (sau #49).
+  - TV2: `feature/S2-7-B07-landing-truy-xuat` (ưu tiên, để QR của S2-8 chạy); `feature/S2-6-B01-chi-tiet-san-pham` (N3 + QR lô); họp chốt nhánh B06.
+  - TV3: duyệt PR #48, #49; `feature/S2-9-A04-bai-viet-cong-khai-lo` (A04, C04 phần Admin ẩn phối hợp TV1); thử quét QR bằng điện thoại khi S2-7 xong (HD 11.7).
