@@ -27,7 +27,13 @@ class WorkshopDirectoryService
 
     public function findVisible(int $id): Workshop
     {
-        return $this->visible()->with(['images' => fn ($query) => $query->orderBy('sort_order')->limit(1)])
+        return $this->visible()->with([
+            'images' => fn ($query) => $query->orderBy('sort_order')->limit(1),
+            'posts' => fn ($query) => $query
+                ->whereNotNull('published_at')
+                ->with(['images' => fn ($imageQuery) => $imageQuery->orderBy('sort_order')->limit(1)])
+                ->latest('published_at'),
+        ])
             ->findOrFail($id);
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\Artisan\LotController;
 use App\Http\Controllers\Artisan\MaterialBatchController;
 use App\Http\Controllers\Artisan\ProductController;
 use App\Http\Controllers\Artisan\ProfileController;
+use App\Http\Controllers\Artisan\PostController;
 use App\Http\Controllers\Artisan\QrPrintController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,4 +36,8 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
         ->except('show')
         ->parameters(['nguyen-lieu' => 'material'])
         ->names('materials');
+    Route::resource('/bai-viet', PostController::class)
+        ->except('show')
+        ->parameters(['bai-viet' => 'post'])
+        ->names('posts');
 });
