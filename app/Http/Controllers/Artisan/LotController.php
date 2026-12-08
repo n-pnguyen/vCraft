@@ -8,6 +8,7 @@ use App\Http\Requests\Artisan\UpdateProductionLotRequest;
 use App\Models\ProductionLot;
 use App\Models\Workshop;
 use App\Services\ProductionLotService;
+use App\Services\QrService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,7 +41,7 @@ class LotController extends Controller
             ->with('success', 'Đã tạo lô sản xuất. Hãy thêm ảnh và các mốc thời gian.');
     }
 
-    public function edit(Request $request, ProductionLot $lot): View
+    public function edit(Request $request, ProductionLot $lot, QrService $qr): View
     {
         $workshop = $this->authorizeOwner($request, $lot);
         $lot->load(['images', 'milestones.images', 'materialBatches']);
@@ -48,6 +49,7 @@ class LotController extends Controller
         return view('artisan.lots.edit', [
             'lot' => $lot,
             'materials' => $this->materials($workshop),
+            'qrDataUri' => $qr->dataUriForLot($lot),
         ]);
     }
 

@@ -46,6 +46,10 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC35 | G05 | Mở showroom Bà Xoan, chọn một sản phẩm độc bản rồi mở truy xuất lô của sản phẩm | Showroom có câu chuyện và ảnh riêng; sản phẩm có cờ “Độc bản”; trang truy xuất hiển thị đúng quy trình của lô |  |
 | TC36 | T05 | Mở DevTools, tải bản đồ để gọi `GET /api/v1/workshops/map`, sau đó bấm ghim Bà Xoan | API trả tọa độ hợp lệ; ghim nằm đúng vị trí và popup hiển thị đúng thông tin Bà Xoan |  |
 | TC37 | T06 | Mở trang chủ, showroom, sản phẩm và truy xuất ở 375px và 1440px; kiểm tra Network | Không vỡ bố cục hoặc cuộn ngang; ảnh là nội dung nổi bật; trang công khai không tải Bootstrap |  |
+| TC38 | G01 | Đối chiếu danh sách thành viên, bảng phân công, Issue, nhánh và Pull Request trên GitHub | Có đúng 3 thành viên; mỗi task ghi rõ người phụ trách và phần việc; thay đổi được đưa vào bằng Pull Request |  |
+| TC39 | G02 | Kiểm tra `composer.json`, `package.json`, cấu hình CSDL rồi chạy ứng dụng và mở các trang công khai | Backend dùng Laravel 12 và MySQL; trang công khai dùng Blade, CSS thuần và JavaScript thuần; không tải công nghệ ngoài quy ước |  |
+| TC40 | G03 | Chạy thử toàn bộ kịch bản demo trong khoảng 13 phút trên máy trình bày, không mở slide | Nhóm trình bày trực tiếp trên sản phẩm trong thời lượng dự kiến và không phụ thuộc vào slide |  |
+| TC41 | G04 | Mở trang chủ, hai showroom chính, danh sách và chi tiết sản phẩm; đối chiếu tên nghề, nội dung và hình ảnh | Toàn bộ nội dung thống nhất với nghề gốm Bát Tràng, không lẫn nghề truyền thống khác |  |
 
 ### 14.2. Checklist bảo mật (S3-4)
 

@@ -92,12 +92,8 @@
                             </div>
                         </div>
 
-                        <div class="mb-0">
-                            <label class="form-label" for="opening_hours">Giờ mở cửa</label>
-                            <input class="form-control @error('opening_hours') is-invalid @enderror" id="opening_hours" name="opening_hours"
-                                   value="{{ old('opening_hours') }}" maxlength="100" placeholder="8:00–17:00, T2–CN">
-                            @error('opening_hours')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
+                        {{-- Giờ mở cửa theo D22 --}}
+                        <x-opening-hours-select variant="admin" :times="$openingTimes" :days="$openingDays" />
                     </div>
                 </div>
             </div>

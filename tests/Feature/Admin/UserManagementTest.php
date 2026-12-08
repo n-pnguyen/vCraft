@@ -105,6 +105,21 @@ class UserManagementTest extends TestCase
         $this->assertDatabaseMissing('users', ['email' => 'moi@vcraft.test']);
     }
 
+    // D22 (A07): form Admin dùng chung ô chọn giờ mở cửa
+    public function test_create_saves_opening_hours_in_d22_format(): void
+    {
+        $this->actingAs($this->admin())
+            ->post(route('admin.users.store'), $this->artisanPayload([
+                'opening_time' => '08:00',
+                'closing_time' => '18:00',
+                'opening_days' => 'T2–T7',
+            ]))
+            ->assertRedirect(route('admin.users.index'));
+
+        $workshop = User::where('email', 'moi@vcraft.test')->firstOrFail()->workshop;
+        $this->assertSame('08:00–18:00, T2–T7', $workshop->opening_hours);
+    }
+
     // ---- Khóa / mở khóa ----
 
     public function test_lock_and_unlock_write_separate_actions(): void

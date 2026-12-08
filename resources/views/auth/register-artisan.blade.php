@@ -104,18 +104,14 @@
                         </div>
                     </div>
 
-                    <div class="auth-form__row">
-                        <div class="auth-form__field">
-                            <label class="auth-form__label" for="address">Địa chỉ</label>
-                            <input class="auth-form__input" id="address" name="address" type="text" value="{{ old('address') }}" maxlength="255" autocomplete="street-address" required>
-                            @error('address')<p class="auth-form__error">{{ $message }}</p>@enderror
-                        </div>
-                        <div class="auth-form__field">
-                            <label class="auth-form__label" for="opening_hours">Giờ mở cửa</label>
-                            <input class="auth-form__input" id="opening_hours" name="opening_hours" type="text" value="{{ old('opening_hours') }}" maxlength="100" placeholder="8:00–17:00, T2–CN">
-                            @error('opening_hours')<p class="auth-form__error">{{ $message }}</p>@enderror
-                        </div>
+                    <div class="auth-form__field">
+                        <label class="auth-form__label" for="address">Địa chỉ</label>
+                        <input class="auth-form__input" id="address" name="address" type="text" value="{{ old('address') }}" maxlength="255" autocomplete="street-address" required>
+                        @error('address')<p class="auth-form__error">{{ $message }}</p>@enderror
                     </div>
+
+                    {{-- Giờ mở cửa theo D22: Mở + Đóng một hàng, Ngày một hàng --}}
+                    <x-opening-hours-select variant="auth" :times="$openingTimes" :days="$openingDays" />
                 </fieldset>
 
                 <fieldset class="auth-form__group">
