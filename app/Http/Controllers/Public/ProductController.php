@@ -22,7 +22,7 @@ class ProductController extends Controller
 
     public function loadMore(ProductFilterRequest $request, ProductCatalogService $service): View
     {
-        return view('public.products._grid', ['products' => $service->paginate($request->validated())]);
+        return view('partials.product-grid', ['products' => $service->paginate($request->validated())]);
     }
 
     private function catalog(array $filters, ProductCatalogService $service): View

@@ -41,6 +41,21 @@ class ProductCatalogTest extends TestCase
         $this->from(route('products.index'))->get(route('products.index', ['gia-tu' => 100, 'gia-den' => 50]))->assertRedirect(route('products.index'))->assertSessionHasErrors('gia-den');
     }
 
+    public function test_catalog_and_ajax_use_only_thumbnail_image(): void
+    {
+        $workshop = $this->workshop('active', true);
+        $product = Product::factory()->create(['workshop_id' => $workshop->id, 'status' => 'published', 'hidden_by_admin' => false]);
+        $product->images()->create([
+            'path_thumb' => 'test/ceramic_thumb.jpg', 'path_medium' => 'test/ceramic_medium.jpg',
+            'path_large' => 'test/ceramic_large.jpg', 'width' => 800, 'height' => 600,
+            'size_kb' => 10, 'alt' => 'Ảnh gốm', 'sort_order' => 0,
+        ]);
+        foreach (['products.index', 'ajax.products.index'] as $route) {
+            $this->get(route($route))->assertOk()->assertSee('/storage/test/ceramic_thumb.jpg')
+                ->assertDontSee('/storage/test/ceramic_medium.jpg')->assertDontSee('/storage/test/ceramic_large.jpg');
+        }
+    }
+
     private function workshop(string $status, bool $approved): Workshop
     {
         $user = User::factory()->create(['role' => User::ROLE_ARTISAN, 'status' => $status]);

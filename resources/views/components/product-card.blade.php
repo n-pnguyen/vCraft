@@ -1,7 +1,7 @@
 @props(['product'])
 <article class="product-card">
-    @if ($product->images->first()?->path_medium)
-        <img class="product-card__image" src="{{ Storage::disk('public')->url($product->images->first()->path_medium) }}" alt="{{ $product->images->first()->alt ?: $product->name }}" loading="lazy">
+    @if ($product->images->first()?->path_thumb)
+        <x-image :image="$product->images->first()" size="thumb" class="product-card__image" :alt="$product->images->first()->alt ?: $product->name" />
     @else
         <div class="product-card__placeholder" role="img" aria-label="Chưa có ảnh {{ $product->name }}">Ảnh sản phẩm đang cập nhật</div>
     @endif

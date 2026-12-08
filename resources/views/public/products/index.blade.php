@@ -16,6 +16,6 @@
         <label for="filter-sort">Sắp xếp</label><select id="filter-sort" name="sap-xep"><option value="moi-nhat" @selected(($filters['sap-xep'] ?? 'moi-nhat') === 'moi-nhat')>Mới nhất</option><option value="gia-tang" @selected(($filters['sap-xep'] ?? '') === 'gia-tang')>Giá tăng dần</option><option value="gia-giam" @selected(($filters['sap-xep'] ?? '') === 'gia-giam')>Giá giảm dần</option></select>
         @if ($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
         <button type="submit">Áp dụng</button><a href="{{ route('products.index') }}">Xóa bộ lọc</a>
-    </form><section aria-label="Danh sách sản phẩm"><p class="catalog__count">{{ $products->total() }} sản phẩm</p>@if ($products->isEmpty())<p>Không tìm thấy sản phẩm phù hợp.</p>@else<div data-product-results>@include('public.products._grid')</div>@endif</section></div>
+    </form><section aria-label="Danh sách sản phẩm"><p class="catalog__count">{{ $products->total() }} sản phẩm</p>@if ($products->isEmpty())<p>Không tìm thấy sản phẩm phù hợp.</p>@else<div data-product-results>@include('partials.product-grid')</div>@endif</section></div>
 </div>
 @endsection
