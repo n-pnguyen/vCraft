@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\Concerns\ValidatesOpeningHours;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -9,6 +10,8 @@ use Illuminate\Validation\Rules\Password;
 // Đơn đăng ký hộ sản xuất /dang-ky-ho-san-xuat (A08, docs/04 mục 8.3)
 class ArtisanApplicationRequest extends FormRequest
 {
+    use ValidatesOpeningHours;
+
     // Khung bao quanh đường bao làng ở docs/08 mục 1.3 (A07, T05)
     public const LAT_MIN = 20.9707;
     public const LAT_MAX = 20.9826;
@@ -37,7 +40,7 @@ class ArtisanApplicationRequest extends FormRequest
             'founded_year' => ['nullable', 'integer', 'min:1000', 'max:'.now()->year],
             'generations' => ['nullable', 'integer', 'min:1', 'max:50'],
             'address' => ['required', 'string', 'max:255'],
-            'opening_hours' => ['nullable', 'string', 'max:100'],
+            ...$this->openingHoursRules(),   // D22: 3 ô chọn → opening_hours
             'latitude' => ['required', 'numeric', 'between:'.self::LAT_MIN.','.self::LAT_MAX],
             'longitude' => ['required', 'numeric', 'between:'.self::LNG_MIN.','.self::LNG_MAX],
             'categories' => ['required', 'array', 'min:1'],
@@ -74,6 +77,7 @@ class ArtisanApplicationRequest extends FormRequest
             'longitude.required' => 'Vui lòng bấm lên bản đồ để chọn vị trí xưởng.',
             'latitude.between' => 'Vị trí phải nằm trong khu làng Bát Tràng.',
             'longitude.between' => 'Vị trí phải nằm trong khu làng Bát Tràng.',
+            ...$this->openingHoursMessages(),
             'categories.required' => 'Vui lòng chọn ít nhất một danh mục sản xuất.',
             'categories.min' => 'Vui lòng chọn ít nhất một danh mục sản xuất.',
             'categories.*.exists' => 'Danh mục không tồn tại.',
@@ -83,5 +87,10 @@ class ArtisanApplicationRequest extends FormRequest
             'membership_proof.max' => 'Ảnh giấy xác nhận tối đa 5 MB.',
             'membership_proof.uploaded' => 'Tải ảnh thất bại, có thể tệp quá lớn.',
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->mergeOpeningHours();
     }
 }
