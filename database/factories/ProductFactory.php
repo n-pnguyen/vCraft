@@ -13,6 +13,9 @@ use Illuminate\Support\Str;
  *
  * LƯU Ý: count(n) không kèm ->for($lot) sẽ tạo MỖI sản phẩm một lô mới.
  * Tạo hàng loạt (S3-5, 300 sản phẩm) phải dùng ->recycle($lots) hoặc ->for($lot).
+ * Chuỗi tính giá trị: production_lot_id → workshop_id (theo lô) → category_id (theo hộ).
+ * category_id lấy trong danh mục của hộ (GT 10.2.6: whereHas qua quan hệ N–N);
+ * hộ chưa có danh mục thì lấy danh mục bất kỳ và configure() gắn danh mục đó vào hộ.
  *
  * @extends Factory<Product>
  */
@@ -27,6 +30,13 @@ class ProductFactory extends Factory
     private const GLAZES = ['men lam', 'men rạn', 'men ngọc', 'men nâu', 'men trắng', 'men hỏa biến'];
     private const MOTIFS = ['hoa sen', 'cá chép', 'mây cuộn', 'trúc', 'hoa cúc', 'đồng quê', 'phượng', 'tứ quý'];
 
+    public function configure(): static
+    {
+        // B03: giữ đúng quan hệ hộ – danh mục kể cả khi phải dùng danh mục dự phòng
+        return $this->afterCreating(fn (Product $p) =>
+            $p->workshop->categories()->syncWithoutDetaching([$p->category_id]));
+    }
+
     public function definition(): array
     {
         $item = fake()->randomElement(self::ITEMS);
@@ -39,7 +49,11 @@ class ProductFactory extends Factory
             'production_lot_id' => ProductionLot::factory(),
             // T02: sản phẩm thuộc cùng hộ với lô của nó
             'workshop_id' => fn (array $attr) => ProductionLot::find($attr['production_lot_id'])->workshop_id,
-            'category_id' => fn () => Category::query()->inRandomOrder()->value('id'),
+            // B03: tính sau workshop_id (vốn tính từ production_lot_id); chọn trong danh mục của hộ, không có thì dự phòng ngẫu nhiên
+            'category_id' => fn (array $attr) => Category::query()
+                ->whereHas('workshops', fn ($q) => $q->whereKey($attr['workshop_id']))
+                ->inRandomOrder()->value('id')
+                ?? Category::query()->inRandomOrder()->value('id'),
             'name' => $name,
             'slug' => Str::slug($name).'-'.fake()->unique()->numberBetween(1000, 999999),
             'description' => "{$item} phủ {$glaze}, họa tiết {$motif} vẽ tay. Sản phẩm làm tại làng gốm Bát Tràng.",

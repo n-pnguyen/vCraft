@@ -1,0 +1,25 @@
+/* GT 3.10–3.11: lưới sản phẩm và bố cục thích ứng. */
+.catalog { padding-block: var(--space-5) var(--space-6); }
+.catalog__header { max-width: 760px; margin-bottom: var(--space-5); }
+.catalog__header h1 { margin: var(--space-2) 0; font-size: clamp(2.2rem, 5vw, 4rem); }
+.catalog__header p, .catalog__count { color: var(--color-muted); }
+.catalog__eyebrow { color: var(--color-accent) !important; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+.catalog__layout { display: grid; gap: var(--space-4); }
+.catalog-filter { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
+.catalog-filter h2 { margin: 0; font-size: 1.2rem; }
+.catalog-filter fieldset { display: grid; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
+.catalog-filter legend { margin-block: var(--space-2); font-weight: 600; }
+.catalog-filter input[type=number], .catalog-filter select { min-width: 0; width: 100%; padding: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); }
+.catalog-filter button, .catalog-more a { padding: var(--space-2) var(--space-3); min-height: 44px; border: 0; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-surface); cursor: pointer; text-decoration: none; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.product-card { overflow: hidden; min-width: 0; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
+.product-card__image, .product-card__placeholder { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.product-card__placeholder { display: grid; place-items: center; padding: var(--space-2); background: var(--color-bg); color: var(--color-muted); text-align: center; font-size: .8rem; }
+.product-card__body { padding: var(--space-3); overflow-wrap: anywhere; }
+.product-card__body h2 { margin: var(--space-2) 0; font-size: 1rem; }
+.product-card__workshop, .product-card__price span { color: var(--color-muted); font-size: .8rem; }
+.product-card__price { font-weight: 700; }
+.product-card__badge { color: var(--color-accent); font-size: .8rem; }
+.catalog-more { margin-top: var(--space-5); text-align: center; }
+.catalog-more a { display: inline-flex; align-items: center; }
+@media (min-width: 900px) { .catalog__layout { grid-template-columns: 250px minmax(0, 1fr); gap: var(--space-5); } .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
