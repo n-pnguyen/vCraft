@@ -35,15 +35,12 @@ class HeaderAuthLinksTest extends TestCase
         }
     }
 
-    public function test_buyer_link_only_appears_when_route_exists(): void
+    // S2-1 đã có route buyer.quotes.index nên người mua luôn thấy liên kết
+    public function test_buyer_sees_quote_link(): void
     {
         $this->actingAs(new User(['name' => 'Người mua', 'role' => User::ROLE_BUYER]));
         $this->get('/kiem-thu-menu')->assertOk()->assertSee('Người mua')
-            ->assertSee('Đăng xuất')->assertDontSee('Yêu cầu báo giá');
-
-        Route::get('/kiem-thu-bao-gia', fn () => '')->name('buyer.quotes.index');
-        Route::getRoutes()->refreshNameLookups();
-        $this->get('/kiem-thu-menu')->assertOk()->assertSee('Yêu cầu báo giá')
+            ->assertSee('Đăng xuất')->assertSee('Yêu cầu báo giá')
             ->assertSee(route('buyer.quotes.index'));
     }
 

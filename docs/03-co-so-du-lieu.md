@@ -169,7 +169,7 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 | target_workshop_id | FK workshops | bắt buộc khi `direct` |
 | category_id | FK categories | dùng để lọc hộ phù hợp |
 | title | VARCHAR(200) | "5.000 cốc in logo Trường ĐH Công nghệ" |
-| description | TEXT | yêu cầu kỹ thuật, ảnh mẫu |
+| description | TEXT | yêu cầu kỹ thuật (văn bản, có thể kèm link ảnh mẫu – D23) |
 | quantity | INT | ≥ 1 |
 | unit | VARCHAR(20) | |
 | budget_per_unit | DECIMAL(12,0) | null |
