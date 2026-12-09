@@ -6,9 +6,11 @@
 use App\Http\Controllers\Admin\ArtisanApprovalController;
 use App\Http\Controllers\Artisan\ImageUploadController;
 use App\Http\Controllers\Artisan\MilestoneController;
+use App\Http\Controllers\Public\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('ajax')->name('ajax.')->group(function () {
+    Route::get('/san-pham', [ProductController::class, 'loadMore'])->name('products.index');
     // T07, T08: upload nhiều ảnh (S1-5)
     Route::post('anh', [ImageUploadController::class, 'store'])
         ->middleware(['auth', 'role:artisan'])
