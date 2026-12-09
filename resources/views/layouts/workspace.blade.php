@@ -46,6 +46,7 @@
                     @elseif (auth()->user()->role === 'buyer')
                         <p class="workspace__label">Khu người mua</p>
                         <ul class="workspace__nav">
+                            @if (Route::has('buyer.settings.edit'))<li><a href="{{ route('buyer.settings.edit') }}#thong-tin">Tài khoản</a></li><li><a href="{{ route('buyer.settings.edit') }}#bao-mat">Bảo mật và đăng nhập</a></li><li><a href="{{ route('buyer.settings.edit') }}#giao-dien">Giao diện</a></li>@endif
                             @if (Route::has('buyer.quotes.index'))<li><a href="{{ route('buyer.quotes.index') }}">Yêu cầu của tôi</a></li>@endif
                             @if (Route::has('buyer.quotes.create'))<li><a href="{{ route('buyer.quotes.create') }}">Tạo yêu cầu</a></li>@endif
                         </ul>

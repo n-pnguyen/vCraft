@@ -14,6 +14,7 @@
 @section('content')
     <section class="auth auth--wide container">
         <div class="auth__card">
+            <p class="auth__eyebrow">DÀNH CHO HỘ SẢN XUẤT</p>
             <h1 class="auth__title">Đăng ký hộ sản xuất</h1>
             <p class="auth__lead">Sau khi gửi đơn, Ban quản lý làng nghề sẽ xem giấy xác nhận hội viên và duyệt tài khoản. Bạn chỉ đăng nhập được sau khi được duyệt.</p>
 

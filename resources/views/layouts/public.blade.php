@@ -26,6 +26,7 @@
                     @if (Route::has('products.index'))<li><a class="site-nav__link" href="{{ route('products.index') }}">Sản phẩm</a></li>@endif
                     @if (Route::has('news.index'))<li><a class="site-nav__link" href="{{ route('news.index') }}">Tin tức</a></li>@endif
                     @if (Route::has('explore'))<li><a class="site-nav__link" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
+                    <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Chuyển sang chế độ tối" title="Chuyển chế độ sáng/tối"><span data-theme-toggle-icon aria-hidden="true">☾</span></button></li>
                     @guest
                         @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập</a></li>@endif
                         @if (Route::has('register.buyer'))<li><a class="site-nav__link" href="{{ route('register.buyer') }}">Đăng ký</a></li>@endif
@@ -38,15 +39,11 @@
                         @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))
                             <li><a class="site-nav__link" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá</a></li>
                         @endif
-                        <li><span class="site-nav__link site-nav__name">{{ auth()->user()->name }}</span></li>
-                        @if (Route::has('logout'))
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button class="site-nav__link site-nav__logout" type="submit">Đăng xuất</button>
-                                </form>
-                            </li>
-                        @endif
+                        <li class="account-menu"><details class="account-menu__details"><summary class="account-menu__trigger" aria-label="Mở menu tài khoản"><span class="account-menu__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim(auth()->user()->name), 0, 1)) }}</span><span class="account-menu__name">{{ auth()->user()->name }}</span><span aria-hidden="true">⌄</span></summary>
+                            <div class="account-menu__panel"><p class="account-menu__identity">{{ auth()->user()->name }}<span>{{ auth()->user()->email }}</span></p>
+                                @if (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.settings.edit'))<a class="account-menu__item" href="{{ route('buyer.settings.edit') }}">Cài đặt tài khoản</a>@endif
+                                @if (Route::has('logout'))<form method="POST" action="{{ route('logout') }}">@csrf<button class="account-menu__item" type="submit">Đăng xuất</button></form>@endif
+                            </div></details></li>
                     @endauth
                 </ul>
             </nav>

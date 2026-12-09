@@ -10,7 +10,9 @@
 @section('content')
     <section class="auth container">
         <div class="auth__card">
+            <p class="auth__eyebrow">CHÀO MỪNG TRỞ LẠI</p>
             <h1 class="auth__title">Đăng nhập</h1>
+            <p class="auth__lead">Đăng nhập để tiếp tục khám phá và kết nối cùng làng gốm.</p>
 
             @if (session('status'))
                 <p class="auth__alert auth__alert--success" role="status">{{ session('status') }}</p>

@@ -118,6 +118,9 @@ Controller nằm trong `App\Http\Controllers\Buyer\` (docs/02 mục 2).
 
 | Phương thức + URL | Tên route | Controller@hàm | ID |
 | --- | --- | --- | --- |
+| GET `/tai-khoan/cai-dat` | buyer.settings.edit | AccountSettingsController@edit | S3-2 (mở rộng) |
+| PUT `/tai-khoan/cai-dat` | buyer.settings.update | AccountSettingsController@update | S3-2 (mở rộng) |
+| PUT `/tai-khoan/cai-dat/mat-khau` | buyer.settings.password.update | AccountSettingsController@updatePassword | S3-2 (mở rộng) |
 | resource `/tai-khoan/yeu-cau-bao-gia` | buyer.quotes.* (sửa/xóa chỉ khi `draft`; `store` tạo nháp và ghi log, D13) | QuoteRequestController (resource) | B03 |
 | GET `/tai-khoan/yeu-cau-bao-gia/tao?ho={slug}` | buyer.quotes.create (có `?ho=` → đặt thẳng, type `direct`) | QuoteRequestController@create | B04 |
 | PATCH `/tai-khoan/yeu-cau-bao-gia/{quote}/gui` | buyer.quotes.send | QuoteRequestController@send | T03 |
