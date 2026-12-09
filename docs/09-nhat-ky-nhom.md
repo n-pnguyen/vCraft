@@ -288,3 +288,38 @@
   - TV1: duyệt + merge PR #44 (TV2), cho TV2/TV3 duyệt #48, #49 rồi merge; thêm `QuoteRequestService`, `WorkshopDirectoryService` vào docs/02 trong #49; bật branch protection; `feature/S2-2-A03-hop-thu-chao-gia` (sau #49).
   - TV2: `feature/S2-7-B07-landing-truy-xuat` (ưu tiên, để QR của S2-8 chạy); `feature/S2-6-B01-chi-tiet-san-pham` (N3 + QR lô); họp chốt nhánh B06.
   - TV3: duyệt PR #48, #49; `feature/S2-9-A04-bai-viet-cong-khai-lo` (A04, C04 phần Admin ẩn phối hợp TV1); thử quét QR bằng điện thoại khi S2-7 xong (HD 11.7).
+
+### 09/12/2026 – Sprint 2
+- Đã làm (merge vào main qua PR):
+  - PR #44 `feature/S2-6-B01-danh-muc-san-pham` (TV2, Tda2611, merge f720b97): `/san-pham`, `/danh-muc/{slug}`, `ajax.products.index`; danh sách đủ 4 điều kiện N3. Còn chi tiết sản phẩm (`products.show`), gợi ý tìm kiếm, cookie "đã xem".
+  - PR #49 `feature/S2-1-B03-gui-yeu-cau-bao-gia` (TV1, merge 95f2498): `buyer.quotes.*` tạo/sửa/xóa/gửi/hủy (B03, B04, T03), D23. Kèm ced9073: thêm `QuoteRequestService`, `WorkshopDirectoryService`… vào docs/02.
+  - PR #48 `fix/S0-2-product-factory-danh-muc` (TV1, merge f1d17fe): `ProductFactory` lấy danh mục trong danh mục của hộ.
+  - Chạy thử trên MariaDB (main f1d17fe): `migrate:fresh --seed` không lỗi (15 user, 11 hộ/10 đã duyệt, 20 lô mã không trùng, 50 sản phẩm/43 published, 0 sản phẩm ngoài danh mục hộ); `route:list` 71 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 116/116.
+- Đang làm (PR mở; gộp thử main + #50–#54, gộp tay 3 tệp routes: seed không lỗi, 87 route, 135/135 test, build đạt):
+  - #54 `feature/S2-2-A03-hop-thu-chao-gia` (TV1, a867160): hộp thư báo giá, gửi/sửa/rút chào giá có khóa (A03, T03, T04), `BidService`, D24. Merge sạch, chưa review.
+  - #53 `fix/S2-1-D12-workshop-scope-active` (TV1, 7cee878): `Workshop::scopeActive()` dùng cho 4 service. Merge sạch, chưa review.
+  - #51 `feature/S2-7-B07-landing-truy-xuat` (TV2, 913d2ea): `/truy-xuat/{lot:qr_token}` (`trace.lot`), `LotTraceService`, Open Graph. Xung đột `routes/public.php`; chưa có trang nguyên liệu `trace.material`.
+  - #50 `feature/S2-9-A04-bai-viet-cong-khai-lo` (TV3, cd39f9c): CRUD `/xuong/bai-viet`, `/cau-chuyen/{post:slug}`, `PostService`. Xung đột `routes/public.php`, `routes/artisan.php` (với #54).
+  - #52 `feature/S3-2-cai-dat-tai-khoan` (TV2, ef8e9e5): cài đặt người mua `buyer.settings.*` `/tai-khoan/cai-dat`, menu tài khoản `<details>`, chế độ sáng/tối. Xung đột `routes/buyer.php`; lệch N5 (xem dưới).
+- Trễ so với lịch: không (ngày 1 Sprint 2). Chưa bắt đầu: S2-3, S2-4 (TV1), S2-5 (TV2), phần Admin ẩn sản phẩm/lô của S2-9.
+- Vi phạm quy trình Git: #48, #49 tác giả tự merge, không review; #44 merge không có review Approve; main chưa bật branch protection; `feature/S3-2-cai-dat-tai-khoan` mang mã S3-2 (responsive) nhưng nội dung là menu tài khoản N5; `feature/B06-cai-dat-tai-khoan` 6 ngày không PR, sau main 76 commit (nội dung đã có trong #52).
+- Ghi chú trưởng nhóm:
+  - N1: đã xong (1ae16d3, 8e104c7). Thôi theo dõi.
+  - N2: **Đã xong** ở 2f4c7d2 (PR #35); lối vào người mua chạy từ 95f2498 (PR #49). Thôi theo dõi.
+  - N3: Đang làm – danh sách xong ở f720b97 (PR #44); còn chi tiết sản phẩm (S2-6) và tab sản phẩm showroom (S2-5) – TV2.
+  - N4: Chưa làm – header khách vẫn 2 liên kết "Đăng nhập", "Đăng ký" (main và #52). Trang đăng nhập đã có link đăng ký người mua và hộ.
+  - N5: Đang làm một phần trên `feature/S3-2-cai-dat-tai-khoan` (#52): đã gộp tên + Đăng xuất (POST + @csrf) vào menu; còn thiếu: lối vào theo vai trò nằm trong menu, dòng vai trò, `account.edit`/`account.update` `GET/PUT /tai-khoan/thong-tin` cho mọi vai trò (#52 chỉ có `buyer.settings.*`, `role:buyer`), `aria-expanded`, Esc, click ra ngoài, docs/06 header.
+- Điểm chưa đồng nhất (Cao 1 · Trung bình 6 · Thấp 15):
+  - [Cao] Seed không có lô công khai nào (20 lô `is_public = 0`), 0 lô nguyên liệu, 0 ảnh mốc; thiếu `BT-2026-0001…0004`, `NL-2026-0001…0004` và QR token cố định của docs/08 → `/truy-xuat/{token}` (S2-7) luôn 404 với dữ liệu mẫu, không quét thử QR (S2-8, HD 11.7) được – TV1 (seeder) + TV3 (ảnh mốc).
+  - [TB] #52 lệch N5: route `buyer.settings.*` chỉ cho người mua thay vì `account.*` mọi vai trò; menu `<details>` thiếu `aria-expanded`, Esc, click ngoài; lối vào theo vai trò vẫn nằm ngoài menu – TV2 (+TV1 route).
+  - [TB] docs/06 mục 10.4 header vẫn mô tả 2 nút + "Đăng xuất" riêng, trái N4/N5; docs/05 chưa có `account.*` – TV2.
+  - [TB] #52 thêm chế độ tối (token `:root[data-theme="dark"]` trong base.css), hiệu ứng nền theo con trỏ, sửa email – không có trong docs/01, HD 12.2, docs/09 – cần họp chốt.
+  - [TB] Điều kiện hộ active (D12) chép thêm ở `LotTraceService` (#51), `PostService` (#50); `Workshop::scopeActive()` (#53) chưa ghi vào docs/02 – TV1 (docs), TV2/TV3 dùng scope sau khi #53 merge.
+  - [TB] docs/02 thiếu `LotTraceService` (#51), `AccountSettingsService` (#52) – TV2.
+  - [TB] 3 PR (#50, #51, #52) xung đột routes với main – tác giả rebase.
+  - [Thấp] 14 mục giữ từ 08/12 (hôm nay không có commit sửa) + docs/05 không ghi `except('show')` cho `artisan.posts` (#50).
+- Quyết định/thay đổi thiết kế phát hiện được: D24 (#54, chưa merge): action `bid_withdrawn`; `activity_logs.user_id` = người gửi request, chuyển do hệ thống thêm meta `"by": "system"`. #52: chế độ tối lưu `localStorage` (chưa chốt).
+- Việc ngày mai (10/12):
+  - TV1: review + merge #53 trước, rồi #54 (cho TV3 duyệt); `fix/S0-2-lot-seeder-cong-khai` (2 lô hộ chính công khai đủ C04 theo docs/08); bổ sung `scopeActive` vào docs/02; `feature/S2-3-B05-so-sanh-chot-gia`.
+  - TV2: rebase #51, thêm `trace.material`, dùng `scopeActive`; `feature/S1-4-B06-header-account-menu` (N4 + N5, lấy phần dùng được từ #52, đóng #52 và xóa `feature/B06-cai-dat-tai-khoan`); `feature/S2-6-B01-chi-tiet-san-pham` (N3).
+  - TV3: rebase #50 sau #54, dùng `scopeActive`; ảnh mốc `lot_milestone` cho BT-2026-0001/0002 (D21) phối hợp TV1; review #54.
