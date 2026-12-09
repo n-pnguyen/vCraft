@@ -2,6 +2,7 @@
 
 // Khu nghệ nhân /xuong, tên route artisan.* (HD 9.3)
 
+use App\Http\Controllers\Artisan\BidController;
 use App\Http\Controllers\Artisan\CertificateController;
 use App\Http\Controllers\Artisan\GalleryController;
 use App\Http\Controllers\Artisan\LotController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Artisan\MaterialBatchController;
 use App\Http\Controllers\Artisan\ProductController;
 use App\Http\Controllers\Artisan\ProfileController;
 use App\Http\Controllers\Artisan\QrPrintController;
+use App\Http\Controllers\Artisan\QuoteInboxController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->group(function () {
@@ -35,4 +37,10 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
         ->except('show')
         ->parameters(['nguyen-lieu' => 'material'])
         ->names('materials');
+    // A03, T04: hộp thư báo giá + gửi/sửa/rút chào giá ({quote} = id yêu cầu)
+    Route::get('/bao-gia', [QuoteInboxController::class, 'index'])->name('quotes.index');
+    Route::get('/bao-gia/{quote}', [QuoteInboxController::class, 'show'])->name('quotes.show');
+    Route::post('/bao-gia/{quote}/chao-gia', [BidController::class, 'store'])->name('bids.store');
+    Route::put('/bao-gia/{quote}/chao-gia', [BidController::class, 'update'])->name('bids.update');
+    Route::delete('/bao-gia/{quote}/chao-gia', [BidController::class, 'destroy'])->name('bids.destroy');
 });

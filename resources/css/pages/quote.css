@@ -66,3 +66,17 @@
 .quote-timeline__title, .quote-timeline__meta, .quote-timeline__note { margin: 0; }
 .quote-timeline__meta { color: var(--color-muted); font-size: .875rem; }
 .quote-timeline__note { margin-top: var(--space-1); font-style: italic; }
+
+/* Hộp thư báo giá + chào giá của nghệ nhân (A03, T04) */
+.quote-badge { display: inline-block; margin-left: var(--space-1); padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-surface); font-size: .75rem; font-weight: 700; vertical-align: middle; }
+.quote-badge--ok { background: var(--color-celadon); color: var(--color-ink); }
+.quote-badge--late { background: var(--color-line); color: var(--color-muted); }
+.quote-table__row--new td { font-weight: 600; }
+.bid-status { display: inline-block; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-bg); font-size: .875rem; font-weight: 600; }
+.bid-status--submitted { background: var(--color-primary); color: var(--color-surface); }
+.bid-status--accepted { background: var(--color-accent); color: var(--color-surface); }
+.bid-status--withdrawn, .bid-status--rejected { background: var(--color-line); color: var(--color-muted); }
+.bid-summary { margin-bottom: var(--space-4); }
+.bid-form { padding-top: var(--space-3); border-top: 1px solid var(--color-line); }
+.bid-form__title { margin: 0; }
+.bid-withdraw { margin-top: var(--space-3); }
