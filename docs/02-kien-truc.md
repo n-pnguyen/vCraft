@@ -133,6 +133,12 @@ public const TRANSITIONS = [
 ];
 ```
 
+### Query scope dùng chung (Model)
+
+| Lớp | Chữ ký / nội dung | Ghi chú | Task |
+| --- | --- | --- | --- |
+| `App\Models\Workshop` | `scopeActive(Builder $query): Builder`, gọi `Workshop::active()` hoặc `->active()` trong `whereHas('workshop', ...)` | **Hộ active** (D12): `approved_at` khác null **và** user chủ hộ có `status = active` (`whereHas('user', ...)`). Mọi chỗ cần "hộ active" phải dùng scope này, không viết lại điều kiện. Đang dùng ở `WorkshopDirectoryService`, `WorkshopMapService`, `QuoteRequestService::activeWorkshops()` (mời hộ B03/B04) và `ProductCatalogService` (sản phẩm công khai + bộ lọc hộ, N3) | S2-1 |
+
 ## 4. Middleware
 
 | Middleware | Khai báo ở | Dùng cho | Hành vi |
