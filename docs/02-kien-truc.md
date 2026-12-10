@@ -94,6 +94,7 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 
 | Lớp | Chữ ký / nội dung | Ghi chú | Task |
 | --- | --- | --- | --- |
+| `App\Services\AccountService` | `update(User $user, array $data): void` | Cập nhật tên và số điện thoại của người đang đăng nhập qua `UpdateAccountRequest` | N5 |
 | `App\Services\ProductCatalogService` | `paginate(array $filters): LengthAwarePaginator`; `categories()`; `workshops()` | Lọc sản phẩm công khai theo N3, nạp quan hệ và phân trang 24; cung cấp danh mục và hộ cho bộ lọc | S2-6 |
 | `App\Services\ImageProcessor` (interface) | `store(UploadedFile $file, Model $owner, string $folder): Image`; `delete(Image $image): void` | GT 6.2.8; bind interface → `ImageService` trong `AppServiceProvider` | S1-5, S1-8 |
 | `App\Services\ImageService` implements `ImageProcessor` | `store(...)`, `delete(...)` như trên | Intervention Image v3, driver GD: xoay theo EXIF, `scaleDown` cạnh dài 1600/800/400px, JPEG quality 80; lưu `storage/app/public/uploads/{folder}/{id}/{uuid}_{size}.jpg`; **không lưu ảnh gốc**; tạo bản ghi `images` (morph); `delete()` xóa đủ thumb/medium/large và bản ghi; `try/catch`, lỗi thì ném exception thân thiện | S1-5, S1-8 |

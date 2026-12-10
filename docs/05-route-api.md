@@ -75,6 +75,7 @@ Tệp: `routes/auth.php`
 | --- | --- | --- | --- | --- | --- |
 | GET/POST `/dang-nhap` | GET: login; POST: login.store | Auth\LoginController@create / @store | GET: `guest`; POST `login.store`: `guest`, `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
 | POST `/dang-xuat` | logout | Auth\LoginController@destroy | `auth` | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
+| GET/PUT `/tai-khoan/thong-tin` | GET: account.edit; PUT: account.update | AccountController@edit / @update | `auth` | Xem email, cập nhật tên và số điện thoại của tài khoản hiện tại | N5 |
 | GET/POST `/dang-ky` | GET: register.buyer; POST: register.buyer.store | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
 | GET/POST `/dang-ky-ho-san-xuat` | GET: register.artisan; POST: register.artisan.store | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
 
