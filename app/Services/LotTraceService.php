@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Product;
 use App\Models\ProductionLot;
-use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class LotTraceService
@@ -13,7 +12,7 @@ class LotTraceService
     {
         // GT 10.2.6: chỉ công khai lô được phép hiển thị.
         return ProductionLot::query()->whereKey($id)->where('is_public', true)->where('hidden_by_admin', false)
-            ->whereHas('workshop', fn ($q) => $q->whereNotNull('approved_at')->whereHas('user', fn ($u) => $u->where('status', User::STATUS_ACTIVE)))
+            ->whereHas('workshop', fn ($q) => $q->active())
             ->with(['workshop', 'images', 'milestones.images', 'materialBatches.images'])->firstOrFail();
     }
 

@@ -47,6 +47,21 @@ class LotTraceTest extends TestCase
         $this->get('/truy-xuat/khongtontai')->assertNotFound();
     }
 
+    public function test_material_trace_shows_only_public_lots_from_active_workshops(): void
+    {
+        $workshop = $this->workshop();
+        $material = MaterialBatch::create(['workshop_id' => $workshop->id, 'code' => 'NL-TRACE-01', 'material_type' => 'dat_set', 'source_location' => 'Đất Bát Tràng', 'received_on' => '2026-11-01', 'qr_token' => 'matTrace01']);
+        $public = ProductionLot::factory()->create(['workshop_id' => $workshop->id, 'name' => 'Lô công khai', 'is_public' => true, 'hidden_by_admin' => false]);
+        $private = ProductionLot::factory()->create(['workshop_id' => $workshop->id, 'name' => 'Lô riêng tư', 'is_public' => false, 'hidden_by_admin' => false]);
+        $material->productionLots()->attach([$public->id, $private->id]);
+
+        $this->get(route('trace.material', $material->qr_token))->assertOk()->assertSee('Đất Bát Tràng')->assertSee('Lô công khai')->assertDontSee('Lô riêng tư')->assertSee(route('trace.lot', $public->qr_token));
+        $this->get(route('trace.lot', $public->qr_token))->assertOk()->assertSee(route('trace.material', $material->qr_token));
+        $workshop->user->update(['status' => User::STATUS_LOCKED]);
+        $this->get(route('trace.material', $material->qr_token))->assertNotFound();
+        $this->get('/nguyen-lieu/khongtontai')->assertNotFound();
+    }
+
     private function workshop(): Workshop
     {
         $user = User::factory()->create(['role' => User::ROLE_ARTISAN, 'status' => User::STATUS_ACTIVE]);
