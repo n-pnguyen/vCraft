@@ -22,9 +22,7 @@ class QuoteRequestService
     // D12: hộ active = đã duyệt + user chủ hộ đang active
     public function activeWorkshops(): Builder
     {
-        return Workshop::query()
-            ->whereNotNull('approved_at')
-            ->whereHas('user', fn (Builder $query) => $query->where('status', User::STATUS_ACTIVE));
+        return Workshop::query()->active();
     }
 
     // B04: ?ho={slug} chỉ nhận hộ active, còn lại 404

@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\User;
 use App\Models\Workshop;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,9 +11,7 @@ class WorkshopDirectoryService
     // GT 10.2.6: chỉ hiển thị hộ đã duyệt và tài khoản đang hoạt động.
     private function visible(): Builder
     {
-        return Workshop::query()
-            ->whereNotNull('approved_at')
-            ->whereHas('user', fn (Builder $query) => $query->where('status', User::STATUS_ACTIVE));
+        return Workshop::query()->active();
     }
 
     public function paginate(): LengthAwarePaginator

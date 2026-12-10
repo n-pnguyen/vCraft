@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\User;
 use App\Models\Workshop;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
@@ -14,7 +13,7 @@ class ProductCatalogService
     {
         // GT 10.2.6: chỉ hiển thị sản phẩm của hộ đủ điều kiện công khai.
         $query = Product::query()->where('status', Product::STATUS_PUBLISHED)->where('hidden_by_admin', false)
-            ->whereHas('workshop', fn ($q) => $q->whereNotNull('approved_at')->whereHas('user', fn ($u) => $u->where('status', User::STATUS_ACTIVE)))
+            ->whereHas('workshop', fn ($q) => $q->active())
             ->with(['workshop', 'category', 'images' => fn ($q) => $q->orderBy('sort_order')->limit(1)]);
         if (! empty($filters['danh-muc'])) $query->whereHas('category', fn ($q) => $q->where('slug', $filters['danh-muc']));
         if (! empty($filters['ho'])) $query->whereHas('workshop', fn ($q) => $q->where('slug', $filters['ho']));
@@ -30,5 +29,5 @@ class ProductCatalogService
     }
 
     public function categories() { return Category::orderBy('sort_order')->orderBy('name')->get(); }
-    public function workshops() { return Workshop::whereNotNull('approved_at')->whereHas('user', fn ($q) => $q->where('status', User::STATUS_ACTIVE))->orderBy('name')->get(); }
+    public function workshops() { return Workshop::active()->orderBy('name')->get(); }
 }
