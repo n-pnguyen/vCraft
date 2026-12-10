@@ -43,4 +43,6 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
     Route::post('/bao-gia/{quote}/chao-gia', [BidController::class, 'store'])->name('bids.store');
     Route::put('/bao-gia/{quote}/chao-gia', [BidController::class, 'update'])->name('bids.update');
     Route::delete('/bao-gia/{quote}/chao-gia', [BidController::class, 'destroy'])->name('bids.destroy');
+    // T03: hộ được chọn nhận đơn + chọn lô ({bid} = id chào giá)
+    Route::patch('/chao-gia/{bid}/xac-nhan', [BidController::class, 'confirm'])->name('bids.confirm');
 });
