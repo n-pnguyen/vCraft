@@ -324,3 +324,36 @@
   - TV1: review + merge #53 trước, rồi #54 (cho TV3 duyệt); `fix/S0-2-lot-seeder-cong-khai` (2 lô hộ chính công khai đủ C04 theo docs/08); bổ sung `scopeActive` vào docs/02; `feature/S2-3-B05-so-sanh-chot-gia`.
   - TV2: rebase #51, thêm `trace.material`, dùng `scopeActive`; `feature/S1-4-B06-header-account-menu` (N4 + N5, lấy phần dùng được từ #52, đóng #52 và xóa `feature/B06-cai-dat-tai-khoan`); `feature/S2-6-B01-chi-tiet-san-pham` (N3).
   - TV3: rebase #50 sau #54, dùng `scopeActive`; ảnh mốc `lot_milestone` cho BT-2026-0001/0002 (D21) phối hợp TV1; review #54.
+
+### 10/12/2026 – Sprint 2
+- Đã làm (merge vào main qua PR):
+  - PR #53 `fix/S2-1-D12-workshop-scope-active` (TV1, merge 1a759ec): `Workshop::scopeActive()` dùng cho các service; 16f8979 ghi scope vào docs/02 (D12).
+  - PR #54 `feature/S2-2-A03-hop-thu-chao-gia` (TV1, merge 45ee7e0): hộp thư báo giá, gửi/sửa/rút chào giá có khóa (A03, T03, T04), D24. **S2-2 xong.**
+  - Chạy thử trên MariaDB (main 45ee7e0): `migrate:fresh --seed` không lỗi (15 user, 11 hộ/10 đã duyệt, 20 lô, 50 sản phẩm/44 published, **0 lô công khai**); `route:list` 76 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 126/126.
+- Đang làm (PR mở):
+  - #57 `feature/S2-3-B05-so-sanh-chot-gia` (TV1, 8208ce4, hôm nay): so sánh, chốt chào giá nhiều hộ, hộ xác nhận + chọn lô, người mua xác nhận đã nhận (B05, G06, T03, T04), `BidDecisionService`, `api-client.js`, D25. Merge sạch, chưa review.
+  - #56 `fix/S0-2-lot-seeder-cong-khai` (TV1, 296be62, hôm nay): `LotSeeder` 4 lô BT-2026-0001…0004 + 4 lô NL-2026-0001…0004, QR token cố định, công khai qua `publish()`, 26 ảnh mốc qua ImageService. Chạy thử main + #56 + #57: seed không lỗi, 4 lô `is_public = 1`, 24 mã lô không trùng, 80 route, 143/143 test.
+  - #55 `docs/S0-4-d21-anh-moc-lo` (TV3, 446180f, 09/12 tối): 13 dòng `lot_milestone` trong manifest.json – **trùng và xung đột với #56** (#56 đã chứa cả 13 dòng).
+  - #50 (TV3), #51 (TV2), #52 (TV2): không có commit mới; vẫn xung đột routes với main. Gộp thử main + #56 + #57 + #50 + #51 + #52 (gộp tay routes): 91 route, 152/152 test, build đạt; `/truy-xuat/bxml202611` và `/truy-xuat/ollogo2611` trả 200 với dữ liệu seed của #56.
+- Trễ so với lịch: TV2 và TV3 không có commit hôm nay; #50 mở từ 08/12, #51/#52 từ 09/12 chưa rebase. Chưa bắt đầu: S2-4 (TV1), S2-5 tab sản phẩm showroom, chi tiết sản phẩm `products.show` (TV2), `trace.material` (TV2), N4/N5 (TV2).
+- Vi phạm quy trình Git: #53, #54 tác giả tự merge, 0 review; main chưa bật branch protection; `feature/S3-2-cai-dat-tai-khoan` mang mã S3-2 nhưng nội dung là N5; `feature/B06-cai-dat-tai-khoan` 7 ngày không PR, sau main 81 commit; #55 làm trùng việc với #56.
+- Ghi chú trưởng nhóm:
+  - N1, N2: đã xong (N1: 1ae16d3, 8e104c7; N2: 2f4c7d2). Thôi theo dõi.
+  - N3: Đang làm – danh sách xong ở f720b97 (#44); còn chi tiết sản phẩm `products.show` (S2-6) và tab sản phẩm ở showroom `workshops.show` (S2-5) – TV2.
+  - N4: Chưa làm – `layouts/public.blade.php` vẫn 2 liên kết "Đăng nhập", "Đăng ký" (main và #52).
+  - N5: Đang làm một phần trên #52, không đổi từ 09/12 (thiếu lối vào theo vai trò trong menu, dòng vai trò, `account.edit`/`account.update` cho mọi vai trò, `aria-expanded`, Esc, click ra ngoài, docs/06).
+- Điểm chưa đồng nhất (Cao 1 · Trung bình 7 · Thấp 15):
+  - [Cao] main chưa có lô công khai/lô nguyên liệu/ảnh mốc → `/truy-xuat/{token}` 404 với dữ liệu mẫu. Đã có bản sửa ở #56 (kiểm tra đạt) – chờ review/merge (TV3 duyệt, TV1 merge).
+  - [TB] #55 và #56 cùng thêm 13 dòng `lot_milestone` vào `database/seeders/images/manifest.json` → xung đột; #56 là bản đầy đủ – TV3 đóng #55 sau khi #56 merge.
+  - [TB] #52 lệch N5 (`buyer.settings.*` chỉ `role:buyer`; menu `<details>` thiếu a11y) – TV2 (+TV1 route).
+  - [TB] docs/06 dòng 75, 85 (header) vẫn mô tả "Đăng nhập", "Đăng ký" riêng và nút "Đăng xuất" riêng, trái N4/N5; docs/05 chưa có `account.*` – TV2.
+  - [TB] #52 thêm chế độ tối, hiệu ứng nền, sửa email – ngoài docs/01, HD 12.2, docs/09 – cần họp chốt.
+  - [TB] `LotTraceService` (#51), `PostService` (#50) tự viết điều kiện hộ active thay vì `Workshop::active()` đã có trên main (D12) – TV2, TV3.
+  - [TB] docs/02 trên main thiếu `LotTraceService` (#51), `PostService` (#50), `AccountSettingsService` (#52) – tác giả PR bổ sung trong PR của mình.
+  - [TB] #50, #51, #52 xung đột routes với main – tác giả rebase.
+  - [Thấp] 15 mục giữ từ 09/12 (hôm nay không có commit sửa).
+- Quyết định/thay đổi thiết kế phát hiện được: D25 (#57, chưa merge): JS trang so sánh ở `resources/js/pages/quote-compare.js` (HD ghi `resources/js/quote-compare.js`), `api-client.js` là module dùng chung; bảng tự làm mới 15 giây khi `sent`/`bidding`; JSON không đưa chào giá `withdrawn`; xung đột chốt trả 409 `QUOTE_LOCKED`. #56: mã lô factory bắt đầu từ 0005, ảnh mốc key `<mã lô>#<sort_order>`.
+- Việc ngày mai (11/12):
+  - TV1: review + merge #56 (TV3 duyệt) rồi #57 (TV2 duyệt); `feature/S2-4-C05-tin-tuc-giam-sat` (tin tức + giám sát báo giá: `news.*`, `admin.quotes.*`).
+  - TV2: rebase #51 (dùng `Workshop::active()`, thêm `trace.material`); `feature/S1-4-B06-header-account-menu` (N4 + N5, lấy phần dùng được từ #52 rồi đóng #52, xóa `feature/B06-cai-dat-tai-khoan`); `feature/S2-6-B01-chi-tiet-san-pham` (N3).
+  - TV3: đóng #55 sau khi #56 merge; rebase #50 (dùng `Workshop::active()`, bổ sung `PostService` vào docs/02); review #56.
