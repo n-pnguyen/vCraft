@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\User;
 use App\Models\Workshop;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -14,9 +13,8 @@ class WorkshopMapService
     {
         return Workshop::query()
             ->with(['images' => fn ($query) => $query->orderBy('sort_order')->limit(1)])
-            ->whereNotNull('approved_at')
+            ->active()
             ->whereNotNull('latitude')->whereNotNull('longitude')
-            ->whereHas('user', fn ($query) => $query->where('status', User::STATUS_ACTIVE))
             ->when($openOnly, fn ($query) => $query->where('is_open_for_visit', true))
             ->orderBy('name')
             ->get()
