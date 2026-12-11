@@ -80,3 +80,30 @@
 .bid-form { padding-top: var(--space-3); border-top: 1px solid var(--color-line); }
 .bid-form__title { margin: 0; }
 .bid-withdraw { margin-top: var(--space-3); }
+
+/* Thanh trạng thái 6 bước (B05, T03) */
+.quote-steps { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.quote-steps__item { flex: 1 1 140px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-muted); font-size: .875rem; counter-increment: step; }
+.quote-steps__item::before { content: counter(step) ". "; font-weight: 700; }
+.quote-steps__item--done { border-color: var(--color-celadon); color: var(--color-ink); }
+.quote-steps__item--current { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-surface); font-weight: 600; }
+
+/* Bảng so sánh chào giá (B05, GT 2.13.4) */
+.quote-compare { display: grid; gap: var(--space-3); }
+.quote-compare__scroll { overflow-x: auto; }
+.compare-table caption { padding-bottom: var(--space-2); color: var(--color-muted); font-size: .875rem; text-align: left; }
+.compare-table__sort { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-primary); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.compare-table__sort:hover, .compare-table__sort:focus-visible { text-decoration: underline; }
+.compare-table th[aria-sort="ascending"] .compare-table__sort::after { content: " ▲"; }
+.compare-table th[aria-sort="descending"] .compare-table__sort::after { content: " ▼"; }
+.compare-table__qty { width: 8rem; min-height: 44px; padding: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+.compare-table__row--invalid .compare-table__qty { border-color: var(--color-danger); }
+.compare-table__empty { color: var(--color-muted); text-align: center; }
+.compare-table tfoot th, .compare-table tfoot td { border-top: 2px solid var(--color-line); font-weight: 700; }
+.quote-compare--complete [data-compare-total] { color: var(--color-primary); }
+.compare-table__qr { display: block; margin-bottom: var(--space-1); }
+@media (max-width: 699px) {
+  .compare-table__qty { width: 100%; }
+  .compare-table tfoot th { display: block; }
+  .compare-table tfoot td::before { content: none; }
+}

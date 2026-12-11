@@ -138,6 +138,17 @@ Mẫu body `POST .../chot` (JSON hoặc form):
 
 Tổng `allocated_quantity` ≠ `quantity` → 422; yêu cầu không còn ở `bidding` → 409 (gửi JSON; nếu gửi form thì quay lại trang kèm lỗi, 302 – D13).
 
+Chi tiết `buyer.quotes.accept` (S2-3, D25):
+
+- `AcceptBidsRequest` (422): `allocations` là mảng ≥ 1 phần tử; `bid_id` số nguyên, không trùng, thuộc yêu cầu; `allocated_quantity` số nguyên ≥ 1; tổng = `quantity` (lỗi ở khóa `allocations`). Gửi form thì dòng để trống hoặc 0 bị bỏ trước khi kiểm tra.
+- Trong `$work` của `transition()`, sau `lockForUpdate()`: bid không còn `submitted` (hộ vừa rút) → **409** JSON `QUOTE_LOCKED` / form 302; `allocated_quantity > quantity_offered` → **422** (lỗi ở `allocations.{i}.allocated_quantity`).
+- Thành công: JSON 200 `{"message": "...", "status": "accepted", "redirect": "<url trang chi tiết>"}`; form → 302 về `buyer.quotes.show`. Chỉ bid `submitted` còn lại thành `rejected`, `withdrawn` giữ nguyên.
+- Không phải chủ yêu cầu → 403 (cả `ajax.quotes.bids`).
+
+`buyer.quotes.delivered`: chỉ khi `in_production`; sai trạng thái → 409 JSON / 302 form. Sau khi giao, trang chi tiết hiện QR của lô gắn với đơn nếu lô `is_public` (và không bị Admin ẩn); lô khác ghi "Hành trình lô đang được cập nhật".
+
+`artisan.bids.confirm` (mục 9.3): body `{"production_lot_id": 7}`. Không phải bid của hộ hoặc bid không `accepted` → 403; lô không thuộc xưởng hoặc `hidden_by_admin` → 422; xác nhận lần 2 → 409 JSON / 302 form. JSON thành công: `{"message", "data": {"id", "production_lot_id", "confirmed_at", "quote_status"}}`. Hộ cuối cùng xác nhận → yêu cầu chuyển `in_production` (hệ thống).
+
 ## 9.5. Khu quản trị `/quan-tri` (middleware `auth`, `role:admin`)
 
 Tệp: `routes/admin.php`. Giao diện Bootstrap 5 + jQuery.

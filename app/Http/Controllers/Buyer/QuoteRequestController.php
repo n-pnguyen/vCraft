@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Buyer\CancelQuoteRequest;
 use App\Http\Requests\Buyer\StoreQuoteRequestRequest;
 use App\Http\Requests\Buyer\UpdateQuoteRequestRequest;
+use App\Models\Bid;
 use App\Models\Category;
 use App\Models\QuoteRequest;
+use App\Services\BidDecisionService;
 use App\Services\QuoteRequestService;
 use App\Services\QuoteStateMachine;
 use Illuminate\Http\RedirectResponse;
@@ -56,6 +58,10 @@ class QuoteRequestController extends Controller
             'category',
             'targetWorkshop',
             'statusLogs' => fn ($q) => $q->with('actor')->orderBy('created_at')->orderBy('id'),
+            // B05: bảng so sánh vẽ sẵn lúc tải trang; chào giá đã rút không đưa vào
+            'bids' => fn ($q) => $q->where('status', '!=', Bid::STATUS_WITHDRAWN)
+                ->with(['workshop:id,name,slug', 'productionLot'])
+                ->orderBy('unit_price')->orderBy('id'),
         ])->loadCount('invitedWorkshops');
 
         return view('buyer.quotes.show', compact('quote'));
@@ -108,6 +114,15 @@ class QuoteRequestController extends Controller
         $stateMachine->cancel($quote->id, $request->user(), $request->validated('reason'));
 
         return to_route('buyer.quotes.show', $quote)->with('success', "Đã hủy yêu cầu {$quote->code}.");
+    }
+
+    // PATCH /da-nhan: in_production → delivered qua QuoteStateMachine (T03); sai trạng thái → 409/302
+    public function delivered(Request $request, QuoteRequest $quote, BidDecisionService $service): RedirectResponse
+    {
+        $this->authorizeOwner($request, $quote);
+        $service->markDelivered($quote, $request->user());
+
+        return to_route('buyer.quotes.show', $quote)->with('success', "Đã xác nhận nhận hàng cho yêu cầu {$quote->code}.");
     }
 
     private function authorizeOwner(Request $request, QuoteRequest $quote): void

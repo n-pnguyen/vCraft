@@ -71,8 +71,8 @@ app/
 resources/
   css/   base.css (biến, reset) layout.css components.css print.css
          pages/home.css pages/showroom.css pages/trace.css ... admin.css
-  js/    app.js pages/home.js catalog.js search.js upload.js lot-form.js
-         quote-compare.js qr-print.js admin.js
+  js/    app.js api-client.js pages/home.js catalog.js search.js upload.js lot-form.js
+         pages/quote-compare.js (D25) qr-print.js admin.js
          mascot/main.jsx Mascot.jsx QuestionCard.jsx HintBubble.jsx
   views/ layouts/ components/ partials/ public/ auth/ artisan/ buyer/
          admin/ errors/
@@ -86,7 +86,8 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 
 | Tệp | Task |
 | --- | --- |
-| `resources/js/api-client.js` (class `ApiClient`, `QuoteApi extends ApiClient`) | S2-3 |
+| `resources/js/api-client.js` (class `ApiError`, `ApiClient` get/post/patch tự gắn `X-CSRF-TOKEN`, `QuoteApi extends ApiClient` getBids/accept) – module dùng chung, không phải entry | S2-3 |
+| `resources/js/pages/quote-compare.js` – entry trang so sánh chào giá (D19, D25) | S2-3 |
 | `resources/js/mascot/MascotAvatar.jsx`, `ScoreBar.jsx`, `mascot.css` | S3-1 |
 | `resources/views/partials/product-grid.blade.php` | S2-6 |
 
@@ -110,6 +111,10 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | | `send(QuoteRequest $quote, User $buyer): QuoteRequest` | Gọi `transition(..., 'sent', $buyer, $work)`; trong `$work`: `bidding_deadline` đã qua hoặc không có hộ phù hợp → `ValidationException` (rollback, giữ `draft`); `open` mời mọi hộ active cùng danh mục (B03), `direct` chỉ hộ đích nếu còn active (B04); ghi `quote_invitations` với `invited_by = null` (hệ thống mời) (T03) | S2-1 |
 | `App\Services\BidService` | `__construct(QuoteStateMachine $stateMachine, ActivityLogger $logger)`; `inbox(Workshop $workshop): LengthAwarePaginator`; `isInvited(QuoteRequest $quote, Workshop $workshop): bool`; `static isOpen(QuoteRequest $quote): bool`; `markSeen(QuoteRequest $quote, Workshop $workshop): void` | Hộp thư báo giá của nghệ nhân (A03): yêu cầu hộ có trong `quote_invitations` (kể cả Admin mời thêm – C05), `paginate(24)`; mở yêu cầu lần đầu ghi `quote_invitations.seen_at`. `isOpen` = `status` ∈ {sent, bidding} và trước `bidding_deadline`, dùng để ẩn/hiện form (T04) | S2-2 |
 | | `submit(QuoteRequest $quote, Workshop $workshop, array $data): Bid`; `update(...)`; `withdraw(QuoteRequest $quote, Workshop $workshop): Bid` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu rồi mới kiểm tra: hộ không được mời → 403; không ở `sent`/`bidding` hoặc quá `bidding_deadline` → `InvalidQuoteTransition` (form 302, JSON 409 – D13). `total_price = unit_price × quantity_offered` tính ở server; ghi `activity_logs` `bid_submitted` (sửa: meta `updated`). Chào giá đầu tiên khi `sent` → gọi `transition(..., 'bidding', null)` (hệ thống). Gửi lại sau khi rút dùng lại dòng cũ (unique cặp yêu cầu–hộ); POST khi đã có chào giá `submitted`, hoặc PUT/DELETE khi không có → `ValidationException` (`quote`). Rút: `submitted` → `withdrawn`, yêu cầu giữ trạng thái, ghi `activity_logs` `bid_withdrawn` (meta `quote_request_id`, D24) | S2-2 |
+| `App\Services\BidDecisionService` | `__construct(QuoteStateMachine $stateMachine, ActivityLogger $logger)`; `payload(QuoteRequest $quote): array` | JSON cho `ajax.quotes.bids` đúng mẫu docs/05 mục 9.6 (`status`, `quantity`, `needed_by`, `data[]`); không đưa chào giá `withdrawn` | S2-3 |
+| | `accept(QuoteRequest $quote, User $buyer, array $allocations): QuoteRequest` | Gọi `transition(..., 'accepted', $buyer, $work)`. Trong `$work`, sau `lockForUpdate()` mọi bid của yêu cầu: bid không còn `submitted` → `InvalidQuoteTransition` (409/302); `allocated_quantity > quantity_offered` → `ValidationException` (422). Bid được chọn → `accepted` + `allocated_quantity`, ghi `activity_logs` `bid_accepted` (meta `quote`, `allocated_quantity`); chỉ bid `submitted` còn lại → `rejected`, `withdrawn` giữ nguyên. Mảng, không trùng, thuộc yêu cầu, ≥ 1, tổng = `quantity` kiểm tra trước ở `AcceptBidsRequest` (B05, G06, T04) | S2-3 |
+| | `confirm(Bid $bid, Workshop $workshop, int $lotId): Bid` | Trong `DB::transaction`: `lockForUpdate()` dòng yêu cầu rồi dòng bid; không phải bid của hộ hoặc không `accepted` → 403; yêu cầu không ở `accepted` hoặc đã có `confirmed_at` → `InvalidQuoteTransition` (409/302); lô không thuộc xưởng hoặc `hidden_by_admin` → 422. Ghi `production_lot_id`, `confirmed_at`; mọi bid `accepted` đã xác nhận → `transition(..., 'in_production', null)` (hệ thống, D24). Trả bid kèm quan hệ `quoteRequest` mới nhất (T03) | S2-3 |
+| | `markDelivered(QuoteRequest $quote, User $buyer): QuoteRequest` | `transition(..., 'delivered', $buyer)`; sai trạng thái → 409/302 (T03) | S2-3 |
 | `App\Services\ActivityLogger` | `log(string $action, ?Model $subject = null, array $meta = [], ?User $user = null): ActivityLog`; `$user` mặc định là người đang đăng nhập, tự ghi `ip`, `user_agent` | Ghi `activity_logs` với các action trong docs/03 (`login_success`, `login_failed`, `logout`, `forbidden_access`, ...) | S1-1 |
 | `App\Services\ArtisanApprovalService` | `approve(User $artisan, User $admin): User`; `reject(User $artisan, User $admin, string $reason): User` | Trong `DB::transaction`, `lockForUpdate()` dòng user; chỉ xử lý artisan đang `pending` có hồ sơ xưởng, sai thì ném `ConflictHttpException` (controller trả **409** JSON `code: ARTISAN_NOT_PENDING`). Duyệt: `status = active`, ghi `workshops.approved_by/approved_at`, log `artisan_approved`. Từ chối: `status = rejected`, ghi `workshops.reject_reason`, log `artisan_rejected` (C01, docs/04 mục 8.3) | S1-2 |
 | `App\Services\UserAccountService` | `createArtisan(array $data, User $admin): array` (`['user' => User, 'password' => string]`); `lock(User $target, User $admin): User`; `unlock(User $target, User $admin): User` | Tạo hộ: user `active` + workshop có `approved_by/approved_at` trong `DB::transaction`, mật khẩu tạm `Str::password(12)`. Khóa/mở: `lockForUpdate()` dòng user; khóa chỉ khi `active` và không phải chính mình, mở chỉ khi `locked`; sai thì `ConflictHttpException` (409 `code: USER_STATUS_CONFLICT`). Log `user_locked` / `user_unlocked` (D20) | S1-2 |
