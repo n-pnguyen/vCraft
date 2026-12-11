@@ -358,3 +358,32 @@
   - TV1: review + merge #56 (TV3 duyệt) rồi #57 (TV2 duyệt); `feature/S2-4-C05-tin-tuc-giam-sat` (tin tức + giám sát báo giá: `news.*`, `admin.quotes.*`).
   - TV2: rebase #51 (dùng `Workshop::active()`, thêm `trace.material`); `feature/S1-4-B06-header-account-menu` (N4 + N5, lấy phần dùng được từ #52 rồi đóng #52, xóa `feature/B06-cai-dat-tai-khoan`); `feature/S2-6-B01-chi-tiet-san-pham` (N3).
   - TV3: đóng #55 sau khi #56 merge; rebase #50 (dùng `Workshop::active()`, bổ sung `PostService` vào docs/02); review #56.
+
+### 11/12/2026 – Sprint 2
+- Đã làm (merge vào main qua PR):
+  - PR #56 `fix/S0-2-lot-seeder-cong-khai` (TV1, merge 370c588): 4 lô BT-2026-0001…0004 công khai + 4 lô NL-2026-0001…0004, ảnh mốc. Lỗi Cao "không có lô công khai" đã hết.
+  - PR #57 `feature/S2-3-B05-so-sanh-chot-gia` (TV1, merge fb4c557): so sánh, chốt nhiều hộ, hộ xác nhận + chọn lô, người mua xác nhận đã nhận (B05, G06, T03, T04), D25. **S2-3 xong.**
+  - Chạy thử trên MariaDB (main fb4c557): `migrate:fresh --seed` không lỗi (15 user, 10/11 hộ đã duyệt, 24 lô / 4 công khai, 4 lô nguyên liệu, 50 sản phẩm / 45 published, 0 mã lô trùng, hộ chưa duyệt không có lô/sản phẩm); `route:list` 80 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 143/143.
+- Đang làm (PR mở):
+  - #58 `feature/S1-4-B06-header-account-menu` (TV2, 9e54bd4, tối 10/12): N4 + N5, `account.edit`/`account.update` (`/tai-khoan/thong-tin`, mọi vai trò), cập nhật docs/02, 05, 06. Merge sạch vào main, chưa review.
+  - #51 `feature/S2-7-B07-landing-truy-xuat` (TV2, e28cfb2, tối 10/12): đã dùng `Workshop::active()`, thêm `trace.material` + `MaterialTraceService`, docs/02. Merge sạch vào main, chưa review.
+  - Gộp thử main + #58 + #51 (sửa tay xung đột docs/02): 84 route, 148/148 test, build đạt; `/truy-xuat/bxml202611`, `/truy-xuat/ollogo2611`, `/nguyen-lieu/nlbx202609` trả 200; khách thấy 1 nút "Đăng nhập / Đăng ký"; 4 tài khoản mẫu thấy 1 nút tên, menu đúng mục theo vai trò.
+  - #50 (TV3, 08/12) và #55 (TV3, 09/12): không có commit mới; #50 xung đột `routes/artisan.php`, `routes/public.php`; #55 xung đột `manifest.json`.
+- Trễ so với lịch (Sprint 2 kết thúc 13/12): chưa bắt đầu S2-4 (TV1), S2-5 showroom đầy đủ, S2-6 phần chi tiết sản phẩm/gợi ý tìm kiếm/"Xem thêm"/cookie đã xem (TV2), phần Admin ẩn sản phẩm/lô của S2-9 (TV3 + TV1). TV3 không có commit từ 09/12.
+- Vi phạm quy trình Git: #56, #57 tác giả tự merge, 0 review; main chưa bật branch protection; #52 đã đóng nhưng nhánh `feature/S3-2-cai-dat-tai-khoan` chưa xóa; #55 trùng việc với #56 nhưng vẫn mở.
+- Ghi chú trưởng nhóm:
+  - N1, N2: đã xong từ trước (thôi theo dõi).
+  - N3: Đang làm – danh sách xong (#44); còn `products.show` (S2-6) và tab sản phẩm ở showroom (S2-5) – TV2, chưa có nhánh.
+  - N4: Đang làm trên `feature/S1-4-B06-header-account-menu` (#58) – đạt đủ yêu cầu, chờ review/merge.
+  - N5: Đang làm trên #58 – đạt: 1 nút tên, dòng tên + vai trò, lối vào theo vai trò, "Thông tin tài khoản", đăng xuất POST + `@csrf`, `aria-expanded`, Enter/Esc/click ngoài, nằm trong menu ☰ ở 375px, docs/05 + docs/06. Còn thiếu: **đổi mật khẩu** trên trang tài khoản; nhãn người mua ghi "Yêu cầu báo giá" (N2: "Yêu cầu báo giá của tôi").
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 4 · Thấp 18):
+  - [TB] #58 thiếu đổi mật khẩu theo N5 – TV2 (TV1 làm route/controller nếu cần); tên route mới phải ghi vào docs/05 trước.
+  - [TB] docs/06 mục 10.4 và docs/05 trên main vẫn mô tả header cũ, chưa có `account.*` – đã có bản sửa ở #58, hết khi #58 merge.
+  - [TB] #50 `PostService::findPublished()` tự viết điều kiện hộ active thay vì `Workshop::active()` (D12); xung đột routes với main – TV3.
+  - [TB] #55 thêm lại 13 dòng `lot_milestone` đã có trên main (từ #56) → xung đột `database/seeders/images/manifest.json` – TV3 đóng #55, xóa nhánh.
+  - [Thấp] 15 mục giữ từ trước + 3 mục mới: #58 và #51 cùng chèn dòng vào bảng mục 3 docs/02 (giữ cả hai khi merge); nhãn "Yêu cầu báo giá" lệch N2; docs/06 dòng 78 ghi khu người mua `/tai-khoan` nhưng `/tai-khoan/thong-tin` dùng cho mọi vai trò (nên ghi chú ở docs/05 mục 9.4).
+- Quyết định/thay đổi thiết kế phát hiện được: #58 đặt `account.*` trong `routes/auth.php` (middleware `auth`, không `role:buyer`), chỉ sửa tên + SĐT (email không sửa), SĐT theo mẫu `^(0|\+84)[0-9]{9,10}$`. #51: thẻ Open Graph đẩy qua `@push('styles')`; trang nguyên liệu chỉ liệt kê lô công khai, không bị ẩn.
+- Việc ngày mai (12/12):
+  - TV1: review #58 (phần auth) và merge #58 trước rồi #51 (giữ cả hai dòng docs/02); bật branch protection cho main (1 review); `feature/S2-4-C05-tin-tuc-giam-sat`.
+  - TV2: thêm đổi mật khẩu + sửa nhãn trên #58; xóa nhánh `feature/S3-2-cai-dat-tai-khoan`; `feature/S2-6-B01-chi-tiet-san-pham` (N3).
+  - TV3: đóng #55 và xóa nhánh; cập nhật #50 (merge main, dùng `Workshop::active()`); `feature/S2-9-C04-an-san-pham-lo` (phối hợp TV1); review #51.
