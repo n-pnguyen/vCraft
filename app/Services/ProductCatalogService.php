@@ -28,6 +28,39 @@ class ProductCatalogService
         return $query->orderByDesc('id')->paginate(24)->appends($filters);
     }
 
+    public function findVisible(Product $product): Product
+    {
+        return Product::query()
+            ->whereKey($product->id)
+            ->where('status', Product::STATUS_PUBLISHED)
+            ->where('hidden_by_admin', false)
+            ->whereHas('workshop', fn ($query) => $query->active())
+            ->with([
+                'category',
+                'images',
+                'workshop.images' => fn ($query) => $query->orderBy('sort_order')->limit(1),
+                'productionLot',
+            ])
+            ->firstOrFail();
+    }
+
+    public function relatedByLot(Product $product): LengthAwarePaginator
+    {
+        return Product::query()
+            ->where('production_lot_id', $product->production_lot_id)
+            ->whereKeyNot($product->id)
+            ->where('status', Product::STATUS_PUBLISHED)
+            ->where('hidden_by_admin', false)
+            ->whereHas('workshop', fn ($query) => $query->active())
+            ->with([
+                'workshop',
+                'category',
+                'images' => fn ($query) => $query->orderBy('sort_order')->limit(1),
+            ])
+            ->orderBy('name')
+            ->paginate(24);
+    }
+
     public function categories() { return Category::orderBy('sort_order')->orderBy('name')->get(); }
     public function workshops() { return Workshop::active()->orderBy('name')->get(); }
 }

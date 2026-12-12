@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Public\ProductFilterRequest;
 use App\Models\Category;
+use App\Models\Product;
+use App\Services\QrService;
 use App\Services\ProductCatalogService;
 use Illuminate\View\View;
 
@@ -18,6 +20,21 @@ class ProductController extends Controller
     public function byCategory(Category $category, ProductFilterRequest $request, ProductCatalogService $service): View
     {
         return $this->catalog(array_merge($request->validated(), ['danh-muc' => $category->slug]), $service);
+    }
+
+    public function show(Product $product, ProductCatalogService $service, QrService $qrService): View
+    {
+        $product = $service->findVisible($product);
+        $lot = $product->productionLot;
+        $lotQr = $lot && $lot->is_public && ! $lot->hidden_by_admin
+            ? $qrService->dataUriForLot($lot)
+            : null;
+
+        return view('public.products.show', [
+            'product' => $product,
+            'relatedProducts' => $service->relatedByLot($product),
+            'lotQr' => $lotQr,
+        ]);
     }
 
     public function loadMore(ProductFilterRequest $request, ProductCatalogService $service): View
