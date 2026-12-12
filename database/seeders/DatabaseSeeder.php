@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             WorkshopSeeder::class,
             WorkshopImageSeeder::class, // D21: ảnh mẫu hộ qua ImageService
+            LotSeeder::class,           // 4 lô thật BT-2026-0001…0004 của 2 hộ chính, công khai qua publish() (C04)
         ]);
 
         $this->seedDemoLotsAndProducts();

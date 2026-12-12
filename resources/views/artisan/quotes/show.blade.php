@@ -53,11 +53,40 @@
                         @if ($bid->delivery_date->lte($quote->needed_by))<span class="quote-badge quote-badge--ok">Kịp hạn</span>@else<span class="quote-badge quote-badge--late">Trễ hạn</span>@endif
                     </dd>
                     @if ($bid->allocated_quantity)<dt>Được giao</dt><dd>{{ number_format($bid->allocated_quantity, 0, ',', '.') }} {{ $quote->unit }}</dd>@endif
+                    @if ($bid->confirmed_at)
+                        <dt>Đã nhận đơn</dt>
+                        <dd>{{ $bid->confirmed_at->format('H:i d/m/Y') }}@if ($bid->productionLot) · lô {{ $bid->productionLot->code }}@endif</dd>
+                    @endif
                     @if ($bid->note)<dt>Lời chào</dt><dd class="quote-text">{{ $bid->note }}</dd>@endif
                 </dl>
             @endif
 
-            @if ($showForm)
+            @if ($needsConfirm)
+                {{-- T03: hộ được chọn nhận đơn + chọn lô; hộ cuối cùng xác nhận → Đang sản xuất --}}
+                <form class="quote-form bid-form" method="POST" action="{{ route('artisan.bids.confirm', $bid) }}"
+                      onsubmit="return confirm('Nhận đơn này và bắt đầu sản xuất với lô đã chọn?')">
+                    @csrf @method('PATCH')
+                    <h3 class="bid-form__title">Nhận đơn, bắt đầu sản xuất</h3>
+                    @if ($lots->isEmpty())
+                        <p class="quote-field__hint">Xưởng chưa có lô sản xuất. <a href="{{ route('artisan.lots.create') }}">Tạo lô đầu tiên</a> rồi quay lại xác nhận.</p>
+                    @else
+                        <div class="quote-field">
+                            <label for="production_lot_id">Lô sản xuất cho đơn này</label>
+                            <select id="production_lot_id" name="production_lot_id" required>
+                                <option value="">– Chọn lô –</option>
+                                @foreach ($lots as $lot)
+                                    <option value="{{ $lot->id }}" @selected((int) old('production_lot_id') === $lot->id)>{{ $lot->code }} · {{ $lot->name }}</option>
+                                @endforeach
+                            </select>
+                            <p class="quote-field__hint">Người mua quét QR của lô này để xem hành trình sản xuất.</p>
+                            @error('production_lot_id')<p class="quote-field__error">{{ $message }}</p>@enderror
+                        </div>
+                        <div class="quote-form__actions">
+                            <button class="btn" type="submit">Nhận đơn, bắt đầu sản xuất</button>
+                        </div>
+                    @endif
+                </form>
+            @elseif ($showForm)
                 <form class="quote-form bid-form" method="POST" action="{{ $formBid ? route('artisan.bids.update', $quote) : route('artisan.bids.store', $quote) }}">
                     @csrf
                     @if ($formBid) @method('PUT') @endif
