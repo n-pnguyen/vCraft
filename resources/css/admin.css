@@ -15,3 +15,7 @@
 /* Trang người dùng (C01) */
 .user-map { height: 320px; }
 .user-temp-password { user-select: all; }   /* bấm 1 lần chọn hết để chép */
+
+/* Trang tin tức (C02) */
+.news-thumb { width: 72px; height: 48px; object-fit: cover; }
+.news-cover-preview { max-height: 240px; object-fit: cover; }

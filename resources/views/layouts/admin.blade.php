@@ -38,6 +38,8 @@
                        href="{{ route('admin.approvals.index') }}">Duyệt hộ</a>
                     <a class="nav-link @if (request()->routeIs('admin.users.*')) active fw-semibold @endif"
                        href="{{ route('admin.users.index') }}">Người dùng</a>
+                    <a class="nav-link @if (request()->routeIs('admin.news.*')) active fw-semibold @endif"
+                       href="{{ route('admin.news.index') }}">Tin tức</a>
                 </nav>
             </aside>
 
