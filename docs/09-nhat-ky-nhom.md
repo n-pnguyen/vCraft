@@ -387,3 +387,28 @@
   - TV1: review #58 (phần auth) và merge #58 trước rồi #51 (giữ cả hai dòng docs/02); bật branch protection cho main (1 review); `feature/S2-4-C05-tin-tuc-giam-sat`.
   - TV2: thêm đổi mật khẩu + sửa nhãn trên #58; xóa nhánh `feature/S3-2-cai-dat-tai-khoan`; `feature/S2-6-B01-chi-tiet-san-pham` (N3).
   - TV3: đóng #55 và xóa nhánh; cập nhật #50 (merge main, dùng `Workshop::active()`); `feature/S2-9-C04-an-san-pham-lo` (phối hợp TV1); review #51.
+
+### 12/12/2026 – Sprint 2
+- Đã làm: **không có commit, PR, review hay bình luận mới** trong 24 giờ qua (main vẫn ở fb4c557 từ 11/12 10:52). Không chạy lại `migrate:fresh --seed`/test vì main không đổi; kết quả 11/12 vẫn đúng (80 route, 143/143 test).
+- Đang làm (PR mở, không đổi so với 11/12):
+  - #58 `feature/S1-4-B06-header-account-menu` (TV2, 9e54bd4): merge sạch vào main, chưa review, vẫn thiếu đổi mật khẩu.
+  - #51 `feature/S2-7-B07-landing-truy-xuat` (TV2, e28cfb2): merge sạch vào main, chưa review.
+  - #50 `feature/S2-9-A04-bai-viet-cong-khai-lo` (TV3, 08/12): vẫn xung đột với main, 4 ngày không cập nhật.
+  - #55 `docs/S0-4-d21-anh-moc-lo` (TV3, 09/12): vẫn xung đột `manifest.json`, trùng việc với #56.
+- Trễ so với lịch (Sprint 2 kết thúc 13/12, còn 1 ngày): S2-4 tin tức + giám sát (TV1) chưa có nhánh; S2-5 showroom đầy đủ, S2-6 chi tiết sản phẩm/gợi ý tìm kiếm/"Xem thêm", trang tin tức công khai (TV2) chưa có nhánh; S2-9 (#50) chưa merge, phần Admin ẩn sản phẩm/lô chưa có (TV3 + TV1). TV3 không có commit từ 09/12.
+- Vi phạm quy trình Git: main vẫn chưa bật branch protection; nhánh `feature/S3-2-cai-dat-tai-khoan` (#52 đã đóng) chưa xóa; #55 trùng việc vẫn mở; #50, #55 mở quá 2 ngày không cập nhật.
+- Ghi chú trưởng nhóm:
+  - N1, N2: đã xong từ trước (thôi theo dõi).
+  - N3: Đang làm – danh sách xong (#44); còn `products.show` (S2-6) và tab sản phẩm ở showroom (S2-5) – TV2, chưa có nhánh.
+  - N4: Đang làm trên `feature/S1-4-B06-header-account-menu` (#58) – đạt, chờ review/merge.
+  - N5: Đang làm trên #58 – còn thiếu đổi mật khẩu trên trang tài khoản; nhãn người mua vẫn "Yêu cầu báo giá" (N2: "Yêu cầu báo giá của tôi").
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 4 · Thấp 18, giữ nguyên 11/12 do repo không đổi):
+  - [TB] #58 thiếu đổi mật khẩu theo N5 – TV2 (TV1 hỗ trợ route/controller).
+  - [TB] docs/05, docs/06 mục 10.4 trên main mô tả header cũ, chưa có `account.*` – hết khi #58 merge.
+  - [TB] #50 `PostService::findPublished()` tự viết điều kiện hộ active thay vì `Workshop::active()` (D12); xung đột routes – TV3.
+  - [TB] #55 trùng 13 dòng `lot_milestone` đã có trên main – TV3 đóng #55, xóa nhánh.
+- Quyết định/thay đổi thiết kế phát hiện được: không có mới.
+- Việc ngày mai (13/12, ngày cuối Sprint 2):
+  - TV1: review + merge #58 (sau khi TV2 thêm đổi mật khẩu) rồi #51; bật branch protection; `feature/S2-4-C05-tin-tuc-giam-sat`.
+  - TV2: đổi mật khẩu + sửa nhãn trên #58; xóa nhánh `feature/S3-2-cai-dat-tai-khoan`; `feature/S2-6-B01-chi-tiet-san-pham` (N3).
+  - TV3: đóng #55, xóa nhánh; cập nhật #50 (merge main, `Workshop::active()`); review #51; `feature/S2-9-C04-an-san-pham-lo` (phối hợp TV1).
