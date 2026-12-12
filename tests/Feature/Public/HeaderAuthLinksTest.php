@@ -22,7 +22,7 @@ class HeaderAuthLinksTest extends TestCase
     public function test_guest_sees_login_and_registration(): void
     {
         $this->get('/kiem-thu-menu')->assertOk()
-            ->assertSee('Đăng nhập')->assertSee('Đăng ký')->assertDontSee('Đăng xuất');
+            ->assertSee('Đăng nhập / Đăng ký')->assertDontSee('Đăng xuất');
     }
 
     public function test_admin_and_artisan_see_their_own_area_and_logout(): void
@@ -31,7 +31,8 @@ class HeaderAuthLinksTest extends TestCase
             $this->actingAs(new User(['name' => '<Tên>', 'role' => $role]))
                 ->get('/kiem-thu-menu')->assertOk()->assertSee($label)
                 ->assertSee(route($route))->assertSee('&lt;Tên&gt;', false)
-                ->assertSee('Đăng xuất')->assertDontSee('Đăng ký');
+                ->assertSee('Đăng xuất')->assertDontSee('Đăng nhập / Đăng ký')
+                ->assertSee('aria-expanded="false"', false)->assertSee(route('account.edit'));
         }
     }
 

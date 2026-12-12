@@ -27,26 +27,20 @@
                     @if (Route::has('news.index'))<li><a class="site-nav__link" href="{{ route('news.index') }}">Tin tức</a></li>@endif
                     @if (Route::has('explore'))<li><a class="site-nav__link" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
                     @guest
-                        @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập</a></li>@endif
-                        @if (Route::has('register.buyer'))<li><a class="site-nav__link" href="{{ route('register.buyer') }}">Đăng ký</a></li>@endif
+                        @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập / Đăng ký</a></li>@endif
                     @endguest
                     @auth
-                        @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN && Route::has('admin.dashboard'))
-                            <li><a class="site-nav__link" href="{{ route('admin.dashboard') }}">Quản trị</a></li>
-                        @elseif (auth()->user()->role === \App\Models\User::ROLE_ARTISAN && Route::has('artisan.dashboard'))
-                            <li><a class="site-nav__link" href="{{ route('artisan.dashboard') }}">Xưởng của tôi</a></li>
-                        @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))
-                            <li><a class="site-nav__link" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá</a></li>
-                        @endif
-                        <li><span class="site-nav__link site-nav__name">{{ auth()->user()->name }}</span></li>
-                        @if (Route::has('logout'))
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button class="site-nav__link site-nav__logout" type="submit">Đăng xuất</button>
-                                </form>
-                            </li>
-                        @endif
+                        <li class="account-menu" data-account-menu>
+                            <button class="account-menu__trigger" type="button" data-account-toggle aria-expanded="false" aria-controls="account-menu-panel"><span class="account-menu__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim(auth()->user()->name), 0, 1)) }}</span><span>{{ auth()->user()->name }}</span><span aria-hidden="true">⌄</span></button>
+                            <div class="account-menu__panel" id="account-menu-panel" data-account-panel hidden>
+                                <p class="account-menu__identity">{{ auth()->user()->name }}<span>{{ match (auth()->user()->role) { 'admin' => 'Quản trị viên', 'artisan' => 'Nghệ nhân', 'buyer' => 'Người mua', default => 'Thành viên' } }}</span></p>
+                                @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN && Route::has('admin.dashboard'))<a class="account-menu__item" href="{{ route('admin.dashboard') }}">Quản trị</a>
+                                @elseif (auth()->user()->role === \App\Models\User::ROLE_ARTISAN && Route::has('artisan.dashboard'))<a class="account-menu__item" href="{{ route('artisan.dashboard') }}">Xưởng của tôi</a>
+                                @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))<a class="account-menu__item" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá</a>@endif
+                                <a class="account-menu__item" href="{{ route('account.edit') }}">Thông tin tài khoản</a>
+                                <form method="POST" action="{{ route('logout') }}">@csrf<button class="account-menu__item" type="submit">Đăng xuất</button></form>
+                            </div>
+                        </li>
                     @endauth
                 </ul>
             </nav>
