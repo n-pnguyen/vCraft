@@ -4,6 +4,7 @@
 
 use App\Http\Controllers\Admin\ArtisanApprovalController;
 use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\QuoteMonitorController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,4 +30,9 @@ Route::prefix('quan-tri')->name('admin.')->middleware(['auth', 'role:admin'])->g
         ->except(['show'])
         ->parameters(['tin-tuc' => 'news'])
         ->names('news');
+
+    // C05: giám sát yêu cầu báo giá; mời thêm hộ / hủy gọi bằng jQuery $.ajax (409 khi xung đột, D13)
+    Route::get('/bao-gia', [QuoteMonitorController::class, 'index'])->name('quotes.index');
+    Route::post('/bao-gia/{quote}/moi-them', [QuoteMonitorController::class, 'invite'])->name('quotes.invite');
+    Route::patch('/bao-gia/{quote}/huy', [QuoteMonitorController::class, 'cancel'])->name('quotes.cancel');
 });

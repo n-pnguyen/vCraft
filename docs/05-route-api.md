@@ -166,9 +166,9 @@ Controller nằm trong `App\Http\Controllers\Admin\` (docs/02 mục 2). Duyệt 
 | PATCH `/quan-tri/nguoi-dung/{user}/mo-khoa` | admin.users.unlock (chỉ khi `locked`; xung đột như trên) | UserController@unlock | C01 |
 | resource `/quan-tri/tin-tuc` `->except(['show'])` | admin.news.index, create, store, edit, update, destroy (không có show: xem tin ở `news.show` công khai – D26). Ảnh bìa upload qua form này, `NewsService` gọi `ImageService` trực tiếp, không dùng `ajax.images.store`. Lọc `?chuyen-muc=&trang-thai=da-cong-bo\|nhap&q=` | NewsController (resource) | C02, C03 |
 | resource `/quan-tri/danh-muc` | admin.categories.* | CategoryController (resource) | B01 |
-| GET `/quan-tri/bao-gia` | admin.quotes.index | QuoteMonitorController@index | C05 |
-| POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | QuoteMonitorController@invite | C05 |
-| PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel | QuoteMonitorController@cancel | C05 |
+| GET `/quan-tri/bao-gia?trang-thai=&loai=&q=` | admin.quotes.index (không hiện yêu cầu `draft` – D26) | QuoteMonitorController@index | C05 |
+| POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite (body `{"workshop_ids": [3, 7]}`; chỉ yêu cầu `open`, `sent`/`bidding`, chưa quá `bidding_deadline`, sai → 409 JSON / 302 form; hộ đã mời bị bỏ qua, không còn hộ nào để mời → 422 – D26) | QuoteMonitorController@invite | C05 |
+| PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel (body `{"reason": "..."}` bắt buộc; chỉ `sent`/`bidding`, sai → 409 JSON / 302 form; gọi `QuoteStateMachine::cancel()` – D26) | QuoteMonitorController@cancel | C05 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/an` | admin.moderation.hide (`type` = `san-pham` \| `lo`) | ModerationController@hide | C04 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.unhide | ModerationController@unhide | C04 |
 | GET `/quan-tri/nhat-ky` | admin.logs.index | ActivityLogController@index | C06 |
