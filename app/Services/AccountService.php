@@ -10,4 +10,9 @@ class AccountService
     {
         $user->update($data);
     }
+
+    public function updatePassword(User $user, string $password): void
+    {
+        $user->update(['password' => $password]);
+    }
 }

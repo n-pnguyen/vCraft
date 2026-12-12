@@ -25,4 +25,5 @@ Route::post('/dang-xuat', [LoginController::class, 'destroy'])->middleware('auth
 Route::middleware('auth')->prefix('tai-khoan')->name('account.')->group(function () {
     Route::get('/thong-tin', [AccountController::class, 'edit'])->name('edit');
     Route::put('/thong-tin', [AccountController::class, 'update'])->name('update');
+    Route::put('/mat-khau', [AccountController::class, 'updatePassword'])->name('password.update');
 });

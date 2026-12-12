@@ -82,7 +82,7 @@ Admin (/quan-tri): Dashboard ─ Duyệt hộ ─ Người dùng ─ Tin tức �
 
 ### 10.4. Mô tả các trang chính (wireframe bằng chữ)
 
-Header công khai (N4, N5, B06): khách thấy một liên kết **Đăng nhập / Đăng ký** dẫn tới trang đăng nhập có liên kết đăng ký. Người đã đăng nhập thấy nút tên tài khoản; menu hiển thị tên, vai trò, lối vào theo vai trò, **Thông tin tài khoản** và **Đăng xuất**. Nút có `aria-expanded`; Enter mở menu, Escape hoặc nhấn ra ngoài đóng menu. Form đăng xuất dùng POST và `@csrf`. Trang `/tai-khoan/thong-tin` cho các vai trò đăng nhập xem email và cập nhật tên, số điện thoại.
+Header công khai (N4, N5, B06): khách thấy một liên kết **Đăng nhập / Đăng ký** dẫn tới trang đăng nhập có liên kết đăng ký. Người đã đăng nhập thấy nút tên tài khoản; menu hiển thị tên, vai trò, lối vào theo vai trò, **Thông tin tài khoản** và **Đăng xuất**. Người mua thấy liên kết **Yêu cầu báo giá của tôi**. Nút có `aria-expanded`; Enter mở menu, Escape hoặc nhấn ra ngoài đóng menu. Form đăng xuất dùng POST và `@csrf`. Trang `/tai-khoan/thong-tin` cho các vai trò đăng nhập xem email, cập nhật tên và số điện thoại, đồng thời đổi mật khẩu bằng mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới.
 
 | Trang | Bố cục từ trên xuống | Kỹ thuật CSS/JS nổi bật |
 | --- | --- | --- |
