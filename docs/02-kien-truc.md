@@ -95,6 +95,8 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 
 | Lớp | Chữ ký / nội dung | Ghi chú | Task |
 | --- | --- | --- | --- |
+| `App\Services\LotTraceService` | `findPublic(int $id): ProductionLot`; `products(ProductionLot $lot): LengthAwarePaginator` | Lô phải công khai, không bị ẩn và thuộc hộ active; sản phẩm công khai phân trang 24 | S2-7 |
+| `App\Services\MaterialTraceService` | `findVisible(int $id): MaterialBatch`; `lots(MaterialBatch $material): LengthAwarePaginator` | Nguyên liệu thuộc hộ active; chỉ liệt kê lô sản xuất công khai, không bị ẩn; phân trang 24 | S2-7 |
 | `App\Services\AccountService` | `update(User $user, array $data): void` | Cập nhật tên và số điện thoại của người đang đăng nhập qua `UpdateAccountRequest` | N5 |
 | `App\Services\ProductCatalogService` | `paginate(array $filters): LengthAwarePaginator`; `categories()`; `workshops()` | Lọc sản phẩm công khai theo N3, nạp quan hệ và phân trang 24; cung cấp danh mục và hộ cho bộ lọc | S2-6 |
 | `App\Services\ImageProcessor` (interface) | `store(UploadedFile $file, Model $owner, string $folder): Image`; `delete(Image $image): void` | GT 6.2.8; bind interface → `ImageService` trong `AppServiceProvider` | S1-5, S1-8 |

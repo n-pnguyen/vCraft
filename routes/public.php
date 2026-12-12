@@ -5,6 +5,8 @@
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\WorkshopController;
 use App\Http\Controllers\Public\ProductController;
+use App\Http\Controllers\Public\TraceController;
+use App\Http\Controllers\Public\MaterialController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -13,3 +15,5 @@ Route::get('/ho-san-xuat', [WorkshopController::class, 'index'])->name('workshop
 Route::get('/ho-san-xuat/{workshop:slug}', [WorkshopController::class, 'show'])->name('workshops.show');
 Route::get('/san-pham', [ProductController::class, 'index'])->name('products.index');
 Route::get('/danh-muc/{category:slug}', [ProductController::class, 'byCategory'])->name('categories.show');
+Route::get('/truy-xuat/{lot:qr_token}', [TraceController::class, 'lot'])->name('trace.lot');
+Route::get('/nguyen-lieu/{material:qr_token}', [MaterialController::class, 'show'])->name('trace.material');
