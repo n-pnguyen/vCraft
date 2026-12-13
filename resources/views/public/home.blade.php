@@ -56,6 +56,13 @@
         </div>
     </section>
     <section class="container home-section"><h2>Ông tổ nghề và những câu chuyện truyền đời</h2><p>Nội dung về lịch sử làng nghề sẽ được cập nhật từ nguồn được nhóm kiểm chứng.</p></section>
+    @if ($headlines->isNotEmpty())
+        <section class="container home-section">
+            <h2>Tin từ làng gốm</h2>
+            @include('public.news.grid', ['items' => $headlines])
+            <a href="{{ route('news.index') }}">Tất cả tin tức →</a>
+        </section>
+    @endif
 @endsection
 
 @push('scripts')
