@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             CategorySeeder::class,
+            QuizQuestionSeeder::class, // B11: 30 câu hỏi linh thú
             WorkshopSeeder::class,
             WorkshopImageSeeder::class, // D21: ảnh mẫu hộ qua ImageService
             LotSeeder::class,           // 4 lô thật BT-2026-0001…0004 của 2 hộ chính, công khai qua publish() (C04)
