@@ -22,9 +22,10 @@ class ProductController extends Controller
         return $this->catalog(array_merge($request->validated(), ['danh-muc' => $category->slug]), $service);
     }
 
-    public function show(Product $product, ProductCatalogService $service, QrService $qrService): View
+    public function show(Product $product, ProductCatalogService $service, QrService $qrService, \App\Repositories\StatsRepository $stats): View
     {
         $product = $service->findVisible($product);
+        $stats->incrementView($product->id);
         $lot = $product->productionLot;
         $lotQr = $lot && $lot->is_public && ! $lot->hidden_by_admin
             ? $qrService->dataUriForLot($lot)
@@ -33,6 +34,7 @@ class ProductController extends Controller
         return view('public.products.show', [
             'product' => $product,
             'relatedProducts' => $service->relatedByLot($product),
+            'recent' => $service->recentlyViewed($product),
             'lotQr' => $lotQr,
         ]);
     }

@@ -43,6 +43,28 @@ class ProductDetailTest extends TestCase
         $this->get(route('products.show', $lockedOwnerProduct->slug))->assertNotFound();
     }
 
+    public function test_recent_cookie_and_catalog_query_budget(): void
+    {
+        $first = $this->makeProduct();
+        $second = $this->makeProduct();
+        $this->withoutVite()->get(route('products.show', $first->slug))->assertOk()
+            ->assertCookie('vc_recent', (string) $first->id);
+        $this->assertSame(1, $first->fresh()->view_count);
+        $this->withCookie('vc_recent', (string) $first->id)->get(route('products.show', $second->slug))
+            ->assertOk()->assertSee('Đã xem gần đây')->assertSee($first->slug)
+            ->assertCookie('vc_recent', $second->id.','.$first->id);
+
+        Product::factory()->count(298)->for($first->productionLot)->create(['status' => Product::STATUS_PUBLISHED]);
+        \Illuminate\Support\Facades\DB::enableQueryLog();
+        $start = microtime(true);
+        $this->get(route('products.index'))->assertOk()->assertSee('300 sản phẩm');
+        $elapsed = microtime(true) - $start;
+        $count = count(\Illuminate\Support\Facades\DB::getQueryLog());
+        \Illuminate\Support\Facades\DB::disableQueryLog();
+        fwrite(STDERR, sprintf("Catalog: %d SQL, %.3fs\n", $count, $elapsed));
+        $this->assertLessThanOrEqual(5, $count);
+    }
+
     private function makeProduct(array $productData = [], array $workshopData = [], string $userStatus = User::STATUS_ACTIVE): Product
     {
         $user = User::factory()->create([

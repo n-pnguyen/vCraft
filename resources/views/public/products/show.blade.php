@@ -19,7 +19,7 @@
     <div class="product-detail__layout">
         <section class="product-detail__gallery" aria-label="Ảnh sản phẩm">
             @if ($product->images->isNotEmpty())
-                <x-image :image="$product->images->first()" size="large" class="product-detail__main-image" data-product-main :alt="$product->images->first()->alt ?: $product->name" />
+                <x-image :image="$product->images->first()" size="medium" class="product-detail__main-image" data-product-main :alt="$product->images->first()->alt ?: $product->name" />
                 @if ($product->images->count() > 1)
                     <div class="product-detail__thumbnails" aria-label="Chọn ảnh sản phẩm">
                         @foreach ($product->images as $image)
@@ -34,7 +34,7 @@
                                 $alt = $image->alt ?: $product->name;
                             @endphp
                             <button class="product-detail__thumbnail" type="button" data-product-image
-                                data-src="{{ Storage::disk('public')->url($image->path_large ?: $image->path_medium ?: $image->path_thumb) }}"
+                                data-src="{{ Storage::disk('public')->url($image->path_medium ?: $image->path_thumb) }}"
                                 data-srcset="{{ implode(', ', $srcset) }}" data-alt="{{ $alt }}"
                                 aria-label="Xem ảnh {{ $loop->iteration }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
                                 <x-image :image="$image" size="thumb" :alt="$alt" />
@@ -95,9 +95,20 @@
             </div>
             @if ($relatedProducts->hasPages())
                 <nav class="product-detail__pagination" aria-label="Phân trang sản phẩm cùng lô">
-                    {{ $relatedProducts->links() }}
+                    @if ($relatedProducts->previousPageUrl())<a href="{{ $relatedProducts->previousPageUrl() }}">Trang trước</a>@endif
+                    @if ($relatedProducts->nextPageUrl())<a href="{{ $relatedProducts->nextPageUrl() }}">Trang sau</a>@endif
                 </nav>
             @endif
+        </section>
+    @endif
+    @if ($recent->isNotEmpty())
+        <section class="product-detail__related">
+            <h2>Đã xem gần đây</h2>
+            <div class="catalog-grid">
+                @foreach ($recent as $item)
+                    <x-product-card :product="$item" />
+                @endforeach
+            </div>
         </section>
     @endif
 </article>

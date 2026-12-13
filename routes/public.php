@@ -20,3 +20,4 @@ Route::get('/san-pham/{product:slug}', [ProductController::class, 'show'])->name
 Route::get('/danh-muc/{category:slug}', [ProductController::class, 'byCategory'])->name('categories.show');
 Route::get('/truy-xuat/{lot:qr_token}', [TraceController::class, 'lot'])->name('trace.lot');
 Route::get('/nguyen-lieu/{material:qr_token}', [MaterialController::class, 'show'])->name('trace.material');
+Route::get('/tim-kiem', [\App\Http\Controllers\Public\SearchController::class, 'index'])->name('search');
