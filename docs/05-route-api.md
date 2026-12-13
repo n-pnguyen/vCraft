@@ -75,6 +75,7 @@ Tệp: `routes/auth.php`
 | --- | --- | --- | --- | --- | --- |
 | GET/POST `/dang-nhap` | GET: login; POST: login.store | Auth\LoginController@create / @store | GET: `guest`; POST `login.store`: `guest`, `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
 | POST `/dang-xuat` | logout | Auth\LoginController@destroy | `auth` | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
+| GET/PUT `/tai-khoan/thong-tin` | GET: account.edit; PUT: account.update | AccountController@edit / @update | `auth` | Xem email, cập nhật tên và số điện thoại của tài khoản hiện tại | N5 |
 | GET/POST `/dang-ky` | GET: register.buyer; POST: register.buyer.store | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
 | GET/POST `/dang-ky-ho-san-xuat` | GET: register.artisan; POST: register.artisan.store | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
 
@@ -168,6 +169,7 @@ Controller nằm trong `App\Http\Controllers\Admin\` (docs/02 mục 2). Duyệt 
 | GET `/quan-tri/bao-gia` | admin.quotes.index | QuoteMonitorController@index | C05 |
 | POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | QuoteMonitorController@invite | C05 |
 | PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel | QuoteMonitorController@cancel | C05 |
+| GET `/quan-tri/kiem-duyet` | admin.moderation.index | ModerationController@index | C04 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/an` | admin.moderation.hide (`type` = `san-pham` \| `lo`) | ModerationController@hide | C04 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.unhide | ModerationController@unhide | C04 |
 | GET `/quan-tri/nhat-ky` | admin.logs.index | ActivityLogController@index | C06 |

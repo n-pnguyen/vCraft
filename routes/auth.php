@@ -5,6 +5,7 @@
 use App\Http\Controllers\Auth\ArtisanApplicationController;
 use App\Http\Controllers\Auth\BuyerRegisterController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\AccountController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -21,3 +22,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/dang-xuat', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::middleware('auth')->prefix('tai-khoan')->name('account.')->group(function () {
+    Route::get('/thong-tin', [AccountController::class, 'edit'])->name('edit');
+    Route::put('/thong-tin', [AccountController::class, 'update'])->name('update');
+});

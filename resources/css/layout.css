@@ -12,6 +12,17 @@
 .site-nav__link { display: flex; align-items: center; min-height: 44px; padding: var(--space-2); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-sm); }
 .site-nav__logout { width: 100%; border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left; }
 .site-nav__link:hover { color: var(--color-primary); background: var(--color-bg); }
+/* GT 3.8: menu tài khoản nằm trong khung điều hướng. */
+.account-menu { position: relative; min-width: 0; }
+.account-menu__trigger { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; max-width: 100%; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-ink); font: inherit; cursor: pointer; }
+.account-menu__trigger span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu__avatar { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent); color: var(--color-surface); font-weight: 700; }
+.account-menu__panel { z-index: 1000; min-width: 230px; padding: var(--space-2); margin-top: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.account-menu__panel[hidden] { display: none; }
+.account-menu__identity { margin: 0; padding: var(--space-2); overflow-wrap: anywhere; font-weight: 600; }
+.account-menu__identity span { display: block; color: var(--color-muted); font-size: .8rem; }
+.account-menu__item { display: flex; align-items: center; width: 100%; min-height: 44px; padding: var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.account-menu__item:hover { background: var(--color-bg); }
 .site-footer { padding-block: var(--space-5); background: var(--color-surface); border-top: 1px solid var(--color-line); }
 .site-footer__inner { display: flex; flex-direction: column; gap: var(--space-3); }
 .site-footer__brand { margin: 0; color: var(--color-primary); font-family: var(--font-heading); font-size: 1.5rem; }
@@ -23,6 +34,7 @@
 .error-page__link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-2) var(--space-4); background: var(--color-primary); color: var(--color-surface); border-radius: var(--radius-sm); text-decoration: none; }
 .error-page__link:hover { background: var(--color-ink); }
 @media (min-width: 900px) {
+  .account-menu__panel { position: absolute; top: 100%; right: 0; }
   .site-header__inner { flex-wrap: nowrap; }
   .site-header__toggle { display: none; }
   .site-nav { width: auto; }
