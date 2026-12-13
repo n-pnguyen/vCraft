@@ -9,6 +9,7 @@ use App\Http\Controllers\Artisan\LotController;
 use App\Http\Controllers\Artisan\MaterialBatchController;
 use App\Http\Controllers\Artisan\ProductController;
 use App\Http\Controllers\Artisan\ProfileController;
+use App\Http\Controllers\Artisan\PostController;
 use App\Http\Controllers\Artisan\QrPrintController;
 use App\Http\Controllers\Artisan\QuoteInboxController;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +38,10 @@ Route::prefix('xuong')->name('artisan.')->middleware(['auth', 'role:artisan'])->
         ->except('show')
         ->parameters(['nguyen-lieu' => 'material'])
         ->names('materials');
+    Route::resource('/bai-viet', PostController::class)
+        ->except('show')
+        ->parameters(['bai-viet' => 'post'])
+        ->names('posts');
     // A03, T04: hộp thư báo giá + gửi/sửa/rút chào giá ({quote} = id yêu cầu)
     Route::get('/bao-gia', [QuoteInboxController::class, 'index'])->name('quotes.index');
     Route::get('/bao-gia/{quote}', [QuoteInboxController::class, 'show'])->name('quotes.show');
