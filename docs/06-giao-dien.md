@@ -82,6 +82,15 @@ Admin (/quan-tri): Dashboard ─ Duyệt hộ ─ Người dùng ─ Tin tức �
 
 ### 10.4. Mô tả các trang chính (wireframe bằng chữ)
 
+#### Giao diện công khai và cài đặt (T06, A08, N5)
+
+- Trang chủ mở bằng ảnh gốm tĩnh, hai liên kết đến bản đồ và câu chuyện làng. Thanh điều hướng và trang chủ không đặt ô tìm kiếm riêng. Bản đồ giữ bộ lọc xưởng mở cửa, danh sách thu gọn và nút về vị trí ban đầu.
+- Khung `<x-auth-shell>` dùng chung cho đăng nhập và đăng ký. Khách chọn người mua hoặc hộ sản xuất, có thể hiện hoặc ẩn mật khẩu và kiểm tra nhập lại. Từ 960px, ảnh minh họa nằm bên trái biểu mẫu.
+- Tại `/tai-khoan/thong-tin`, menu bên trái chuyển lên trên khi màn hình hẹp hơn 800px. Ô tìm trong cài đặt lọc theo tên và từ khóa không dấu. Hồ sơ cho phép sửa tên, số điện thoại. Mục bảo mật hiển thị khi có route `account.password.update`.
+- Giao diện cho chọn sáng, tối hoặc theo hệ thống và ba cỡ chữ. Cài đặt chung bật hoặc tắt chuyển động, hiệu ứng theo chuột và khôi phục mặc định. Các lựa chọn lưu vào `localStorage` với khóa `vcraft.preferences.v1`, dùng chung trên trình duyệt này. Nếu trình duyệt chặn lưu, thay đổi chỉ áp dụng trên trang hiện tại.
+- Canvas vẽ hoa sen và sóng nước phía sau nội dung. Vệt men và vòng sóng chỉ chạy khi cả hai công tắc bật, thiết bị có chuột chính xác hỗ trợ rê, màn hình từ 800px và hệ điều hành cho phép chuyển động. Ảnh, banner, ô nhập và bản đồ không kích hoạt vệt men. Khi giảm chuyển động, nền giữ hoa văn tĩnh.
+
+
 Header công khai (N4, N5, B06): khách thấy một liên kết **Đăng nhập / Đăng ký** dẫn tới trang đăng nhập có liên kết đăng ký. Người đã đăng nhập thấy nút tên tài khoản; menu hiển thị tên, vai trò, lối vào theo vai trò, **Thông tin tài khoản** và **Đăng xuất**. Nút có `aria-expanded`; Enter mở menu, Escape hoặc nhấn ra ngoài đóng menu. Form đăng xuất dùng POST và `@csrf`. Trang `/tai-khoan/thong-tin` cho các vai trò đăng nhập xem email và cập nhật tên, số điện thoại.
 
 | Trang | Bố cục từ trên xuống | Kỹ thuật CSS/JS nổi bật |
@@ -97,6 +106,8 @@ Header công khai (N4, N5, B06): khách thấy một liên kết **Đăng nhập
 | **Admin dashboard** | Bootstrap: navbar, sidebar, 4 thẻ số liệu (hộ chờ duyệt, yêu cầu đang đấu giá, sản phẩm, đăng nhập sai 24h), bảng 10 nhật ký mới nhất, bảng hộ chờ duyệt có nút Duyệt (jQuery AJAX, dòng mờ dần khi xong), modal từ chối nhập lý do. | Bootstrap grid, card, table, badge, modal, toast; jQuery `.on`, `.closest`, `$.ajax`, `.fadeOut` |
 
 ### 10.5. Thành phần Blade dùng chung (`resources/views/components`)
+
+`<x-auth-shell>` bọc biểu mẫu xác thực bằng slot mặc định, hiển thị liên kết chuyển loại tài khoản và nạp `resources/js/pages/auth.js`.
 
 `<x-product-card>`, `<x-workshop-card>`, `<x-badge type="open|unique|status">`, `<x-image :image="$img" size="medium">` (tự in `srcset`, `alt`, `loading`), `<x-timeline :milestones>`, `<x-quote-status :status>`, `<x-flash>` (thông báo từ session), `<x-form.input>`, `<x-form.error>`, `<x-empty-state>`.
 
