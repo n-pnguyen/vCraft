@@ -121,8 +121,13 @@ class QuoteStateMachine
                 'note' => $note,
             ]);
 
-            // C06: actor null = hệ thống
-            $this->logger->log('quote_status_changed', $quote, ['from' => $from, 'to' => $to], $actor);
+            // C06 (D24): actor null = hệ thống chịu trách nhiệm → meta "by": "system";
+            // activity_logs.user_id vẫn là người gửi request (ActivityLogger lấy Auth::user())
+            $meta = ['from' => $from, 'to' => $to];
+            if ($actor === null) {
+                $meta['by'] = 'system';
+            }
+            $this->logger->log('quote_status_changed', $quote, $meta, $actor);
 
             return $quote;
         });

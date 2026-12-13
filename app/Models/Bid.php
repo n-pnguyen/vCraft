@@ -27,6 +27,18 @@ class Bid extends Model
         'confirmed_at',
     ];
 
+    // Nhãn tiếng Việt cho giao diện (GT 6.2.4 match)
+    public static function label(string $status): string
+    {
+        return match ($status) {
+            self::STATUS_SUBMITTED => 'Đã gửi',
+            self::STATUS_WITHDRAWN => 'Đã rút',
+            self::STATUS_ACCEPTED => 'Được chọn',
+            self::STATUS_REJECTED => 'Không được chọn',
+            default => $status,
+        };
+    }
+
     protected function casts(): array
     {
         return [

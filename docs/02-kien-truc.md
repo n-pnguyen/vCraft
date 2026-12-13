@@ -62,14 +62,17 @@ app/
                  MaterialBatch, Image, Certificate, Post, News, QuoteRequest,
                  Bid, QuoteStatusLog, ActivityLog, QuizQuestion
   Services/      ImageProcessor (interface), ImageService, QrService,
-                 QuoteStateMachine, ActivityLogger
+                 QuoteStateMachine, QuoteRequestService, ActivityLogger,
+                 ArtisanApprovalService, UserAccountService, ProductService,
+                 ProductionLotService, MaterialBatchService, MilestoneService,
+                 WorkshopMapService, WorkshopDirectoryService
   Repositories/  StatsRepository (PDO thuần, prepared statement)
   Exceptions/    InvalidQuoteTransition
 resources/
   css/   base.css (biến, reset) layout.css components.css print.css
          pages/home.css pages/showroom.css pages/trace.css ... admin.css
-  js/    app.js pages/home.js catalog.js search.js upload.js lot-form.js
-         quote-compare.js qr-print.js admin.js
+  js/    app.js api-client.js pages/home.js catalog.js search.js upload.js lot-form.js
+         pages/quote-compare.js (D25) qr-print.js admin.js
          mascot/main.jsx Mascot.jsx QuestionCard.jsx HintBubble.jsx
   views/ layouts/ components/ partials/ public/ auth/ artisan/ buyer/
          admin/ errors/
@@ -83,7 +86,8 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 
 | Tệp | Task |
 | --- | --- |
-| `resources/js/api-client.js` (class `ApiClient`, `QuoteApi extends ApiClient`) | S2-3 |
+| `resources/js/api-client.js` (class `ApiError`, `ApiClient` get/post/patch tự gắn `X-CSRF-TOKEN`, `QuoteApi extends ApiClient` getBids/accept) – module dùng chung, không phải entry | S2-3 |
+| `resources/js/pages/quote-compare.js` – entry trang so sánh chào giá (D19, D25) | S2-3 |
 | `resources/js/mascot/MascotAvatar.jsx`, `ScoreBar.jsx`, `mascot.css` | S3-1 |
 | `resources/views/partials/product-grid.blade.php` | S2-6 |
 
@@ -91,6 +95,10 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 
 | Lớp | Chữ ký / nội dung | Ghi chú | Task |
 | --- | --- | --- | --- |
+| `App\Services\LotTraceService` | `findPublic(int $id): ProductionLot`; `products(ProductionLot $lot): LengthAwarePaginator` | Lô phải công khai, không bị ẩn và thuộc hộ active; sản phẩm công khai phân trang 24 | S2-7 |
+| `App\Services\MaterialTraceService` | `findVisible(int $id): MaterialBatch`; `lots(MaterialBatch $material): LengthAwarePaginator` | Nguyên liệu thuộc hộ active; chỉ liệt kê lô sản xuất công khai, không bị ẩn; phân trang 24 | S2-7 |
+| `App\Services\AccountService` | `update(User $user, array $data): void` | Cập nhật tên và số điện thoại của người đang đăng nhập qua `UpdateAccountRequest` | N5 |
+| `App\Services\ProductCatalogService` | `paginate(array $filters): LengthAwarePaginator`; `categories()`; `workshops()` | Lọc sản phẩm công khai theo N3, nạp quan hệ và phân trang 24; cung cấp danh mục và hộ cho bộ lọc | S2-6 |
 | `App\Services\ImageProcessor` (interface) | `store(UploadedFile $file, Model $owner, string $folder): Image`; `delete(Image $image): void` | GT 6.2.8; bind interface → `ImageService` trong `AppServiceProvider` | S1-5, S1-8 |
 | `App\Services\ImageService` implements `ImageProcessor` | `store(...)`, `delete(...)` như trên | Intervention Image v3, driver GD: xoay theo EXIF, `scaleDown` cạnh dài 1600/800/400px, JPEG quality 80; lưu `storage/app/public/uploads/{folder}/{id}/{uuid}_{size}.jpg`; **không lưu ảnh gốc**; tạo bản ghi `images` (morph); `delete()` xóa đủ thumb/medium/large và bản ghi; `try/catch`, lỗi thì ném exception thân thiện | S1-5, S1-8 |
 | | `storeDocumentImage(UploadedFile $file, string $folder, int $ownerId): string` | Ảnh chứng nhận (A01) vẫn đi qua `ImageService`: xoay theo EXIF, `scaleDown` cạnh dài tối đa 1600px, encode JPEG quality 80, không lưu ảnh gốc; trả đường dẫn để ghi vào `certificates.file_path`. PDF không phải ảnh nên lưu trực tiếp trên disk `public` | S1-6 |
@@ -98,8 +106,18 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | | `svgForMaterial(...)` | "Tương tự `svgForLot`" (HD chưa ghi tham số) cho `material_batches` | S2-8 |
 | `App\Services\QuoteStateMachine` | `const TRANSITIONS` (bên dưới); `const TIMESTAMP_COLUMNS`; `__construct(ActivityLogger $logger)` | Cách **duy nhất** để đổi `quote_requests.status`. `TIMESTAMP_COLUMNS` ánh xạ trạng thái đích → cột thời điểm: `sent` → `sent_at`, `accepted` → `accepted_at`, `in_production` → `production_started_at`, `delivered` → `delivered_at`, `cancelled` → `cancelled_at` | S2-1 |
 | | `static canTransition(string $from, string $to): bool` | Tra `TRANSITIONS`; dùng để ẩn/hiện nút ở giao diện (T04), server vẫn kiểm tra lại trong `transition()` | S2-1 |
-| | `transition(int $quoteId, string $to, ?User $actor, ?callable $work = null, ?string $note = null): QuoteRequest` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu; sai bảng → ném `InvalidQuoteTransition`; chạy `$work($quote)`; lưu status và cột `*_at` theo `TIMESTAMP_COLUMNS`; ghi `quote_status_logs` (`from_status`, `to_status`, `actor_id`, `note`) + `activity_logs` (action `quote_status_changed`, meta `{from, to}`). `$actor = null` nghĩa là hệ thống (C06) | S2-1, S2-3 |
+| | `transition(int $quoteId, string $to, ?User $actor, ?callable $work = null, ?string $note = null): QuoteRequest` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu; sai bảng → ném `InvalidQuoteTransition`; chạy `$work($quote)`; lưu status và cột `*_at` theo `TIMESTAMP_COLUMNS`; ghi `quote_status_logs` (`from_status`, `to_status`, `actor_id`, `note`) + `activity_logs` (action `quote_status_changed`, meta `{from, to}`). `$actor = null` nghĩa là hệ thống chịu trách nhiệm (C06, D24): `quote_status_logs.actor_id = null`; `activity_logs.user_id` vẫn là người gửi request, meta thêm `"by": "system"` | S2-1, S2-3 |
 | | `cancel(int $quoteId, User $actor, string $reason): QuoteRequest` | Gọi `transition(..., 'cancelled', ...)`; trong `$work`: chào giá `submitted` → `rejected` (`withdrawn` giữ nguyên), ghi `cancel_reason`; `$reason` cũng là `note` của dòng `quote_status_logs`. Người mua (S2-1) và Admin (S2-4) dùng chung | S2-1, S2-4 |
+| `App\Services\QuoteRequestService` | `__construct(QuoteStateMachine $stateMachine, ActivityLogger $logger)`; `activeWorkshops(): Builder`; `findActiveWorkshop(string $slug): Workshop` | Nghiệp vụ yêu cầu báo giá phía người mua; status chỉ đổi qua `QuoteStateMachine`. Hộ active = `approved_at` khác null và user chủ hộ `active` (D12). `findActiveWorkshop` dùng cho `?ho={slug}` (B04), hộ không active → 404 | S2-1 |
+| | `createDraft(User $buyer, array $data, ?Workshop $target = null): QuoteRequest` | Trong `DB::transaction`: sinh mã `YC-YYYY-NNNN` (`lockForUpdate()` mã lớn nhất trong năm); `type = direct` khi có `$target` (ghi `target_workshop_id`), ngược lại `open`; `status = draft` gán trực tiếp (giá trị đầu, không qua `transition()`); ghi `quote_status_logs` (`null` → `draft`) + `activity_logs` (`quote_status_changed`). Chỉ nhận các cột người mua nhập, `type`/`target_workshop_id`/`status` do server quyết định (D13) | S2-1 |
+| | `update(QuoteRequest $quote, array $data): QuoteRequest`; `delete(QuoteRequest $quote): void` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu; chỉ khi `draft`, sai thì ném `InvalidQuoteTransition` (`Yêu cầu {code} đã gửi, không thể sửa/xóa.`). Xóa thì `quote_status_logs` xóa theo cascade (T04) | S2-1 |
+| | `send(QuoteRequest $quote, User $buyer): QuoteRequest` | Gọi `transition(..., 'sent', $buyer, $work)`; trong `$work`: `bidding_deadline` đã qua hoặc không có hộ phù hợp → `ValidationException` (rollback, giữ `draft`); `open` mời mọi hộ active cùng danh mục (B03), `direct` chỉ hộ đích nếu còn active (B04); ghi `quote_invitations` với `invited_by = null` (hệ thống mời) (T03) | S2-1 |
+| `App\Services\BidService` | `__construct(QuoteStateMachine $stateMachine, ActivityLogger $logger)`; `inbox(Workshop $workshop): LengthAwarePaginator`; `isInvited(QuoteRequest $quote, Workshop $workshop): bool`; `static isOpen(QuoteRequest $quote): bool`; `markSeen(QuoteRequest $quote, Workshop $workshop): void` | Hộp thư báo giá của nghệ nhân (A03): yêu cầu hộ có trong `quote_invitations` (kể cả Admin mời thêm – C05), `paginate(24)`; mở yêu cầu lần đầu ghi `quote_invitations.seen_at`. `isOpen` = `status` ∈ {sent, bidding} và trước `bidding_deadline`, dùng để ẩn/hiện form (T04) | S2-2 |
+| | `submit(QuoteRequest $quote, Workshop $workshop, array $data): Bid`; `update(...)`; `withdraw(QuoteRequest $quote, Workshop $workshop): Bid` | Trong `DB::transaction`, `lockForUpdate()` dòng yêu cầu rồi mới kiểm tra: hộ không được mời → 403; không ở `sent`/`bidding` hoặc quá `bidding_deadline` → `InvalidQuoteTransition` (form 302, JSON 409 – D13). `total_price = unit_price × quantity_offered` tính ở server; ghi `activity_logs` `bid_submitted` (sửa: meta `updated`). Chào giá đầu tiên khi `sent` → gọi `transition(..., 'bidding', null)` (hệ thống). Gửi lại sau khi rút dùng lại dòng cũ (unique cặp yêu cầu–hộ); POST khi đã có chào giá `submitted`, hoặc PUT/DELETE khi không có → `ValidationException` (`quote`). Rút: `submitted` → `withdrawn`, yêu cầu giữ trạng thái, ghi `activity_logs` `bid_withdrawn` (meta `quote_request_id`, D24) | S2-2 |
+| `App\Services\BidDecisionService` | `__construct(QuoteStateMachine $stateMachine, ActivityLogger $logger)`; `payload(QuoteRequest $quote): array` | JSON cho `ajax.quotes.bids` đúng mẫu docs/05 mục 9.6 (`status`, `quantity`, `needed_by`, `data[]`); không đưa chào giá `withdrawn` | S2-3 |
+| | `accept(QuoteRequest $quote, User $buyer, array $allocations): QuoteRequest` | Gọi `transition(..., 'accepted', $buyer, $work)`. Trong `$work`, sau `lockForUpdate()` mọi bid của yêu cầu: bid không còn `submitted` → `InvalidQuoteTransition` (409/302); `allocated_quantity > quantity_offered` → `ValidationException` (422). Bid được chọn → `accepted` + `allocated_quantity`, ghi `activity_logs` `bid_accepted` (meta `quote`, `allocated_quantity`); chỉ bid `submitted` còn lại → `rejected`, `withdrawn` giữ nguyên. Mảng, không trùng, thuộc yêu cầu, ≥ 1, tổng = `quantity` kiểm tra trước ở `AcceptBidsRequest` (B05, G06, T04) | S2-3 |
+| | `confirm(Bid $bid, Workshop $workshop, int $lotId): Bid` | Trong `DB::transaction`: `lockForUpdate()` dòng yêu cầu rồi dòng bid; không phải bid của hộ hoặc không `accepted` → 403; yêu cầu không ở `accepted` hoặc đã có `confirmed_at` → `InvalidQuoteTransition` (409/302); lô không thuộc xưởng hoặc `hidden_by_admin` → 422. Ghi `production_lot_id`, `confirmed_at`; mọi bid `accepted` đã xác nhận → `transition(..., 'in_production', null)` (hệ thống, D24). Trả bid kèm quan hệ `quoteRequest` mới nhất (T03) | S2-3 |
+| | `markDelivered(QuoteRequest $quote, User $buyer): QuoteRequest` | `transition(..., 'delivered', $buyer)`; sai trạng thái → 409/302 (T03) | S2-3 |
 | `App\Services\ActivityLogger` | `log(string $action, ?Model $subject = null, array $meta = [], ?User $user = null): ActivityLog`; `$user` mặc định là người đang đăng nhập, tự ghi `ip`, `user_agent` | Ghi `activity_logs` với các action trong docs/03 (`login_success`, `login_failed`, `logout`, `forbidden_access`, ...) | S1-1 |
 | `App\Services\ArtisanApprovalService` | `approve(User $artisan, User $admin): User`; `reject(User $artisan, User $admin, string $reason): User` | Trong `DB::transaction`, `lockForUpdate()` dòng user; chỉ xử lý artisan đang `pending` có hồ sơ xưởng, sai thì ném `ConflictHttpException` (controller trả **409** JSON `code: ARTISAN_NOT_PENDING`). Duyệt: `status = active`, ghi `workshops.approved_by/approved_at`, log `artisan_approved`. Từ chối: `status = rejected`, ghi `workshops.reject_reason`, log `artisan_rejected` (C01, docs/04 mục 8.3) | S1-2 |
 | `App\Services\UserAccountService` | `createArtisan(array $data, User $admin): array` (`['user' => User, 'password' => string]`); `lock(User $target, User $admin): User`; `unlock(User $target, User $admin): User` | Tạo hộ: user `active` + workshop có `approved_by/approved_at` trong `DB::transaction`, mật khẩu tạm `Str::password(12)`. Khóa/mở: `lockForUpdate()` dòng user; khóa chỉ khi `active` và không phải chính mình, mở chỉ khi `locked`; sai thì `ConflictHttpException` (409 `code: USER_STATUS_CONFLICT`). Log `user_locked` / `user_unlocked` (D20) | S1-2 |
@@ -109,6 +127,7 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | `App\Services\MaterialBatchService` | `create`, `update`, `delete` | Sinh mã `NL-YYYY-NNNN` + `qr_token`; xóa liên kết N–N và ảnh qua `ImageProcessor` | S1-8 |
 | `App\Services\MilestoneService` | `create`, `update`, `delete` | Gán `sort_order`; CRUD mốc AJAX; xóa ảnh chứng minh qua `ImageProcessor` | S1-8 |
 | `App\Services\WorkshopMapService` | `workshops(bool $openOnly = false): Collection` | Dữ liệu ghim cho `GET /api/v1/workshops/map` (`Api\V1\WorkshopMapController`, `?open=1` → `$openOnly`), trả `{"data": [...]}`. Chỉ lấy hộ đã duyệt (`approved_at` khác null), có `latitude`/`longitude`, user `active` (D12); `$openOnly` lọc `is_open_for_visit`; sắp theo `name`; `->with('images')` lấy 1 ảnh đầu. Mỗi phần tử: `slug`, `name`, `lat`, `lng`, `is_open`, `opening_hours`, `style`, `thumb` (URL ảnh thumb hoặc null), `short_intro`, `url` (showroom, null khi chưa có route `workshops.show`) | S1-3 |
+| `App\Services\WorkshopDirectoryService` | `paginate(): LengthAwarePaginator`; `findVisible(int $id): Workshop` | Danh sách và showroom hộ công khai (`Public\WorkshopController`: `workshops.index` `/ho-san-xuat`, `workshops.show` `/ho-san-xuat/{workshop:slug}`). Chỉ lấy hộ đã duyệt (`approved_at` khác null) và user `active` (D12); `->with('images')` lấy 1 ảnh đầu theo `sort_order`. `paginate()` sắp theo `name`, `id`, `->paginate(24)`; `findVisible()` hộ không hiển thị → 404 | S1-4 |
 | `App\Repositories\StatsRepository` | `incrementView()` | PDO: `UPDATE products SET view_count = view_count + 1 WHERE id = ?` (GT 7.3.4); tham số chưa chốt | S2-6 |
 | | 4 truy vấn thống kê, **tên hàm chưa chốt** | `$pdo = DB::connection()->getPdo()`, `prepare` + `execute([...])` + `fetch(PDO::FETCH_ASSOC)`; số hộ theo trạng thái, yêu cầu theo trạng thái, sản phẩm theo danh mục, đăng nhập sai 24h. Không dùng Eloquent trong lớp này | S3-3 |
 | `App\Exceptions\InvalidQuoteTransition` extends `RuntimeException` | `const CODE = 'QUOTE_LOCKED'`; `render(Request $request): JsonResponse\|RedirectResponse`. Thông điệp do `transition()` tạo: `Không thể chuyển yêu cầu {code} từ "{from}" sang "{to}".` | Laravel tự gọi `render()` của lớp ngoại lệ, không khai báo trong `bootstrap/app.php`. `expectsJson()` → **409** JSON `{"message": ..., "code": "QUOTE_LOCKED"}`; còn lại → `back()->withInput()->withErrors(['quote' => ...])` (D13) | S2-1 |
@@ -124,6 +143,12 @@ public const TRANSITIONS = [
     'in_production' => ['delivered'],
 ];
 ```
+
+### Query scope dùng chung (Model)
+
+| Lớp | Chữ ký / nội dung | Ghi chú | Task |
+| --- | --- | --- | --- |
+| `App\Models\Workshop` | `scopeActive(Builder $query): Builder`, gọi `Workshop::active()` hoặc `->active()` trong `whereHas('workshop', ...)` | **Hộ active** (D12): `approved_at` khác null **và** user chủ hộ có `status = active` (`whereHas('user', ...)`). Mọi chỗ cần "hộ active" phải dùng scope này, không viết lại điều kiện. Đang dùng ở `WorkshopDirectoryService`, `WorkshopMapService`, `QuoteRequestService::activeWorkshops()` (mời hộ B03/B04) và `ProductCatalogService` (sản phẩm công khai + bộ lọc hộ, N3) | S2-1 |
 
 ## 4. Middleware
 

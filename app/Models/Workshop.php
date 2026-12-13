@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -46,6 +47,13 @@ class Workshop extends Model
             'approved_at' => 'datetime',
             'is_featured' => 'boolean',
         ];
+    }
+
+    // D12: hộ active = đã duyệt + user chủ hộ đang active (dùng: Workshop::active())
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->whereNotNull('approved_at')
+            ->whereHas('user', fn (Builder $q) => $q->where('status', User::STATUS_ACTIVE));
     }
 
     public function user(): BelongsTo

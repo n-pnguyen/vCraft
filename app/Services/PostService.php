@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Post;
-use App\Models\User;
 use App\Models\Workshop;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
@@ -50,10 +49,7 @@ class PostService
         return Post::query()
             ->whereKey($post->id)
             ->whereNotNull('published_at')
-            ->whereHas('workshop', fn (Builder $query) => $query
-                ->whereNotNull('approved_at')
-                ->whereHas('user', fn (Builder $userQuery) => $userQuery
-                    ->where('status', User::STATUS_ACTIVE)))
+            ->whereHas('workshop', fn (Builder $query) => $query->active())
             ->with(['workshop', 'images'])
             ->firstOrFail();
     }

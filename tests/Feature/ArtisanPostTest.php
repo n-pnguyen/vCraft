@@ -59,6 +59,10 @@ class ArtisanPostTest extends TestCase
         $this->get(route('posts.show', $draft))->assertNotFound();
 
         $published = $workshop->posts()->create($this->postData('Bài công khai', now()));
+        $workshop->update(['approved_at' => null]);
+        $this->get(route('posts.show', $published))->assertNotFound();
+
+        $workshop->update(['approved_at' => now()]);
         $user->update(['status' => User::STATUS_LOCKED]);
 
         $this->get(route('posts.show', $published))->assertNotFound();

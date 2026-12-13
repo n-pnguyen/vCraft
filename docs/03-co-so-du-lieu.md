@@ -169,7 +169,7 @@ Dữ liệu: Bát đĩa, Ấm chén, Bình lọ, Đồ thờ cúng, Gốm trang 
 | target_workshop_id | FK workshops | bắt buộc khi `direct` |
 | category_id | FK categories | dùng để lọc hộ phù hợp |
 | title | VARCHAR(200) | "5.000 cốc in logo Trường ĐH Công nghệ" |
-| description | TEXT | yêu cầu kỹ thuật, ảnh mẫu |
+| description | TEXT | yêu cầu kỹ thuật (văn bản, có thể kèm link ảnh mẫu – D23) |
 | quantity | INT | ≥ 1 |
 | unit | VARCHAR(20) | |
 | budget_per_unit | DECIMAL(12,0) | null |
@@ -236,8 +236,8 @@ Hiển thị dòng thời gian trạng thái cho người mua.
 
 | Cột | Kiểu | Ràng buộc / ghi chú |
 | --- | --- | --- |
-| user_id | FK users | null |
-| action | VARCHAR(50) | `login_success`, `login_failed`, `logout`, `artisan_approved`, `artisan_rejected`, `user_locked`, `user_unlocked`, `bid_submitted`, `bid_accepted`, `quote_status_changed`, `forbidden_access` |
+| user_id | FK users | null; người gửi request (D24). Việc do hệ thống chịu trách nhiệm vẫn ghi người gửi request, kèm `meta.by = "system"` |
+| action | VARCHAR(50) | `login_success`, `login_failed`, `logout`, `artisan_approved`, `artisan_rejected`, `user_locked`, `user_unlocked`, `bid_submitted`, `bid_withdrawn`, `bid_accepted`, `quote_status_changed`, `forbidden_access` |
 | subject_type, subject_id | VARCHAR(255), BIGINT (`nullableMorphs`) | null |
 | ip | VARCHAR(45) | |
 | user_agent | VARCHAR(255) | |

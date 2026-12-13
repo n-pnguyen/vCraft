@@ -1,0 +1,28 @@
+/* GT 3.10, 3.11: bố cục và dòng thời gian ưu tiên điện thoại. */
+.trace { max-width: 1080px; padding-block: var(--space-4) var(--space-6); }
+.trace__hero { display: grid; gap: var(--space-4); }
+.trace__cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); }
+.trace__placeholder { display: grid; place-items: center; background: var(--color-bg); color: var(--color-muted); }
+.trace__eyebrow { color: var(--color-accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+.trace h1 { margin: var(--space-2) 0; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; }
+.trace h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: var(--space-2) 0 var(--space-4); }
+.trace__code, .trace__story { color: var(--color-muted); }
+.trace__story { white-space: pre-line; }
+.trace a { color: var(--color-primary); }
+.trace__share { min-height: 44px; padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-sm); color: var(--color-surface); background: var(--color-primary); cursor: pointer; }
+.trace__section { padding-block: var(--space-5); border-bottom: 1px solid var(--color-line); }
+.trace-timeline { list-style: none; padding: 0 0 0 var(--space-4); margin: 0 0 0 var(--space-2); border-left: 2px solid var(--color-line); }
+.trace-timeline__item { position: relative; padding: 0 0 var(--space-5) var(--space-3); }
+.trace-timeline__item::before { content: ''; position: absolute; left: calc(-1 * var(--space-4) - 6px); top: .4rem; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+.trace-timeline__item time { color: var(--color-muted); }
+.trace-timeline__item h3 { margin: var(--space-2) 0; }
+.trace-gallery { display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; }
+.trace-gallery__image { flex: 0 0 min(75%, 280px); width: min(75%, 280px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); scroll-snap-align: start; }
+.trace-grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.trace-card { min-width: 0; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); overflow-wrap: anywhere; }
+.trace-card__image { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); }
+.trace-pagination { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.trace-timeline__item.is-visible { animation: trace-appear .45s ease both; }
+@keyframes trace-appear { from { opacity: .4; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 900px) { .trace__hero { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-5); } }
+@media (prefers-reduced-motion: reduce) { .trace-timeline__item.is-visible { animation: none; } }
