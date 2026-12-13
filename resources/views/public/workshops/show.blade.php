@@ -11,7 +11,7 @@
     <article class="container workshop-showroom">
         <a class="workshop-showroom__back" href="{{ route('workshops.index') }}">← Tất cả hộ sản xuất</a>
         <div class="workshop-showroom__hero">
-            <x-image :image="$workshop->images->first()" size="large" sizes="(max-width: 900px) 100vw, 50vw" :alt="'Ảnh xưởng '.$workshop->name" />
+            <x-image :image="$workshop->images->first()" size="medium" sizes="100vw" :alt="'Ảnh xưởng '.$workshop->name" />
             <div class="workshop-showroom__heading">
                 <span class="workshop-card__status {{ $workshop->is_open_for_visit ? 'workshop-card__status--open' : '' }}">{{ $workshop->is_open_for_visit ? 'Đang mở cửa' : 'Đang đóng cửa' }}</span>
                 <h1>{{ $workshop->name }}</h1>
@@ -28,10 +28,13 @@
             <a href="#bai-viet">Bài viết</a>
             <a href="#lo">Lô sản xuất</a>
             @if ($workshop->certificates->isNotEmpty())<a href="#chung-nhan">Chứng nhận</a>@endif
-            <a href="#visit-title">Ghé thăm</a>
+            <a href="#visit-title">Trải nghiệm</a><a href="#duong-di">Đường đi</a>
         </nav>
         <div id="cau-chuyen" class="workshop-showroom__content">
-            <section aria-labelledby="story-title"><h2 id="story-title">Câu chuyện xưởng</h2><p class="workshop-showroom__story">{{ $workshop->family_history }}</p></section>
+            <section aria-labelledby="story-title"><h2 id="story-title">Câu chuyện xưởng</h2>@if ($workshop->images->get(1))
+                <x-image class="story-photo" :image="$workshop->images->get(1)" size="medium" :alt="$workshop->name" />
+            @endif
+            <p class="workshop-showroom__story">{{ $workshop->family_history }}</p></section>
             <section aria-labelledby="visit-title"><h2 id="visit-title">Ghé thăm xưởng</h2><dl><dt>Địa chỉ</dt><dd>{{ $workshop->address }}</dd><dt>Giờ mở cửa</dt><dd>{{ $workshop->opening_hours ?: 'Chưa cập nhật' }}</dd>@if ($workshop->experience_info)<dt>Trải nghiệm</dt><dd>{{ $workshop->experience_info }}</dd>@endif</dl></section>
         </div>
 
@@ -45,6 +48,14 @@
                     @endforeach
                 </div>
             </section>
+        @endif
+        <dialog class="gallery-dialog"><form method="dialog">@csrf<button class="btn">Đóng</button></form><img alt="" loading="lazy"></dialog>
+        @if ($workshop->video_url && preg_match('~^https://(?:www\.)?(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})(?:[?&#]|$)~', $workshop->video_url, $match))
+            <iframe class="workshop-film" loading="lazy" title="Video tại {{ $workshop->name }}" src="https://www.youtube-nocookie.com/embed/{{ $match[1] }}" allowfullscreen></iframe>
+        @endif
+        @if (is_file(public_path('audio/'.$workshop->slug.'.mp3')))
+            <p>Lời kể nghệ nhân</p>
+            <audio controls preload="none" src="{{ asset('audio/'.$workshop->slug.'.mp3') }}"></audio>
         @endif
         <section id="san-pham">
             <h2>Sản phẩm của xưởng</h2>
@@ -89,8 +100,21 @@
             <section id="chung-nhan"><h2>Chứng nhận</h2>
                 @foreach ($workshop->certificates as $certificate)
                     <p><a href="{{ Storage::disk('public')->url($certificate->file_path) }}">{{ $certificate->title }}</a> · {{ $certificate->issuer }}</p>
+                    @if (Str::endsWith(strtolower($certificate->file_path), '.pdf'))
+                        <object type="application/pdf" data="{{ Storage::disk('public')->url($certificate->file_path) }}" aria-label="{{ $certificate->title }}" width="100%" height="480">Mở liên kết phía trên để xem PDF.</object>
+                    @endif
                 @endforeach
             </section>
         @endif
+        <section id="duong-di">
+            <h2>Đường đi</h2><p>{{ $workshop->address }}</p>
+            @if ($workshop->latitude !== null && $workshop->longitude !== null)
+                <div id="workshop-map" data-position="{{ $workshop->latitude }},{{ $workshop->longitude }}"></div>
+                <a class="btn" id="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $workshop->latitude }},{{ $workshop->longitude }}">Chỉ đường</a>
+            @endif
+        </section>
     </article>
 @endsection
+@push('scripts')
+    @vite('resources/js/pages/showroom.js')
+@endpush
