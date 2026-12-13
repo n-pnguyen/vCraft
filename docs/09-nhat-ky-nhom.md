@@ -414,3 +414,34 @@
   - TV1: review + merge #58 (sau khi TV2 thêm đổi mật khẩu) rồi #51; bật branch protection; `feature/S2-4-C05-tin-tuc-giam-sat`.
   - TV2: đổi mật khẩu + sửa nhãn trên #58; xóa nhánh `feature/S3-2-cai-dat-tai-khoan`; `feature/S2-6-B01-chi-tiet-san-pham` (N3).
   - TV3: đóng #55, xóa nhánh; cập nhật #50 (merge main, `Workshop::active()`); review #51; `feature/S2-9-C04-an-san-pham-lo` (phối hợp TV1).
+
+### 13/12/2026 – Sprint 2
+- Đã làm (merge vào main qua PR):
+  - #58 `feature/S1-4-B06-header-account-menu` (TV2, merge 9ee49d1 tối 12/12): N4 + menu tài khoản N5, `account.edit`/`account.update`, docs/02, 05, 06.
+  - #51 `feature/S2-7-B07-landing-truy-xuat` (TV2, merge 6917850): `trace.lot`, `trace.material`. **S2-7 phần truy xuất xong.**
+  - #50 `feature/S2-9-A04-bai-viet-cong-khai-lo` (TV3, merge bfb0dbe): bài kể chuyện A04, `PostService` đã dùng `Workshop::active()`.
+  - #61 `feature/S2-9-C04-an-san-pham-lo` (TV3, merge 04fe065): Admin ẩn/hiện sản phẩm, lô (C04), `admin.moderation.*`, action `content_hidden`/`content_unhidden`, D27. **S2-9 xong.**
+  - #55, #52 đã đóng, nhánh đã xóa.
+  - Chạy thử trên MariaDB 10.11 (main 04fe065): `migrate:fresh --seed` không lỗi (15 user, 10/11 hộ đã duyệt, 7 mở cửa, 24 lô / 4 công khai, 0 mã lô trùng, 50 sản phẩm, 50 ảnh; 0 bài viết, 0 tin tức, 0 câu hỏi linh thú); `route:list` 94 route (chỉ `up` không tên), khớp docs/05; `npm run build` đạt; `php artisan test` 154/154.
+- Đang làm (nhánh/PR mở; gộp thử từng nhánh với main: build đạt, test đều đạt):
+  - TV1: #59 `feature/S2-4-C02-tin-tuc` (Admin tin tức, 164 test đạt), #60 `feature/S2-4-C05-giam-sat-bao-gia` (chứa #59; **xung đột docs/03, docs/05 với main** sau #61; 170 test đạt trên nhánh). Chưa review.
+  - TV2: `fix/N5-password-change` (đổi mật khẩu `account.password.update` + nhãn "Yêu cầu báo giá của tôi", 156 đạt, **chưa PR**); `feature/S2-5-G05-showroom` (155 đạt, chưa PR); `feature/S2-6-B01-chi-tiet-san-pham` (`products.show`, `/tim-kiem`, `ajax.suggest`, `StatsRepository::incrementView`, 158 đạt, chưa PR); `feature/S2-4-C02-tin-tuc-cong-khai` (`news.index/show`, 155 đạt, chưa PR); #62 `feature/S3-2-T06-giao-dien-cong-khai` (giao diện mới, cài đặt tài khoản, hiệu ứng; 154 đạt; chưa review).
+  - Gộp nối tiếp: S2-6 xung đột docs/02 với #59; S2-5 xung đột docs/06; #62 xung đột `account/edit.blade.php` (với nhánh N5) và `public/home.blade.php` (với tin tức công khai).
+- Trễ so với lịch (Sprint 2 kết thúc hôm nay): S2-4 (TV1) chưa merge; S2-5, S2-6 phần chi tiết/tìm kiếm, tin tức công khai (TV2) mới có nhánh, chưa PR. Chưa có nhánh: `/ban-do` (B02), `admin.categories.*` (B01), API `/api/v1` còn lại (B10, B11), `admin.quiz.*`.
+- Vi phạm quy trình Git: #50, #61 tác giả tự merge, 0 review; main chưa bật branch protection; `fix/N5-password-change` sai quy ước tên (thiếu mã task) và chưa PR; `feature/S2-4-C02-tin-tuc-cong-khai` mang mã S2-4 nhưng theo D18 thuộc S2-7 của TV2; #62 không có mô tả.
+- Ghi chú trưởng nhóm:
+  - N1, N2: đã xong từ trước.
+  - N3: Đang làm – danh sách xong (#44); `products.show` trên `feature/S2-6-B01-chi-tiet-san-pham`, tab sản phẩm showroom trên `feature/S2-5-G05-showroom` – đều đủ 4 điều kiện, chờ PR.
+  - N4: **Đã xong** ở #58 (merge 9ee49d1).
+  - N5: Đang làm – menu đã lên main (9ee49d1); đổi mật khẩu + nhãn "của tôi" trên `fix/N5-password-change` (2822ac0), chưa PR.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 4 · Thấp 19):
+  - [TB] main thiếu đổi mật khẩu và nhãn "Yêu cầu báo giá của tôi" (N5) – TV2, đã có bản sửa trên `fix/N5-password-change`.
+  - [TB] docs/02 mục 3 thiếu `ModerationService` (main, TV3), `SearchService` (S2-6) và `PublicNewsService` (tin tức công khai) – TV3, TV2.
+  - [TB] #62 đổi nhiều giao diện (chủ đề sáng/tối, cỡ chữ, hiệu ứng lưu `localStorage`, nền canvas, `x-auth-shell`, trang cài đặt nhiều mục) nhưng không sửa docs/06; chồng phạm vi với nhánh N5 và B08 – TV2.
+  - [TB] #60 xung đột docs/03, docs/05 với main; menu "Kiểm duyệt" trong `layouts/admin` (D27) chưa có ở #59/#60 – TV1.
+  - [Thấp] 17 mục giữ từ trước + 2 mới: dòng D27 cách bảng quyết định một dòng trống nên không nằm trong bảng (D26 chỉ có trên #59/#60); docs/03 ghi `FULLTEXT(name, description)` cho tìm kiếm nhưng `SearchService` dùng `LIKE` trên `name`.
+- Quyết định/thay đổi thiết kế phát hiện được: D27 (C04 Admin do TV3 làm, thêm `admin.moderation.index`); `PUT /tai-khoan/mat-khau` `account.password.update` (nhánh N5); B08 thêm tham số `loai`, gợi ý xen kẽ tối đa 8 (S2-6); cookie `vc_recent` 6 sản phẩm, 30 ngày (S2-6); #62 lưu tùy chọn giao diện ở `localStorage` khóa `vcraft.preferences.v1`.
+- Việc ngày mai (14/12, ngày 1 Sprint 3):
+  - TV1: merge main vào #60 (giữ cả dòng C04 và C05), thêm menu "Kiểm duyệt"; merge #59 rồi #60; review + merge PR của TV2 theo thứ tự N5 → S2-6 → S2-5 → tin tức công khai; bật branch protection; sau đó `feature/S3-3-C06-thong-ke-nhat-ky`.
+  - TV2: mở PR cho 4 nhánh còn lại (nhánh N5 đổi tên thành `fix/S1-4-B06-doi-mat-khau`); thêm `SearchService`, `PublicNewsService` vào docs/02; cập nhật #62 (merge main, docs/06); `feature/S3-1-B11-linh-thu-react`.
+  - TV3: `docs/S2-9-C04-dong-bo-tai-lieu` (thêm `ModerationService` vào docs/02, đưa D27 vào bảng); review S2-5, S2-6; `feature/S3-5-seed-noi-dung-that` (ưu tiên 30 câu hỏi linh thú cho S3-1).
