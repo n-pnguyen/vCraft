@@ -12,8 +12,7 @@
 @endpush
 
 @section('content')
-    <section class="auth auth--wide container">
-        <div class="auth__card">
+    <x-auth-shell>
             <h1 class="auth__title">Đăng ký hộ sản xuất</h1>
             <p class="auth__lead">Sau khi gửi đơn, Ban quản lý làng nghề sẽ xem giấy xác nhận hội viên và duyệt tài khoản. Bạn chỉ đăng nhập được sau khi được duyệt.</p>
 
@@ -158,6 +157,5 @@
             </form>
 
             <p class="auth__links">Đã có tài khoản? <a href="{{ route('login') }}">Đăng nhập</a></p>
-        </div>
-    </section>
+    </x-auth-shell>
 @endsection
