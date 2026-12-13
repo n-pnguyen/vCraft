@@ -169,6 +169,7 @@ Controller nằm trong `App\Http\Controllers\Admin\` (docs/02 mục 2). Duyệt 
 | GET `/quan-tri/bao-gia` | admin.quotes.index | QuoteMonitorController@index | C05 |
 | POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | QuoteMonitorController@invite | C05 |
 | PATCH `/quan-tri/bao-gia/{quote}/huy` | admin.quotes.cancel | QuoteMonitorController@cancel | C05 |
+| GET `/quan-tri/kiem-duyet` | admin.moderation.index | ModerationController@index | C04 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/an` | admin.moderation.hide (`type` = `san-pham` \| `lo`) | ModerationController@hide | C04 |
 | PATCH `/quan-tri/kiem-duyet/{type}/{id}/hien` | admin.moderation.unhide | ModerationController@unhide | C04 |
 | GET `/quan-tri/nhat-ky` | admin.logs.index | ActivityLogController@index | C06 |

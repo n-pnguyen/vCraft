@@ -95,6 +95,7 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 
 | Lớp | Chữ ký / nội dung | Ghi chú | Task |
 | --- | --- | --- | --- |
+| `App\Services\ModerationService` | `change(string $type, int $id, bool $hidden): void` | Ẩn/hiện sản phẩm (`san-pham`) hoặc lô (`lo`) trong giao tác, khóa bản ghi; ghi `content_hidden`/`content_unhidden` khi trạng thái thay đổi (C04, D27); loại hoặc ID không hợp lệ trả 404 | S2-9 |
 | `App\Services\LotTraceService` | `findPublic(int $id): ProductionLot`; `products(ProductionLot $lot): LengthAwarePaginator` | Lô phải công khai, không bị ẩn và thuộc hộ active; sản phẩm công khai phân trang 24 | S2-7 |
 | `App\Services\MaterialTraceService` | `findVisible(int $id): MaterialBatch`; `lots(MaterialBatch $material): LengthAwarePaginator` | Nguyên liệu thuộc hộ active; chỉ liệt kê lô sản xuất công khai, không bị ẩn; phân trang 24 | S2-7 |
 | `App\Services\AccountService` | `update(User $user, array $data): void` | Cập nhật tên và số điện thoại của người đang đăng nhập qua `UpdateAccountRequest` | N5 |
