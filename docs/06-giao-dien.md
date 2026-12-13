@@ -72,7 +72,8 @@ Theo D19, `vite.config.js` tự lấy mọi tệp trong `resources/css/pages/`, 
 ```markdown
 Công khai: Trang chủ (bản đồ) ─ Bản đồ ─ Hộ sản xuất ─ Showroom hộ ─ Sản phẩm ─ Danh mục
            ─ Chi tiết sản phẩm ─ Truy xuất lô ─ Nguyên liệu ─ Tin tức ─ Câu chuyện
-           ─ Tìm kiếm ─ Khám phá (linh thú) ─ Đăng nhập ─ Đăng ký ─ Đăng ký hộ
+           ─ Tìm kiếm ─ Khám phá (linh thú) ─ Đăng nhập / Đăng ký ─ Đăng ký hộ
+Tài khoản (N5): Thông tin tài khoản ─ Đổi mật khẩu ─ Khu theo vai trò ─ Đăng xuất
 Nghệ nhân (/xuong): Tổng quan ─ Hồ sơ ─ Ảnh xưởng ─ Chứng nhận ─ Sản phẩm ─ Lô sản xuất
            (+ mốc, in QR) ─ Nguyên liệu ─ Bài viết ─ Báo giá ─ Đơn đang làm
 Người mua (/tai-khoan): Yêu cầu của tôi ─ Tạo yêu cầu ─ Chi tiết + so sánh chào giá
