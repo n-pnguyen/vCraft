@@ -29,6 +29,17 @@ class ArtisanProductTest extends TestCase
         $this->assertSame(250000, $product->price);
     }
 
+    public function test_artisan_cannot_clear_admin_hidden_flag(): void
+    {
+        [$user, $workshop, $category, $lot] = $this->artisanContext('mot');
+        $product = $this->product($workshop, $category, $lot);
+        $product->update(['hidden_by_admin' => true]);
+        $this->actingAs($user)->put(route('artisan.products.update', $product),
+            $this->validData($category, $lot) + ['hidden_by_admin' => false])
+            ->assertRedirect(route('artisan.products.edit', $product));
+        $this->assertTrue($product->fresh()->hidden_by_admin);
+    }
+
     public function test_product_requires_a_production_lot(): void
     {
         [$user, , $category, $lot] = $this->artisanContext('mot');
