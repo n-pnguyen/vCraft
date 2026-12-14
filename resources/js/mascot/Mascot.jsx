@@ -1,14 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import MascotAvatar from './MascotAvatar';
 
+import { unlockAudio, startMusic, playFeedback } from './audio';
+
+const duration = 30000;
+function newRound(ids) {
+    return { ids, index: 0, score: 0, expired: 0, round: crypto.randomUUID?.() ?? String(Date.now()), deadline: Date.now() + duration };
+}
+function readRanks() {
+    try {
+        const rows = JSON.parse(localStorage.getItem('vcraft.quiz.ranks') || '[]');
+        return Array.isArray(rows) ? rows.filter(row => row && Number.isInteger(row.score) && row.total > 0) : [];
+    } catch { return []; }
+}
+function recordRound(state, total) {
+    const rows = readRanks().filter(row => row.round !== state.round);
+    rows.push({ round: state.round, score: state.score, total, date: Date.now() });
+    rows.sort((a,b) => b.score / b.total - a.score / a.total || a.date - b.date);
+    try { localStorage.setItem('vcraft.quiz.ranks', JSON.stringify(rows.slice(0, 10))); } catch { /* Duyệt riêng tư. */ }
+    return rows.slice(0, 10);
+}
 function progress(questions) {
     const ids = questions.map(q => q.id).join('.');
-    const fresh = { ids, index: 0, score: 0 };
+    const fresh = newRound(ids);
     try {
         const raw = document.cookie.split('; ').find(row => row.startsWith('vc_mascot='));
         const saved = JSON.parse(decodeURIComponent(raw?.slice(10)));
         if (saved.ids === ids && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= questions.length &&
-            Number.isInteger(saved.score) && saved.score >= 0 && saved.score <= saved.index) return saved;
+            Number.isInteger(saved.score) && saved.score >= 0 && saved.score <= saved.index) return { ...fresh, ...saved };
     } catch { /* Lượt chơi mới khi cookie hết hạn hoặc sai định dạng. */ }
     return fresh;
 }
@@ -26,8 +45,10 @@ function ScoreBar({ score, total }) {
 function QuestionCard({ question, onAnswer, result, busy }) {
     return <><h3>{question.question}</h3><div className="mascot__options">{question.options.map((option, index) =>
         <button type="button" key={index} disabled={busy || !!result} onClick={() => onAnswer(index)}
-            className={result?.correct_index === index ? 'mascot__option--correct' : ''}>
+            className={result?.correct_index === index ? 'mascot__option--correct' : result?.selected === index ? 'mascot__option--wrong' : ''}>
             <b>{'ABCD'[index]}</b> {option}
+            {result?.correct_index === index && <small>✓ Đáp án đúng</small>}
+            {!result?.correct && result?.selected === index && <small>✕ Bạn đã chọn</small>}
         </button>)}</div></>;
 }
 
@@ -42,6 +63,11 @@ export default function Mascot({ config }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [retry, setRetry] = useState(0);
+    const [seconds, setSeconds] = useState(30);
+    const [music, setMusic] = useState(false);
+    const [sound, setSound] = useState(true);
+    const [ranks, setRanks] = useState(readRanks);
+    const [rankingOpen, setRankingOpen] = useState(false);
     const lock = useRef(false);
     const trigger = useRef(null);
     const closeButton = useRef(null);
@@ -53,7 +79,8 @@ export default function Mascot({ config }) {
             .then(async response => {
                 if (!response.ok) throw new Error();
                 const { data } = await response.json();
-                if (!abort.signal.aborted) { setState(progress(data)); setQuestions(data); }
+                if (!abort.signal.aborted) { const restored = progress(data);
+                    save(restored); setState(restored); setResult(restored.feedback ?? null); setQuestions(data); }
             }).catch(e => { if (e.name !== 'AbortError') setError('Chưa tải được câu hỏi.'); });
         return () => abort.abort();
     }, [open, started, questions, retry, config.list]);
@@ -61,8 +88,22 @@ export default function Mascot({ config }) {
     function close() { setOpen(false); trigger.current?.focus(); }
     useEffect(() => { if (open && !full) closeButton.current?.focus(); }, [open, full]);
     const question = questions?.[state?.index];
+    useEffect(() => {
+        if (music && open && question && !result) return startMusic();
+    }, [music, open, question, result]);
+    useEffect(() => {
+        if (!question || result) return;
+        const update = () => setSeconds(Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000)));
+        update();
+        const timer = setInterval(update, 200);
+        return () => clearInterval(timer);
+    }, [question, state?.deadline, result]);
+    useEffect(() => {
+        if (question && !result && !busy && !error && seconds === 0 && Date.now() >= state.deadline) answer(null);
+    }, [question, result, busy, error, seconds]);
     async function answer(index) {
         if (lock.current || result || !question) return;
+        if (Date.now() >= state.deadline) index = null;
         lock.current = true;
         setBusy(true); setError('');
         try {
@@ -74,34 +115,51 @@ export default function Mascot({ config }) {
             });
             if (!response.ok) throw new Error();
             const feedback = await response.json();
+            feedback.selected = index;
             setResult(feedback);
-            save({ ...state, index: state.index + 1, score: state.score + Number(feedback.correct) });
+            save({ ...state, feedback });
+            if (sound && open) playFeedback(feedback.correct);
         } catch { setError('Chưa kiểm tra được đáp án. Bạn hãy chọn lại.'); }
         finally { lock.current = false; setBusy(false); }
     }
     function advance(restart = false) {
-        const next = { ...state, index: restart ? 0 : state.index + 1, score: restart ? 0 : state.score + Number(result.correct) };
+        const next = restart ? newRound(state.ids) : {
+            ...state, index: state.index + 1, score: state.score + Number(result.correct),
+            expired: state.expired + Number(result.selected === null), feedback: null, deadline: Date.now() + duration
+        };
+        if (next.index === questions.length) { setRanks(recordRound(next, questions.length)); setRankingOpen(true); }
+        setSeconds(30);
         setState(next); save(next); setHint(0); setResult(null); setError('');
     }
     const Title = full ? 'h1' : 'h2';
     const mood = result ? (result.correct ? 'correct' : 'encourage') : (hint ? 'hint' : 'hello');
     return <div className={'mascot ' + (full ? 'mascot--full' : 'mascot--widget')}>
         {!full && <button ref={trigger} className="mascot__trigger" aria-label="Khám phá cùng Bé Bình Gốm"
-            aria-controls="mascot-panel" aria-expanded={open} onClick={() => setOpen(!open)}><MascotAvatar/></button>}
+            aria-controls="mascot-panel" aria-expanded={open} onClick={() => { unlockAudio(); setOpen(!open); }}><MascotAvatar/></button>}
         {open && <section id="mascot-panel" aria-labelledby="mascot-title" onKeyDown={e => { if (!full && e.key === 'Escape') close(); }}>
             <header><div><small>LÀNG GỐM BÁT TRÀNG</small><Title id="mascot-title">Bé Bình Gốm</Title></div>
                 {!full && <button type="button" aria-label="Đóng" ref={closeButton} onClick={close}>×</button>}</header>
+            <div className="mascot__tools">
+                <button aria-pressed={music} onClick={() => { unlockAudio(); setMusic(!music); }}>Nhạc nền {music ? 'bật' : 'tắt'}</button>
+                <button aria-pressed={sound} onClick={() => { unlockAudio(); setSound(!sound); }}>Âm báo {sound ? 'bật' : 'tắt'}</button>
+                <button aria-expanded={rankingOpen} onClick={() => setRankingOpen(!rankingOpen)}>Xếp hạng</button>
+            </div>
+            {rankingOpen && <section className="mascot__ranks"><h3>Top 10 trên trình duyệt này</h3>
+                {ranks.length ? <ol>{ranks.map(row => <li key={row.round}>{new Date(row.date).toLocaleString('vi-VN')} · <b>{row.score}/{row.total} điểm</b></li>)}</ol> : <p>Hoàn thành lượt chơi để ghi điểm đầu tiên.</p>}
+            </section>}
             <div className="mascot__play"><MascotAvatar key={mood + '-' + hint} mood={mood}/>
                 {error && <p role="alert">{error}</p>}
-                {!started ? <><p>Cùng Bé Bình Gốm khám phá làng nghề qua 10 câu đố. Mỗi câu có bốn gợi ý.</p><button onClick={() => setStarted(true)}>Bắt đầu khám phá</button></>
+                {!started ? <><p>Cùng Bé Bình Gốm khám phá làng nghề qua 10 câu đố. Mỗi câu có 30 giây và bốn gợi ý.</p><button onClick={() => { unlockAudio(); setStarted(true); }}>Bắt đầu khám phá</button></>
                 : !questions ? error ? <button onClick={() => setRetry(retry + 1)}>Thử lại</button> : <p role="status">Đang tải câu hỏi…</p>
                 : !questions.length ? <><p>Chưa có câu hỏi để chơi.</p><button onClick={() => setQuestions(null)}>Tải lại</button></>
-                : !question ? <><h3>Hoàn thành lượt chơi!</h3><ScoreBar score={state.score} total={questions.length}/><button onClick={() => advance(true)}>Chơi lại</button></>
+                : !question ? <><h3>Hoàn thành lượt chơi!</h3><p>{state.score} đúng · {state.index - state.score - state.expired} sai · {state.expired} hết giờ</p><ScoreBar score={state.score} total={questions.length}/><button onClick={() => advance(true)}>Chơi lại</button></>
                 : <><div className="mascot__score">Câu {state.index + 1}/{questions.length} <ScoreBar score={state.score + Number(!!result?.correct)} total={questions.length}/></div>
-                    <QuestionCard question={question} onAnswer={answer} result={result} busy={busy}/>
+                    {!result && <div className={'mascot__timer' + (seconds <= 5 ? ' mascot__timer--urgent' : '')}><span>{seconds} giây</span><progress max="30" value={seconds}/></div>}
+                    <QuestionCard question={question} onAnswer={answer} result={result} busy={busy || seconds === 0}/>
+                    {error && !result && seconds === 0 && <button onClick={() => answer(null)}>Tải lời giải</button>}
                     {hint > 0 && <HintBubble text={question.hints[hint-1]} level={hint} total={question.hints.length}/>}
                     {!result && hint < question.hints.length && <button disabled={busy} onClick={() => setHint(hint + 1)}>Xin gợi ý</button>}
-                    {result && <div role="status"><strong>{result.correct ? 'Chính xác!' : 'Đáp án đúng: ' + question.options[result.correct_index]}</strong>
+                    {result && <div role="status"><strong>{result.selected === null ? 'Hết giờ!' : result.correct ? 'Chính xác!' : 'Chưa chính xác.'}</strong>
                         <p>{result.explanation}</p>{/^https?:\/\//i.test(result.source_url) && <a href={result.source_url} target="_blank" rel="noreferrer">Xem nguồn</a>}
                         <button onClick={() => advance()}>{state.index + 1 === questions.length ? 'Xem kết quả' : 'Câu tiếp theo'}</button></div>}
                 </>}
