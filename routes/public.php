@@ -3,6 +3,7 @@
 // Trang công khai, không cần đăng nhập (HD 9.1, B06)
 
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\MapController;
 use App\Http\Controllers\Public\PostController;
 use App\Http\Controllers\Public\WorkshopController;
 use App\Http\Controllers\Public\ProductController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Public\MaterialController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/ban-do', [MapController::class, 'index'])->name('map');
 
 Route::get('/ho-san-xuat', [WorkshopController::class, 'index'])->name('workshops.index');
 Route::get('/ho-san-xuat/{workshop:slug}', [WorkshopController::class, 'show'])->name('workshops.show');
