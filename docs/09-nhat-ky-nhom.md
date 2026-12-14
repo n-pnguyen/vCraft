@@ -444,3 +444,30 @@
   - TV1: merge main vào #60 (giữ cả dòng C04 và C05), thêm menu "Kiểm duyệt"; merge #59 rồi #60; review + merge PR của TV2 theo thứ tự N5 → S2-6 → S2-5 → tin tức công khai; bật branch protection; sau đó `feature/S3-3-C06-thong-ke-nhat-ky`.
   - TV2: mở PR cho 4 nhánh còn lại (nhánh N5 đổi tên thành `fix/S1-4-B06-doi-mat-khau`); thêm `SearchService`, `PublicNewsService` vào docs/02; cập nhật #62 (merge main, docs/06); `feature/S3-1-B11-linh-thu-react`.
   - TV3: `docs/S2-9-C04-dong-bo-tai-lieu` (thêm `ModerationService` vào docs/02, đưa D27 vào bảng); review S2-5, S2-6; `feature/S3-5-seed-noi-dung-that` (ưu tiên 30 câu hỏi linh thú cho S3-1).
+
+### 14/12/2026 – Sprint 3
+- Đã làm (merge vào main qua PR, từ tối 13/12):
+  - TV3: #63 `docs/S2-9-C04-dong-bo-tai-lieu` (`ModerationService` vào docs/02, D27 vào bảng); #64 `feature/S3-5-seed-noi-dung-that` (30 câu hỏi linh thú, B11); #65 `feature/S3-5-seed-bai-ke-chuyen` (4 bài kể chuyện, A04); #66 `feature/S3-5-seed-300-san-pham` (20 sản phẩm thật theo docs/08 + factory đủ 300, merge f1b527d). Nhánh đã xóa.
+  - Chạy thử trên MariaDB 10.11 (main f1b527d): `migrate:fresh --seed` không lỗi (15 user, 10/11 hộ đã duyệt, 24 lô / 4 công khai, 146 mốc, 4 lô nguyên liệu, 300 sản phẩm – 274 hiển thị đủ 4 điều kiện N3, 0 sản phẩm của hộ chưa duyệt, 0 mã lô trùng, 4 bài viết, 30 câu hỏi, 0 tin tức, 0 yêu cầu báo giá); `route:list` 94 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 157/157.
+- Đang làm (nhánh/PR mở):
+  - TV1: #68 `feature/S3-3-C06-thong-ke-nhat-ky` (mở hôm nay; `StatsRepository` 4 truy vấn PDO, dashboard, `/quan-tri/nhat-ky`, `tools/import_workshops.php` MySQLi; 170 test đạt, build đạt; chạy thử `workshops.csv` thêm 5 hộ, `workshops-loi.csv` rollback đúng). #59, #60 (S2-4) vẫn mở, nay **xung đột docs/09 với main**.
+  - TV2: `feature/S3-1-B11-linh-thu-react` (mới hôm nay, `api.v1.quiz.*`, `/kham-pha`, Bé Bình Gốm; 158 test đạt; **chưa PR**); `fix/S1-4-B06-doi-mat-khau` (đã đổi tên theo quy ước), `feature/S2-6-B01-chi-tiet-san-pham`, `feature/S2-5-G05-showroom`, `feature/S2-7-C02-tin-tuc-cong-khai` (đã đổi mã đúng D18) – đều đã merge main tối 13/12 nhưng **vẫn chưa PR**; #62 chưa review (đã thêm docs/06).
+  - TV3: #67 `docs/S3-3-C06-tc30-import-csv` (sửa TC30, thêm TC42; tham chiếu `workshops-loi.csv` chỉ có ở #68).
+- Trễ so với lịch: Sprint 2 còn S2-4 (TV1), S2-5, S2-6 chi tiết/tìm kiếm, tin tức công khai (TV2) chưa lên main. Chưa có nhánh: `/ban-do` (B02), `admin.categories.*` (B01), `admin.quiz.*` (B11), `/api/v1/products` (B10). Còn 3 ngày tới đóng băng 17/12.
+- Vi phạm quy trình Git: #63–#66 tác giả tự merge, 0 review, mô tả trống (#67 cũng trống); main chưa bật branch protection; 4 nhánh TV2 gần 2 ngày chưa PR.
+- Ghi chú trưởng nhóm:
+  - N1, N2, N4: đã xong từ trước.
+  - N3: Đang làm – `products.show` trên `feature/S2-6-B01-chi-tiet-san-pham`, tab sản phẩm showroom trên `feature/S2-5-G05-showroom`; chưa PR.
+  - N5: Đang làm – menu đã lên main (9ee49d1); đổi mật khẩu + nhãn "của tôi" trên `fix/S1-4-B06-doi-mat-khau` (2822ac0); chưa PR.
+- Điểm chưa đồng nhất (Cao 1 · Trung bình 4 · Thấp 22):
+  - [Cao] Seed chỉ có 59 sản phẩm Bình lọ; docs/03 mục 7.6 yêu cầu ≥ 100 và TC27 cần > 72 để bấm "Xem thêm" 3 lần – TV3 (`ProductSeeder`).
+  - [TB] 300 sản phẩm seed không có ảnh (bảng `images` 0 dòng `Product`); docs/03 mục 7.6 ghi "ảnh mẫu dùng chung đã resize sẵn" – TV3.
+  - [TB] docs/03 mục 7.6 có `NewsSeeder` 12 tin và `QuoteSeeder` 4 yêu cầu nhưng chưa có seeder nào (CSDL 0 tin, 0 yêu cầu) – kịch bản demo C05/B05 thiếu dữ liệu; TV3 (tin, sau #59), TV1 (báo giá, qua `QuoteStateMachine`) – cần họp chốt.
+  - [TB] main thiếu chi tiết sản phẩm (N3), đổi mật khẩu (N5), `SearchService`/`PublicNewsService` trong docs/02 – đã có trên nhánh TV2, chờ PR.
+  - [TB] Gộp nối tiếp xung đột: #59/#60 ↔ main (docs/09); S2-6 ↔ #68 (`app/Repositories/StatsRepository.php` cùng tạo mới, docs/02); S2-5 ↔ S2-6 (docs/06); #62 ↔ N5/tin tức (`account/edit.blade.php`, `public/home.blade.php`, docs/06) – TV1, TV2.
+  - [Thấp] 18 mục giữ từ trước (D27 đã sửa ở #63) + 4 mới: docs/03 mục 7.6 ghi `QuizSeeder` (thực tế `QuizQuestionSeeder`), `PostSeeder` 6 bài (docs/08 chỉ có 4), 20 lô/10 lô nguyên liệu (seed 24/4); #67 phụ thuộc #68; D28 (#68) có thể vào main trước D26 (#59); ảnh `be-binh-gom.png` 1,3 MB.
+- Quyết định/thay đổi thiết kế phát hiện được: D28 trên #68 (hộ theo `users.status`, đăng nhập sai 24h tính ở PHP, lọc nhật ký `?hanh-dong=&tu-ngay=&den-ngay=`, `ActivityLog::ACTIONS`, import cho hộ `active` + `approved_at`, CSV lỗi tách `workshops-loi.csv`); S3-1 `GET /api/v1/quiz` giới hạn `limit` 1–30, câu hỏi `is_active = false` trả 404 khi trả lời.
+- Việc ngày mai (15/12):
+  - TV1: review + merge #67 sau #68; merge main vào #59/#60 (giữ D26, D27, D28), merge #59 → #60; review PR TV2 theo thứ tự N5 → S2-6 → S2-5 → tin tức công khai; `feature/S3-3-B01-quan-tri-danh-muc-cau-hoi` (`admin.categories.*`, `admin.quiz.*`); bật branch protection.
+  - TV2: mở PR 4 nhánh Sprint 2 + `feature/S3-1-B11-linh-thu-react`; S2-6 khi gộp sau #68 giữ bản `StatsRepository` của #68; `feature/S3-2-B02-ban-do` (`/ban-do`).
+  - TV3: `fix/S3-5-T09-seed-binh-lo-anh` (≥ 100 Bình lọ, ảnh dùng chung cho sản phẩm); `feature/S3-5-C02-seed-tin-tuc` sau #59; review PR TV2; bắt đầu chạy checklist Mục 14 (docs/07).
