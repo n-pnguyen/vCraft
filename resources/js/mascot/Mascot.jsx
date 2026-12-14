@@ -20,13 +20,43 @@ function recordRound(state, total) {
     try { localStorage.setItem('vcraft.quiz.ranks', JSON.stringify(rows.slice(0, 10))); } catch { /* Duyệt riêng tư. */ }
     return rows.slice(0, 10);
 }
+function readSavedRound() {
+    try {
+        const raw = document.cookie.split('; ').find(row => row.startsWith('vc_mascot='));
+        return raw ? JSON.parse(decodeURIComponent(raw.slice(10))) : null;
+    } catch { return null; }
+}
+
+function GameLobby({ ranks, onStart }) {
+    const saved = readSavedRound();
+    const count = saved?.ids?.split?.('.').length || 10;
+    const resume = Number.isInteger(saved?.index) && saved.index >= 0 && saved.index < count;
+    return <div className="game-lobby">
+        <section className="game-lobby__hero">
+            <div className="game-lobby__copy">
+                <p className="game-lobby__label">Trò chơi làng nghề</p>
+                <h1>Khám phá<br/><em>Bát Tràng</em></h1>
+                <p>Từ đất sét đến lớp men cuối cùng, bạn biết bao nhiêu về nghề gốm?</p>
+                <div className="game-lobby__rules"><span>10 câu hỏi</span><span>30 giây mỗi câu</span></div>
+                <button onClick={onStart}><span aria-hidden="true">▶</span> {resume ? `Tiếp tục câu ${saved.index + 1}/${count}` : 'Bắt đầu chơi'}</button>
+            </div>
+        </section>
+        <aside className="game-lobby__side">
+            <div className="game-lobby__guide"><MascotAvatar/><div><small>Bạn đồng hành</small><h2>Bé Bình Gốm</h2></div></div>
+            <div className="game-lobby__best"><span>Điểm cao nhất</span><strong>{ranks.length ? ranks[0].score + '/' + ranks[0].total : '—'}</strong></div>
+            <h3>Bảng xếp hạng</h3><small>Top 10 trên thiết bị này</small>
+            {ranks.length ? <ol>{ranks.map(row => <li key={row.round}>{new Date(row.date).toLocaleDateString('vi-VN')} <b>{row.score}/{row.total}</b></li>)}</ol>
+                : <p>Hoàn thành lượt chơi đầu tiên để ghi điểm.</p>}
+        </aside>
+    </div>;
+}
+
 function progress(questions) {
     const ids = questions.map(q => q.id).join('.');
     const fresh = newRound(ids);
     try {
-        const raw = document.cookie.split('; ').find(row => row.startsWith('vc_mascot='));
-        const saved = JSON.parse(decodeURIComponent(raw?.slice(10)));
-        if (saved.ids === ids && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= questions.length &&
+        const saved = readSavedRound();
+        if (saved?.ids === ids && Number.isInteger(saved.index) && saved.index >= 0 && saved.index <= questions.length &&
             Number.isInteger(saved.score) && saved.score >= 0 && saved.score <= saved.index) return { ...fresh, ...saved };
     } catch { /* Lượt chơi mới khi cookie hết hạn hoặc sai định dạng. */ }
     return fresh;
@@ -80,6 +110,7 @@ export default function Mascot({ config }) {
                 if (!response.ok) throw new Error();
                 const { data } = await response.json();
                 if (!abort.signal.aborted) { const restored = progress(data);
+                    if (full && restored.index === data.length) Object.assign(restored, newRound(restored.ids), {feedback: null});
                     save(restored); setState(restored); setResult(restored.feedback ?? null); setQuestions(data); }
             }).catch(e => { if (e.name !== 'AbortError') setError('Chưa tải được câu hỏi.'); });
         return () => abort.abort();
@@ -129,15 +160,19 @@ export default function Mascot({ config }) {
         };
         if (next.index === questions.length) { setRanks(recordRound(next, questions.length)); setRankingOpen(true); }
         setSeconds(30);
+        if (restart) setRankingOpen(false);
         setState(next); save(next); setHint(0); setResult(null); setError('');
     }
+    if (full && !started) return <GameLobby ranks={ranks} onStart={() => { unlockAudio(); setStarted(true); }}/>;
+    const rankIndex = ranks.findIndex(row => row.round === state?.round);
     const Title = full ? 'h1' : 'h2';
     const mood = result ? (result.correct ? 'correct' : 'encourage') : (hint ? 'hint' : 'hello');
     return <div className={'mascot ' + (full ? 'mascot--full' : 'mascot--widget')}>
         {!full && <button ref={trigger} className="mascot__trigger" aria-label="Khám phá cùng Bé Bình Gốm"
             aria-controls="mascot-panel" aria-expanded={open} onClick={() => { unlockAudio(); setOpen(!open); }}><MascotAvatar/></button>}
         {open && <section id="mascot-panel" aria-labelledby="mascot-title" onKeyDown={e => { if (!full && e.key === 'Escape') close(); }}>
-            <header><div><small>LÀNG GỐM BÁT TRÀNG</small><Title id="mascot-title">Bé Bình Gốm</Title></div>
+            <header><div><small>LÀNG GỐM BÁT TRÀNG</small><Title id="mascot-title">{full ? "Khám phá Bát Tràng" : "Bé Bình Gốm"}</Title></div>
+                {full && <a href={config.explore}>← Về sảnh</a>}
                 {!full && <button type="button" aria-label="Đóng" ref={closeButton} onClick={close}>×</button>}</header>
             <div className="mascot__tools">
                 <button aria-pressed={music} onClick={() => { unlockAudio(); setMusic(!music); }}>Nhạc nền {music ? 'bật' : 'tắt'}</button>
@@ -147,18 +182,20 @@ export default function Mascot({ config }) {
             {rankingOpen && <section className="mascot__ranks"><h3>Top 10 trên trình duyệt này</h3>
                 {ranks.length ? <ol>{ranks.map(row => <li key={row.round}>{new Date(row.date).toLocaleString('vi-VN')} · <b>{row.score}/{row.total} điểm</b></li>)}</ol> : <p>Hoàn thành lượt chơi để ghi điểm đầu tiên.</p>}
             </section>}
-            <div className="mascot__play"><MascotAvatar key={mood + '-' + hint} mood={mood}/>
+            <div className="mascot__play"><aside className="mascot__companion"><MascotAvatar key={mood + '-' + hint} mood={mood}/>
+                    {full && <strong>Bé Bình Gốm</strong>}
+                    {hint > 0 && <HintBubble text={question?.hints[hint-1]} level={hint} total={question?.hints.length}/>}
+                    {question && !result && hint < question.hints.length && <button disabled={busy} onClick={() => setHint(hint + 1)}>Xin gợi ý</button>}
+                </aside>
                 {error && <p role="alert">{error}</p>}
                 {!started ? <><p>Cùng Bé Bình Gốm khám phá làng nghề qua 10 câu đố. Mỗi câu có 30 giây và bốn gợi ý.</p><button onClick={() => { unlockAudio(); setStarted(true); }}>Bắt đầu khám phá</button></>
                 : !questions ? error ? <button onClick={() => setRetry(retry + 1)}>Thử lại</button> : <p role="status">Đang tải câu hỏi…</p>
                 : !questions.length ? <><p>Chưa có câu hỏi để chơi.</p><button onClick={() => setQuestions(null)}>Tải lại</button></>
-                : !question ? <><h3>Hoàn thành lượt chơi!</h3><p>{state.score} đúng · {state.index - state.score - state.expired} sai · {state.expired} hết giờ</p><ScoreBar score={state.score} total={questions.length}/><button onClick={() => advance(true)}>Chơi lại</button></>
+                : !question ? <><h3>Hoàn thành lượt chơi!</h3>{rankIndex >= 0 && <strong>Hạng {rankIndex + 1} trên thiết bị này</strong>}<p>{state.score} đúng · {state.index - state.score - state.expired} sai · {state.expired} hết giờ</p><ScoreBar score={state.score} total={questions.length}/><button onClick={() => advance(true)}>Chơi lại</button></>
                 : <><div className="mascot__score">Câu {state.index + 1}/{questions.length} <ScoreBar score={state.score + Number(!!result?.correct)} total={questions.length}/></div>
                     {!result && <div className={'mascot__timer' + (seconds <= 5 ? ' mascot__timer--urgent' : '')}><span>{seconds} giây</span><progress max="30" value={seconds}/></div>}
                     <QuestionCard question={question} onAnswer={answer} result={result} busy={busy || seconds === 0}/>
                     {error && !result && seconds === 0 && <button onClick={() => answer(null)}>Tải lời giải</button>}
-                    {hint > 0 && <HintBubble text={question.hints[hint-1]} level={hint} total={question.hints.length}/>}
-                    {!result && hint < question.hints.length && <button disabled={busy} onClick={() => setHint(hint + 1)}>Xin gợi ý</button>}
                     {result && <div role="status"><strong>{result.selected === null ? 'Hết giờ!' : result.correct ? 'Chính xác!' : 'Chưa chính xác.'}</strong>
                         <p>{result.explanation}</p>{/^https?:\/\//i.test(result.source_url) && <a href={result.source_url} target="_blank" rel="noreferrer">Xem nguồn</a>}
                         <button onClick={() => advance()}>{state.index + 1 === questions.length ? 'Xem kết quả' : 'Câu tiếp theo'}</button></div>}
