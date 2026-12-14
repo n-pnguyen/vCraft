@@ -5,9 +5,13 @@
 use App\Http\Controllers\Admin\ArtisanApprovalController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ModerationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('quan-tri')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/kiem-duyet', [ModerationController::class, 'index'])->name('moderation.index');
+    Route::patch('/kiem-duyet/{type}/{id}/an', [ModerationController::class, 'hide'])->whereIn('type', ['san-pham', 'lo'])->whereNumber('id')->name('moderation.hide');
+    Route::patch('/kiem-duyet/{type}/{id}/hien', [ModerationController::class, 'unhide'])->whereIn('type', ['san-pham', 'lo'])->whereNumber('id')->name('moderation.unhide');
     // Trang tạm; S3-3 thay bằng Admin\DashboardController@index
     Route::view('/', 'admin.dashboard')->name('dashboard');
 
