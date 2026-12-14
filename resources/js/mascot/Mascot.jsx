@@ -84,13 +84,14 @@ export default function Mascot({ config }) {
         setState(next); save(next); setHint(0); setResult(null); setError('');
     }
     const Title = full ? 'h1' : 'h2';
+    const mood = result ? (result.correct ? 'correct' : 'encourage') : (hint ? 'hint' : 'hello');
     return <div className={'mascot ' + (full ? 'mascot--full' : 'mascot--widget')}>
         {!full && <button ref={trigger} className="mascot__trigger" aria-label="Khám phá cùng Bé Bình Gốm"
             aria-controls="mascot-panel" aria-expanded={open} onClick={() => setOpen(!open)}><MascotAvatar/></button>}
         {open && <section id="mascot-panel" aria-labelledby="mascot-title" onKeyDown={e => { if (!full && e.key === 'Escape') close(); }}>
             <header><div><small>LÀNG GỐM BÁT TRÀNG</small><Title id="mascot-title">Bé Bình Gốm</Title></div>
                 {!full && <button type="button" aria-label="Đóng" ref={closeButton} onClick={close}>×</button>}</header>
-            <div className="mascot__play"><MascotAvatar mood={result?.correct ? 'correct' : hint ? 'hint' : 'hello'}/>
+            <div className="mascot__play"><MascotAvatar key={mood + '-' + hint} mood={mood}/>
                 {error && <p role="alert">{error}</p>}
                 {!started ? <><p>Cùng Bé Bình Gốm khám phá làng nghề qua 10 câu đố. Mỗi câu có bốn gợi ý.</p><button onClick={() => setStarted(true)}>Bắt đầu khám phá</button></>
                 : !questions ? error ? <button onClick={() => setRetry(retry + 1)}>Thử lại</button> : <p role="status">Đang tải câu hỏi…</p>
