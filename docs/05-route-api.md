@@ -306,7 +306,7 @@ Mẫu `POST /api/v1/quiz/{question}/answer`:
 { "correct": true, "correct_index": 0, "explanation": "...", "source_url": "https://..." }
 ```
 
-`answer_index` ngoài 0–3 → 422.
+`answer_index: null` đánh dấu hết giờ, trả `correct: false` cùng đáp án và lời giải. `answer_index` ngoài 0–3 → 422.
 
 ### Mẫu phản hồi lỗi chung
 

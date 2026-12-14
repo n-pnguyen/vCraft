@@ -8,7 +8,7 @@ class QuizAnswerRequest extends FormRequest
 {
     public function rules(): array
     {
-        return ['answer_index' => ['required', 'integer', 'between:0,3']];
+        return ['answer_index' => ['present', 'nullable', 'integer', 'between:0,3']];
     }
 
     public function messages(): array

@@ -20,6 +20,6 @@ class QuizController extends Controller
 
     public function answer(QuizAnswerRequest $request, QuizQuestion $question, QuizService $service): JsonResponse
     {
-        return response()->json($service->answer($question, $request->integer('answer_index')));
+        return response()->json($service->answer($question, $request->filled('answer_index') ? $request->integer('answer_index') : null));
     }
 }

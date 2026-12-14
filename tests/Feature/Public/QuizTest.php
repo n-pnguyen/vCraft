@@ -24,6 +24,9 @@ class QuizTest extends TestCase
         $this->postJson($url, ['answer_index' => ($question->correct_index + 1) % 4])
             ->assertOk()->assertJsonPath('correct', false)->assertJsonPath('explanation', $question->explanation);
         $this->postJson($url, ['answer_index' => 4])->assertUnprocessable();
+        $this->postJson($url, ['answer_index' => null])->assertOk()->assertJsonPath('correct', false)
+            ->assertJsonPath('correct_index', $question->correct_index);
+        $this->postJson($url, [])->assertUnprocessable();
         $question->update(['is_active' => false]);
         $this->getJson('/api/v1/quiz')->assertJsonMissing(['id' => $question->id]);
         $this->postJson($url, ['answer_index' => 0])->assertNotFound();

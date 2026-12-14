@@ -14,7 +14,7 @@ class QuizService
             ->get(['id', 'question', 'options', 'hints']);
     }
 
-    public function answer(QuizQuestion $question, int $index): array
+    public function answer(QuizQuestion $question, ?int $index): array
     {
         abort_unless($question->is_active, 404);
 
