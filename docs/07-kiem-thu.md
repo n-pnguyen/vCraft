@@ -38,7 +38,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ |  |
 | TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm |  |
 | TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai |  |
-| TC30 | 7.2 | Chạy `php tools/import_workshops.php tools/data/workshops.csv` với 1 dòng lỗi | Không hộ nào được thêm (rollback) |  |
+| TC30 | C06 | Ghi số dòng `users` và `workshops`, rồi chạy `php tools/import_workshops.php tools/data/workshops-loi.csv` (tệp có 1 dòng lỗi) | Script báo dòng lỗi, rollback; không hộ nào được thêm, số dòng `users` và `workshops` không đổi |  |
 | TC31 | A04 | Bà Xoan tạo rồi sửa một bài kể chuyện; Ông Lý mở URL sửa bài đó; Bà Xoan xóa bài | Bài hiện đúng trên showroom sau khi tạo/sửa; Ông Lý nhận 403; bài biến mất sau khi xóa |  |
 | TC32 | B09 | Chưa đăng nhập, mở trang chủ và cuộn từ đầu đến cuối | Bản đồ làng nằm đầu trang; bên dưới lần lượt có câu chuyện làng, ông tổ nghề, hộ tiêu biểu, sản phẩm và tin tức |  |
 | TC33 | B12 | Mở lần lượt showroom Bà Xoan và Ông Lý, đối chiếu giới thiệu, câu chuyện, sản phẩm và phong cách | Bà Xoan thể hiện hướng truyền thống, sản xuất nhỏ và độc bản; Ông Lý thể hiện hướng hiện đại, quà tặng in logo và đơn lớn |  |
@@ -50,6 +50,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC39 | G02 | Kiểm tra `composer.json`, `package.json`, cấu hình CSDL rồi chạy ứng dụng và mở các trang công khai | Backend dùng Laravel 12 và MySQL; trang công khai dùng Blade, CSS thuần và JavaScript thuần; không tải công nghệ ngoài quy ước |  |
 | TC40 | G03 | Chạy thử toàn bộ kịch bản demo trong khoảng 13 phút trên máy trình bày, không mở slide | Nhóm trình bày trực tiếp trên sản phẩm trong thời lượng dự kiến và không phụ thuộc vào slide |  |
 | TC41 | G04 | Mở trang chủ, hai showroom chính, danh sách và chi tiết sản phẩm; đối chiếu tên nghề, nội dung và hình ảnh | Toàn bộ nội dung thống nhất với nghề gốm Bát Tràng, không lẫn nghề truyền thống khác |  |
+| TC42 | C06 | Trên CSDL thử nghiệm chưa có các hộ trong tệp, chạy `php tools/import_workshops.php tools/data/workshops.csv` | Thêm đủ 5 hộ có tài khoản `active`; in mật khẩu tạm một lần |  |
 
 ### 14.2. Checklist bảo mật (S3-4)
 
