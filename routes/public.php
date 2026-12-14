@@ -10,6 +10,8 @@ use App\Http\Controllers\Public\TraceController;
 use App\Http\Controllers\Public\MaterialController;
 use Illuminate\Support\Facades\Route;
 
+Route::view('/kham-pha', 'public.explore')->name('explore');
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/ho-san-xuat', [WorkshopController::class, 'index'])->name('workshops.index');

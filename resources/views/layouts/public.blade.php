@@ -56,5 +56,9 @@
         </div>
     </footer>
     @stack('scripts')
+    @unless(request()->routeIs('explore'))
+        @include('partials.mascot', ['full' => false])
+    @endunless
+    @vite('resources/js/mascot/main.jsx')
 </body>
 </html>

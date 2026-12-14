@@ -1,0 +1,25 @@
+.mascot { color:var(--color-ink); }
+.mascot--widget { position:fixed; right:var(--space-3); bottom:var(--space-3); z-index:1050; }
+.mascot button { min-height:44px; cursor:pointer; border:1px solid var(--color-line); border-radius:var(--radius-md); padding:8px 14px; background:var(--color-surface); color:var(--color-ink); }
+.mascot button:hover:enabled { border-color:var(--color-accent); }
+.mascot button:disabled { cursor:default; }
+.mascot .mascot__trigger { width:64px; height:64px; padding:0; border-radius:50%; box-shadow:var(--shadow-card); }
+.mascot__avatar { width:100%; height:auto; display:block; }
+.mascot section { background:var(--color-surface); border:1px solid var(--color-line); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); padding:var(--space-4); }
+.mascot--widget section { position:absolute; right:0; bottom:76px; width:min(380px,calc(100vw - 32px)); max-height:calc(100dvh - 108px); overflow:auto; }
+.mascot header,.mascot__score { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.mascot header small { color:var(--color-accent); letter-spacing:.13em; font-size:.72rem; }
+.mascot h1,.mascot h2 { margin:4px 0; }
+.mascot__play { display:grid; gap:12px; margin-block:var(--space-3); }
+.mascot__play > svg { max-width:100px; margin:auto; }
+.mascot__options { display:grid; gap:8px; }
+.mascot__options button { text-align:left; }
+.mascot__options b { color:var(--color-accent); margin-right:8px; }
+.mascot .mascot__option--correct,.mascot__hint { border-color:var(--color-celadon); background:color-mix(in srgb,var(--color-celadon) 20%,var(--color-surface)); }
+.mascot__hint { margin:0; padding:12px; border-radius:var(--radius-sm); }
+.mascot__play h3 { margin:0; }
+.mascot__play [role=status] button { display:block; margin-top:12px; }
+.mascot-page { max-width:780px; padding-block:var(--space-5); }
+@media(min-width:650px) { .mascot--full .mascot__options { grid-template-columns:1fr 1fr; } }
+@media(prefers-reduced-motion:no-preference) { html:not([data-motion=off]) .mascot__trigger:hover svg { animation: mascot-hop .55s ease-out; } }
+@keyframes mascot-hop { 50% { transform:translateY(-4px) rotate(-3deg); } }
