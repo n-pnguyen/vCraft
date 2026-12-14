@@ -12,6 +12,7 @@
             <p class="home-map__eyebrow">TRIỂN LÃM SỐ · BÁT TRÀNG</p>
             <h1 id="map-title">Một ngôi làng.<br><span>Vạn câu chuyện gốm.</span></h1>
             <p class="home-map__lead">Khám phá những không gian làm gốm, những bàn tay giữ nghề và câu chuyện của từng hộ.</p>
+            @include('partials.search-box')
             <a class="home-map__discover" href="#village-map">Khám phá bản đồ <span aria-hidden="true">↗</span></a>
             <p class="home-map__hint">Chọn một ghim để ghé thăm xưởng.</p>
         </div>

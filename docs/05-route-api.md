@@ -201,6 +201,8 @@ Tệp: `routes/ajax.php`. Gửi kèm `Accept: application/json` để lỗi vali
 - Controller nạp đối tượng theo `owner_type` + `owner_id` và kiểm tra nó thuộc xưởng của người đang đăng nhập; không thuộc → 403. Sau đó mới gọi `ImageService`.
 - Chỉ dành cho nghệ nhân. Ảnh tin tức của Admin (S2-4) **không** đi qua route này: upload qua form `admin.news.*`, `Admin\NewsController` gọi `ImageService` trực tiếp.
 
+B08 nhận thêm tham số tùy chọn `loai=ho` hoặc `loai=san-pham`. Nếu bỏ qua, gợi ý xen kẽ hai loại, tối đa 8 mục.
+
 Mẫu phản hồi `GET /ajax/goi-y?q=men+lam`:
 
 ```json
