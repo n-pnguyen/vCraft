@@ -11,6 +11,25 @@ class ActivityLog extends Model
 {
     public const UPDATED_AT = null;   // bảng chỉ có created_at
 
+    // Danh sách action đúng docs/03 (activity_logs.action) + nhãn tiếng Việt cho trang nhật ký (S3-3)
+    public const ACTIONS = [
+        'login_success' => 'Đăng nhập thành công',
+        'login_failed' => 'Đăng nhập sai',
+        'logout' => 'Đăng xuất',
+        'artisan_approved' => 'Duyệt hộ',
+        'artisan_rejected' => 'Từ chối hộ',
+        'user_locked' => 'Khóa tài khoản',
+        'user_unlocked' => 'Mở khóa tài khoản',
+        'bid_submitted' => 'Gửi chào giá',
+        'bid_withdrawn' => 'Rút chào giá',
+        'bid_accepted' => 'Chấp nhận chào giá',
+        'quote_status_changed' => 'Đổi trạng thái yêu cầu',
+        'workshop_invited' => 'Mời thêm hộ',          // D26
+        'forbidden_access' => 'Truy cập trái phép',
+        'content_hidden' => 'Ẩn nội dung',            // D27
+        'content_unhidden' => 'Hiện nội dung',
+    ];
+
     protected $fillable = [
         'user_id',
         'action',

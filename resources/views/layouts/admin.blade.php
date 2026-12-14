@@ -34,6 +34,9 @@
                 <nav class="nav flex-column py-3" aria-label="Menu quản trị">
                     <a class="nav-link @if (request()->routeIs('admin.dashboard')) active fw-semibold @endif"
                        href="{{ route('admin.dashboard') }}">Tổng quan</a>
+                    {{-- C06: nhật ký hoạt động --}}
+                    <a class="nav-link @if (request()->routeIs('admin.logs.*')) active fw-semibold @endif"
+                       href="{{ route('admin.logs.index') }}">Nhật ký</a>
                     <a class="nav-link @if (request()->routeIs('admin.approvals.*')) active fw-semibold @endif"
                        href="{{ route('admin.approvals.index') }}">Duyệt hộ</a>
                     <a class="nav-link @if (request()->routeIs('admin.users.*')) active fw-semibold @endif"
