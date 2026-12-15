@@ -39,6 +39,7 @@ if (accountMenu && accountToggle && accountPanel) {
 const publicSite = document.querySelector('.site--public');
 if (publicSite) {
     const transition = document.querySelector('.page-transition');
+    if (transition) transition.dataset.variant = String((location.pathname.length + new Date().getDate()) % 3 + 1);
     requestAnimationFrame(() => transition?.classList.add('page-transition--ready'));
     document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');
