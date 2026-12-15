@@ -11,6 +11,15 @@
     isolation: isolate;
     accent-color: var(--color-primary);
 }
+.page-transition { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: var(--color-primary, #763e25); color: #fffaf2; pointer-events: none; transform: translateY(0); }
+.page-transition span { font: 700 clamp(2.4rem, 7vw, 5rem) var(--font-heading); letter-spacing: -.06em; opacity: 0; transform: scale(.9); }
+.page-transition--ready { animation: transition-cover .55s cubic-bezier(.76,0,.24,1) forwards; }
+.page-transition--ready span { animation: transition-logo .45s ease-out .05s forwards; }
+.page-transition--leaving { animation: transition-enter .3s cubic-bezier(.76,0,.24,1) forwards; }
+@keyframes transition-cover { to { transform: translateY(-100%); } }
+@keyframes transition-logo { to { opacity: 1; transform: scale(1); } }
+@keyframes transition-enter { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .page-transition { display: none; } }
 
 .site--public .site-header {
     position: sticky;

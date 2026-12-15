@@ -38,6 +38,18 @@ if (accountMenu && accountToggle && accountPanel) {
 // GT 4.4.4 · Chỉ bật hiệu ứng trên giao diện công khai.
 const publicSite = document.querySelector('.site--public');
 if (publicSite) {
+    const transition = document.querySelector('.page-transition');
+    requestAnimationFrame(() => transition?.classList.add('page-transition--ready'));
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link || !transition || event.defaultPrevented || event.button !== 0 || link.target === '_blank' || link.hasAttribute('download')) return;
+        const target = new URL(link.href, location.href);
+        if (target.origin !== location.origin || target.pathname === location.pathname) return;
+        event.preventDefault();
+        transition.classList.remove('page-transition--ready');
+        transition.classList.add('page-transition--leaving');
+        window.setTimeout(() => { location.href = link.href; }, 260);
+    });
     const defaults = { theme: 'system', size: 'normal', motion: true, glow: true };
     const key = 'vcraft.preferences.v1';
     const system = matchMedia('(prefers-color-scheme: dark)');
