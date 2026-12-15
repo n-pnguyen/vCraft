@@ -8,9 +8,9 @@
 @endpush
 
 @section('content')
-    <section class="auth container">
-        <div class="auth__card">
-            <h1 class="auth__title">Đăng nhập</h1>
+    <x-auth-shell>
+            <h1 class="auth__title">Chào mừng trở lại</h1>
+            <p class="auth__lead">Đăng nhập để tiếp tục cùng vCraft.</p>
 
             @if (session('status'))
                 <p class="auth__alert auth__alert--success" role="status">{{ session('status') }}</p>
@@ -23,7 +23,7 @@
                 <div class="auth-form__field">
                     <label class="auth-form__label" for="email">Email</label>
                     <input class="auth-form__input @error('email') auth-form__input--invalid @enderror" id="email" name="email" type="email"
-                           value="{{ old('email') }}" autocomplete="email" required autofocus
+                           value="{{ old('email') }}" autocomplete="email" required
                            @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
                     @error('email')<p class="auth-form__error" id="email-error">{{ $message }}</p>@enderror
                 </div>
@@ -44,9 +44,7 @@
             </form>
 
             <p class="auth__links">
-                Chưa có tài khoản? <a href="{{ route('register.buyer') }}">Đăng ký người mua</a><br>
                 Bạn là hộ sản xuất? <a href="{{ route('register.artisan') }}">Gửi đơn đăng ký hộ</a>
             </p>
-        </div>
-    </section>
+    </x-auth-shell>
 @endsection
