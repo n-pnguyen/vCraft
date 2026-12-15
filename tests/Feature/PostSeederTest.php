@@ -13,7 +13,7 @@ class PostSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_seeds_four_published_stories_for_the_correct_workshops_without_duplicates(): void
+    public function test_seeds_six_published_stories_for_the_correct_workshops_without_duplicates(): void
     {
         foreach (['lo-gom-co-ba-xoan', 'xuong-gom-ong-ly'] as $slug) {
             $user = User::factory()->create(['role' => User::ROLE_ARTISAN, 'status' => User::STATUS_ACTIVE]);
@@ -24,9 +24,14 @@ class PostSeederTest extends TestCase
 
         $this->seed(PostSeeder::class);
         $this->seed(PostSeeder::class);
-        $this->assertDatabaseCount('posts', 4);
+        $this->assertDatabaseCount('posts', 6);
         foreach (['lo-gom-co-ba-xoan', 'xuong-gom-ong-ly'] as $slug) {
-            $this->assertSame(2, Post::whereHas('workshop', fn ($query) => $query->where('slug', $slug))->count());
+            $this->assertSame(3, Post::whereHas('workshop', fn ($query) => $query->where('slug', $slug))->count());
+        }
+        foreach (['giu-net-rieng-trong-tung-chiec-binh', 'mot-lo-qua-tang-co-the-truy-xuat'] as $slug) {
+            $story = Post::where('slug', $slug)->firstOrFail();
+            $this->assertNotNull($story->published_at);
+            $this->assertStringContainsString('hư cấu', $story->body);
         }
         $post = Post::where('slug', 'net-lam-khong-lap-lai')->firstOrFail();
         $this->assertNotNull($post->published_at);
