@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            NewsSeeder::class,         // C02: 12 tin demo, đủ bốn chuyên mục
             CategorySeeder::class,
             QuizQuestionSeeder::class, // B11: 30 câu hỏi linh thú
             WorkshopSeeder::class,

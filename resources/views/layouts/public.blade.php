@@ -11,8 +11,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+    @vite('resources/css/pages/public-ui.css')
 </head>
-<body class="site">
+<body class="site site--public">
+    <div class="glaze" aria-hidden="true">
+        <canvas class="glaze__base"></canvas>
+        <canvas class="glaze__wash"></canvas>
+    </div>
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="site-header__brand" href="{{ route('home') }}">vCraft</a>
@@ -21,13 +26,12 @@
                 <ul class="site-nav__list">
                     <li><a class="site-nav__link" href="{{ route('home') }}">Trang chủ</a></li>
                     @if (Route::has('map'))<li><a class="site-nav__link" href="{{ route('map') }}">Bản đồ</a></li>@endif
-                    @if (Route::has('search'))<li><a class="site-nav__link" href="{{ route('search') }}">Tìm kiếm</a></li>@endif
                     @if (Route::has('workshops.index'))<li><a class="site-nav__link" href="{{ route('workshops.index') }}">Hộ sản xuất</a></li>@endif
                     @if (Route::has('products.index'))<li><a class="site-nav__link" href="{{ route('products.index') }}">Sản phẩm</a></li>@endif
                     @if (Route::has('news.index'))<li><a class="site-nav__link" href="{{ route('news.index') }}">Tin tức</a></li>@endif
                     @if (Route::has('explore'))<li><a class="site-nav__link" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
                     @guest
-                        @if (Route::has('login'))<li><a class="site-nav__link" href="{{ route('login') }}">Đăng nhập / Đăng ký</a></li>@endif
+                        @if (Route::has('login'))<li><a class="site-nav__link site-nav__link--login" href="{{ route('login') }}">Đăng nhập / Đăng ký</a></li>@endif
                     @endguest
                     @auth
                         <li class="account-menu" data-account-menu>
@@ -36,7 +40,7 @@
                                 <p class="account-menu__identity">{{ auth()->user()->name }}<span>{{ match (auth()->user()->role) { 'admin' => 'Quản trị viên', 'artisan' => 'Nghệ nhân', 'buyer' => 'Người mua', default => 'Thành viên' } }}</span></p>
                                 @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN && Route::has('admin.dashboard'))<a class="account-menu__item" href="{{ route('admin.dashboard') }}">Quản trị</a>
                                 @elseif (auth()->user()->role === \App\Models\User::ROLE_ARTISAN && Route::has('artisan.dashboard'))<a class="account-menu__item" href="{{ route('artisan.dashboard') }}">Xưởng của tôi</a>
-                                @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))<a class="account-menu__item" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá</a>@endif
+                                @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))<a class="account-menu__item" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá của tôi</a>@endif
                                 <a class="account-menu__item" href="{{ route('account.edit') }}">Thông tin tài khoản</a>
                                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="account-menu__item" type="submit">Đăng xuất</button></form>
                             </div>
@@ -56,5 +60,9 @@
         </div>
     </footer>
     @stack('scripts')
+    @unless(request()->routeIs('explore'))
+        @include('partials.mascot', ['full' => false])
+    @endunless
+    @vite('resources/js/mascot/main.jsx')
 </body>
 </html>

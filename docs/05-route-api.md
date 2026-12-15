@@ -76,6 +76,7 @@ Tệp: `routes/auth.php`
 | GET/POST `/dang-nhap` | GET: login; POST: login.store | Auth\LoginController@create / @store | GET: `guest`; POST `login.store`: `guest`, `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
 | POST `/dang-xuat` | logout | Auth\LoginController@destroy | `auth` | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
 | GET/PUT `/tai-khoan/thong-tin` | GET: account.edit; PUT: account.update | AccountController@edit / @update | `auth` | Xem email, cập nhật tên và số điện thoại của tài khoản hiện tại | N5 |
+| PUT `/tai-khoan/mat-khau` | account.password.update | AccountController@updatePassword | `auth` | Xác minh mật khẩu hiện tại, lưu mật khẩu mới đã xác nhận; Form Request trả lỗi tiếng Việt | N5 |
 | GET/POST `/dang-ky` | GET: register.buyer; POST: register.buyer.store | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
 | GET/POST `/dang-ky-ho-san-xuat` | GET: register.artisan; POST: register.artisan.store | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
 
@@ -164,7 +165,7 @@ Controller nằm trong `App\Http\Controllers\Admin\` (docs/02 mục 2). Duyệt 
 | resource `/quan-tri/nguoi-dung` `->only(['index','create','store'])` | admin.users.index, admin.users.create, admin.users.store (Admin tạo thẳng tài khoản hộ, mật khẩu tạm hiện 1 lần). Không có show/edit/update/destroy: `workshops.user_id` chặn xóa user, khóa tài khoản thay cho xóa | UserController (resource) | C01 |
 | PATCH `/quan-tri/nguoi-dung/{user}/khoa` | admin.users.lock (chỉ khóa tài khoản `active`, không tự khóa mình; xung đột → JSON 409 `code: USER_STATUS_CONFLICT`, form → 302 kèm lỗi) | UserController@lock | C01 |
 | PATCH `/quan-tri/nguoi-dung/{user}/mo-khoa` | admin.users.unlock (chỉ khi `locked`; xung đột như trên) | UserController@unlock | C01 |
-| resource `/quan-tri/tin-tuc` | admin.news.* (ảnh tin tức upload qua form này, controller gọi `ImageService` trực tiếp, không dùng `ajax.images.store`) | NewsController (resource) | C02, C03 |
+| resource `/quan-tri/tin-tuc` `->except(['show'])` | admin.news.index, create, store, edit, update, destroy (không có show: xem tin ở `news.show` công khai – D26). Ảnh bìa upload qua form này, `NewsService` gọi `ImageService` trực tiếp, không dùng `ajax.images.store`. Lọc `?chuyen-muc=&trang-thai=da-cong-bo\|nhap&q=` | NewsController (resource) | C02, C03 |
 | resource `/quan-tri/danh-muc` | admin.categories.* | CategoryController (resource) | B01 |
 | GET `/quan-tri/bao-gia` | admin.quotes.index | QuoteMonitorController@index | C05 |
 | POST `/quan-tri/bao-gia/{quote}/moi-them` | admin.quotes.invite | QuoteMonitorController@invite | C05 |
@@ -200,6 +201,8 @@ Tệp: `routes/ajax.php`. Gửi kèm `Accept: application/json` để lỗi vali
 - Kiểm tra bằng `StoreImagesRequest`: `images.*` = `image|mimes:jpeg,png,webp|max:10240`; `owner_type` bắt buộc, thuộc `product`, `production_lot`, `lot_milestone`, `material_batch`, `post`, `workshop`; `owner_id` bắt buộc. Controller đổi `owner_type` sang model tương ứng để ghi `images.imageable_type` / `imageable_id` (docs/03).
 - Controller nạp đối tượng theo `owner_type` + `owner_id` và kiểm tra nó thuộc xưởng của người đang đăng nhập; không thuộc → 403. Sau đó mới gọi `ImageService`.
 - Chỉ dành cho nghệ nhân. Ảnh tin tức của Admin (S2-4) **không** đi qua route này: upload qua form `admin.news.*`, `Admin\NewsController` gọi `ImageService` trực tiếp.
+
+B08 nhận thêm tham số tùy chọn `loai=ho` hoặc `loai=san-pham`. Nếu bỏ qua, gợi ý xen kẽ hai loại, tối đa 8 mục.
 
 Mẫu phản hồi `GET /ajax/goi-y?q=men+lam`:
 
@@ -306,7 +309,7 @@ Mẫu `POST /api/v1/quiz/{question}/answer`:
 { "correct": true, "correct_index": 0, "explanation": "...", "source_url": "https://..." }
 ```
 
-`answer_index` ngoài 0–3 → 422.
+`answer_index: null` đánh dấu hết giờ, trả `correct: false` cùng đáp án và lời giải. `answer_index` ngoài 0–3 → 422.
 
 ### Mẫu phản hồi lỗi chung
 

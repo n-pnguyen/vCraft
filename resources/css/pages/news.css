@@ -1,0 +1,8 @@
+.news { padding-block:var(--space-5); overflow-wrap:anywhere; }
+.news-grid { display:grid; gap:var(--space-4); grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); margin-block:var(--space-4); overflow-wrap:anywhere; }
+.news-grid img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.news-grid small { color:var(--color-muted); }
+.news-grid a { color:var(--color-ink); text-decoration:none; }
+.news-grid a:hover { text-decoration:underline; }
+.news.news--article { max-width:800px; }
+.news__body { white-space:pre-line; line-height:1.85; margin-top:var(--space-4); }
