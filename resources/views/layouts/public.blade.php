@@ -18,7 +18,7 @@
         <canvas class="glaze__base"></canvas>
         <canvas class="glaze__wash"></canvas>
     </div>
-    <div class="page-transition" aria-hidden="true"><span>vCraft</span></div>
+    <div class="page-transition" aria-hidden="true"><i class="page-transition__lotus page-transition__lotus--one">✿</i><i class="page-transition__lotus page-transition__lotus--two">✿</i><span>vCraft</span></div>
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="site-header__brand" href="{{ route('home') }}">vCraft</a>

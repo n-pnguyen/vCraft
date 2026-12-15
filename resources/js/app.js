@@ -49,7 +49,7 @@ if (publicSite) {
         event.preventDefault();
         transition.classList.remove('page-transition--ready');
         transition.classList.add('page-transition--leaving');
-        window.setTimeout(() => { location.href = link.href; }, 260);
+        window.setTimeout(() => { location.href = link.href; }, 650);
     });
     const defaults = { theme: 'system', size: 'normal', motion: true, glow: true };
     const key = 'vcraft.preferences.v1';
