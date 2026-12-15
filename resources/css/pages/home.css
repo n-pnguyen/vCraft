@@ -56,6 +56,7 @@
 .home-map--full .home-map__panel { top: var(--space-4); left: auto; right: var(--space-4); width: min(320px, calc(100% - 2 * var(--space-4))); }
 @media (min-width: 900px) {
   .home-map { grid-template-columns: minmax(350px, 2fr) minmax(0, 3fr); gap: var(--space-5); }
+  .home-map--full { grid-template-columns: 1fr; gap: 0; }
   .home-map__stage { align-self: start; }
   .home-map__canvas { height: 100%; min-height: clamp(460px, 57vh, 600px); }
   .home-map__panel { position: absolute; z-index: 400; top: var(--space-4); left: var(--space-4); width: min(280px, calc(100% - 2 * var(--space-4))); max-height: calc(100% - 2 * var(--space-4)); overflow-y: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
