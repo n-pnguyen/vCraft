@@ -33,6 +33,7 @@ function GameLobby({ ranks, onStart }) {
     const resume = Number.isInteger(saved?.index) && saved.index >= 0 && saved.index < count;
     return <div className="game-lobby">
         <section className="game-lobby__hero">
+            <div className="game-lobby__portrait"><MascotAvatar mood="hello"/></div>
             <div className="game-lobby__copy">
                 <p className="game-lobby__label">Trò chơi làng nghề</p>
                 <h1>Khám phá<br/><em>Bát Tràng</em></h1>
@@ -194,9 +195,9 @@ export default function Mascot({ config }) {
                 : !question ? <><h3>Hoàn thành lượt chơi!</h3>{rankIndex >= 0 && <strong>Hạng {rankIndex + 1} trên thiết bị này</strong>}<p>{state.score} đúng · {state.index - state.score - state.expired} sai · {state.expired} hết giờ</p><ScoreBar score={state.score} total={questions.length}/><button onClick={() => advance(true)}>Chơi lại</button></>
                 : <><div className="mascot__score">Câu {state.index + 1}/{questions.length} <ScoreBar score={state.score + Number(!!result?.correct)} total={questions.length}/></div>
                     {!result && <div className={'mascot__timer' + (seconds <= 5 ? ' mascot__timer--urgent' : '')}><span>{seconds} giây</span><progress max="30" value={seconds}/></div>}
-                    <QuestionCard question={question} onAnswer={answer} result={result} busy={busy || seconds === 0}/>
+                    <div className="mascot__question" key={question.id}><QuestionCard question={question} onAnswer={answer} result={result} busy={busy || seconds === 0}/></div>
                     {error && !result && seconds === 0 && <button onClick={() => answer(null)}>Tải lời giải</button>}
-                    {result && <div role="status"><strong>{result.selected === null ? 'Hết giờ!' : result.correct ? 'Chính xác!' : 'Chưa chính xác.'}</strong>
+                    {result && <div className={"mascot__feedback " + (result.correct ? "mascot__feedback--correct" : "mascot__feedback--wrong")} role="status"><strong>{result.selected === null ? 'Hết giờ!' : result.correct ? 'Chính xác!' : 'Chưa chính xác.'}</strong>
                         <p>{result.explanation}</p>{/^https?:\/\//i.test(result.source_url) && <a href={result.source_url} target="_blank" rel="noreferrer">Xem nguồn</a>}
                         <button onClick={() => advance()}>{state.index + 1 === questions.length ? 'Xem kết quả' : 'Câu tiếp theo'}</button></div>}
                 </>}

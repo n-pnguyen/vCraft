@@ -147,3 +147,5 @@ Mở https://excalidraw.com, chọn Open, sau đó chọn tệp `.excalidraw` t�
 - [07-chao-gia](wireframes/07-chao-gia.excalidraw)
 - [08-admin](wireframes/08-admin.excalidraw)
 - [09-kham-pha-linh-thu](wireframes/09-kham-pha-linh-thu.excalidraw)
+
+B11: sảnh dùng tông men gốm và chân dung Bé Bình Gốm. Màn chơi có thẻ câu hỏi, đáp án hai cột trên desktop, một cột ở 375px; lời giải có màu trạng thái và màn tổng kết riêng. Chuyển câu dùng hiệu ứng nhẹ, tôn trọng reduced-motion. Bảng xếp hạng tiếp tục lưu tại trình duyệt.
