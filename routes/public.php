@@ -3,6 +3,7 @@
 // Trang công khai, không cần đăng nhập (HD 9.1, B06)
 
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\MapController;
 use App\Http\Controllers\Public\PostController;
 use App\Http\Controllers\Public\WorkshopController;
 use App\Http\Controllers\Public\ProductController;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 Route::view('/kham-pha', 'public.explore')->name('explore');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/ban-do', [MapController::class, 'index'])->name('map');
 
 Route::get('/tin-tuc', [\App\Http\Controllers\Public\NewsController::class, 'index'])->name('news.index');
 Route::get('/tin-tuc/{news:slug}', [\App\Http\Controllers\Public\NewsController::class, 'show'])->name('news.show');

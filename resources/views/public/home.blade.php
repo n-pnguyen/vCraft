@@ -27,17 +27,7 @@
             <p class="home-map__lead">Chọn một ghim trên bản đồ để ghé thăm xưởng, gặp người làm gốm và xem sản phẩm của từng nhà.</p>
             <a class="home-map__discover" href="{{ route('workshops.index') }}">Xem tất cả xưởng <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="home-map__stage">
-            <div class="home-map__canvas" id="village-map" data-api-url="{{ route('api.v1.workshops.map') }}" aria-label="Bản đồ làng gốm Bát Tràng"></div>
-        <details class="home-map__panel">
-            <summary class="home-map__panel-heading"><span>Khám phá các xưởng</span><span class="home-map__panel-chevron" aria-hidden="true">⌄</span></summary>
-            <div class="home-map__panel-content">
-            <label class="home-map__filter"><input type="checkbox" id="open-only"> Chỉ xưởng đang mở cửa</label>
-            <p id="map-message" class="home-map__message" role="status">Đang tải thông tin các xưởng…</p>
-            <ul id="workshop-list" class="home-map__list"></ul>
-            </div>
-        </details>
-        </div>
+        @include('partials.workshop-map')
     </section>
     <section class="home-story container" id="cau-chuyen" aria-labelledby="story-title">
         <div class="home-story__copy">
