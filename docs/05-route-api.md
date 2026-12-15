@@ -76,6 +76,7 @@ Tệp: `routes/auth.php`
 | GET/POST `/dang-nhap` | GET: login; POST: login.store | Auth\LoginController@create / @store | GET: `guest`; POST `login.store`: `guest`, `throttle:5,1` | sai 5 lần khóa 15 phút; "Ghi nhớ" tạo cookie | B06 |
 | POST `/dang-xuat` | logout | Auth\LoginController@destroy | `auth` | hủy phiên: `session()->invalidate()` + `regenerateToken()` | – |
 | GET/PUT `/tai-khoan/thong-tin` | GET: account.edit; PUT: account.update | AccountController@edit / @update | `auth` | Xem email, cập nhật tên và số điện thoại của tài khoản hiện tại | N5 |
+| PUT `/tai-khoan/mat-khau` | account.password.update | AccountController@updatePassword | `auth` | Xác minh mật khẩu hiện tại, lưu mật khẩu mới đã xác nhận; Form Request trả lỗi tiếng Việt | N5 |
 | GET/POST `/dang-ky` | GET: register.buyer; POST: register.buyer.store | Auth\BuyerRegisterController@create / @store | `guest` | buyer tự kích hoạt (`status = active`) | B06 |
 | GET/POST `/dang-ky-ho-san-xuat` | GET: register.artisan; POST: register.artisan.store | Auth\ArtisanApplicationController@create / @store | `guest` | tạo tài khoản `pending` (A08) | A08 |
 
@@ -201,6 +202,8 @@ Tệp: `routes/ajax.php`. Gửi kèm `Accept: application/json` để lỗi vali
 - Controller nạp đối tượng theo `owner_type` + `owner_id` và kiểm tra nó thuộc xưởng của người đang đăng nhập; không thuộc → 403. Sau đó mới gọi `ImageService`.
 - Chỉ dành cho nghệ nhân. Ảnh tin tức của Admin (S2-4) **không** đi qua route này: upload qua form `admin.news.*`, `Admin\NewsController` gọi `ImageService` trực tiếp.
 
+B08 nhận thêm tham số tùy chọn `loai=ho` hoặc `loai=san-pham`. Nếu bỏ qua, gợi ý xen kẽ hai loại, tối đa 8 mục.
+
 Mẫu phản hồi `GET /ajax/goi-y?q=men+lam`:
 
 ```json
@@ -306,7 +309,7 @@ Mẫu `POST /api/v1/quiz/{question}/answer`:
 { "correct": true, "correct_index": 0, "explanation": "...", "source_url": "https://..." }
 ```
 
-`answer_index` ngoài 0–3 → 422.
+`answer_index: null` đánh dấu hết giờ, trả `correct: false` cùng đáp án và lời giải. `answer_index` ngoài 0–3 → 422.
 
 ### Mẫu phản hồi lỗi chung
 
