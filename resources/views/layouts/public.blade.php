@@ -36,7 +36,7 @@
                                 <p class="account-menu__identity">{{ auth()->user()->name }}<span>{{ match (auth()->user()->role) { 'admin' => 'Quản trị viên', 'artisan' => 'Nghệ nhân', 'buyer' => 'Người mua', default => 'Thành viên' } }}</span></p>
                                 @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN && Route::has('admin.dashboard'))<a class="account-menu__item" href="{{ route('admin.dashboard') }}">Quản trị</a>
                                 @elseif (auth()->user()->role === \App\Models\User::ROLE_ARTISAN && Route::has('artisan.dashboard'))<a class="account-menu__item" href="{{ route('artisan.dashboard') }}">Xưởng của tôi</a>
-                                @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))<a class="account-menu__item" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá</a>@endif
+                                @elseif (auth()->user()->role === \App\Models\User::ROLE_BUYER && Route::has('buyer.quotes.index'))<a class="account-menu__item" href="{{ route('buyer.quotes.index') }}">Yêu cầu báo giá của tôi</a>@endif
                                 <a class="account-menu__item" href="{{ route('account.edit') }}">Thông tin tài khoản</a>
                                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="account-menu__item" type="submit">Đăng xuất</button></form>
                             </div>
