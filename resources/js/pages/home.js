@@ -63,3 +63,11 @@ if (element) {
         .then((payload) => { workshops = payload.data; render(); })
         .catch(() => { message.textContent = 'Không thể tải danh sách xưởng. Vui lòng thử lại sau.'; });
 }
+
+const intro = document.querySelector('.home-map--full .home-map__intro');
+const introToggle = intro?.querySelector('.home-map__intro-toggle');
+introToggle?.addEventListener('click', () => {
+    const collapsed = intro.classList.toggle('home-map__intro--collapsed');
+    introToggle.setAttribute('aria-expanded', String(!collapsed));
+    introToggle.innerHTML = collapsed ? 'Bản đồ xưởng <span aria-hidden="true">↘</span>' : 'Thu gọn <span aria-hidden="true">↗</span>';
+});
