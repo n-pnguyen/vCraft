@@ -472,3 +472,25 @@
   - TV1: review + merge #67 sau #68; merge main vào #59/#60 (giữ D26, D27, D28), merge #59 → #60; review PR TV2 theo thứ tự N5 → S2-6 → S2-5 → tin tức công khai; `feature/S3-3-B01-quan-tri-danh-muc-cau-hoi` (`admin.categories.*`, `admin.quiz.*`); bật branch protection.
   - TV2: mở PR 4 nhánh Sprint 2 + `feature/S3-1-B11-linh-thu-react`; S2-6 khi gộp sau #68 giữ bản `StatsRepository` của #68; `feature/S3-2-B02-ban-do` (`/ban-do`).
   - TV3: `fix/S3-5-T09-seed-binh-lo-anh` (≥ 100 Bình lọ, ảnh dùng chung cho sản phẩm); `feature/S3-5-C02-seed-tin-tuc` sau #59; review PR TV2; bắt đầu chạy checklist Mục 14 (docs/07).
+
+### 15/12/2026 – Sprint 3
+- Đã làm (merge vào main qua PR, từ tối 14/12):
+  - TV1: #59 `feature/S2-4-C02-tin-tuc` (CRUD tin tức + ảnh bìa, D26).
+  - TV2: #70 `fix/S1-4-B06-doi-mat-khau` (N5), #71 `feature/S2-6-B01-chi-tiet-san-pham` (chi tiết + tìm kiếm, N3), #72 `feature/S2-5-G05-showroom` (N3), #73 `feature/S2-7-C02-tin-tuc-cong-khai`, #62 `feature/S3-2-T06-giao-dien-cong-khai`, #74 `feature/S3-1-B11-linh-thu-react`, #75 `feature/S3-2-B02-ban-do` (`/ban-do`).
+  - TV3: #69 `fix/S3-5-T09-seed-binh-lo-anh`, #76 `feature/S3-5-C02-seed-tin-tuc` (12 tin), #78 `feature/S3-5-A04-sau-bai-ke-chuyen` (6 bài, thêm bài 3 vào docs/08). Nhánh đã merge đều đã xóa.
+  - Chạy thử trên MariaDB 10.11 (main 5302e26): `migrate:fresh --seed` không lỗi (15 user, 10/11 hộ đã duyệt, 24 lô / 4 công khai, 146 mốc, 4 lô nguyên liệu, 300 sản phẩm – 279 hiển thị đủ 4 điều kiện N3, 139 Bình lọ, 300 ảnh sản phẩm, 0 sản phẩm của hộ chưa duyệt, 0 mã lô trùng, 6 bài viết, 30 câu hỏi, 12 tin đủ 4 chuyên mục, 0 yêu cầu báo giá); `route:list` 110 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 177/177.
+- Đang làm (PR mở): TV1 #60 `feature/S2-4-C05-giam-sat-bao-gia` (đã merge main, gộp sạch, chưa review), #68 `feature/S3-3-C06-thong-ke-nhat-ky` (**xung đột main**: `app/Repositories/StatsRepository.php` add/add, docs/02); TV2 #77 `feature/S3-2-B02-ban-do-fullscreen` (bản đồ toàn màn hình + 5 commit T06 chuyển cảnh); TV3 #67 `docs/S3-3-C06-tc30-import-csv` (chờ #68).
+- Trễ so với lịch: S2-4 (C05) và S3-3 (C06) chưa lên main. Chưa có nhánh: `admin.categories.*` (B01), `admin.quiz.*` (B11), `api.v1.workshops.show`, `api.v1.products.index`, `api.v1.lots.show`, `QuoteSeeder`, S3-4 rà bảo mật (docs/07 mục 14.2). Còn 2 ngày tới đóng băng 17/12.
+- Vi phạm quy trình Git: 11 PR merge từ tối 14/12 đều 0 review, phần lớn tác giả tự merge (TV2 merge 6 PR trong 3 phút sáng 15/12); #62, #69, #76, #78 mô tả trống; #60 tiêu đề là tên nhánh tự sinh; #77 trộn việc T06 vào nhánh B02; main chưa bật branch protection.
+- Ghi chú trưởng nhóm: N1, N2, N4 đã xong từ trước; N3 đã xong (#71 merge 63146e1, #72 merge 77590d5); N5 đã xong (#70 merge 7f7494f). Thôi nhắc từ 16/12.
+- Điểm chưa đồng nhất (Cao 1 · Trung bình 3 · Thấp 21):
+  - [Cao] #68 xung đột main ở `StatsRepository` (main có `incrementView()` từ S2-6, #68 tạo mới cả lớp) và docs/02; chặn C06 và #67 – TV1 (giữ cả `incrementView()` và 4 truy vấn PDO).
+  - [TB] docs/03 mục 7.6 có `QuoteSeeder` 4 yêu cầu nhưng chưa có (0 yêu cầu báo giá) – kịch bản demo B05/C05 phải tạo tay – TV1 (qua `QuoteStateMachine`).
+  - [TB] docs/05 mục 9.5, 9.7 có `admin.categories.*`, `admin.quiz.*`, `api.v1.workshops.show`, `api.v1.products.index`, `api.v1.lots.show` nhưng code chưa có, chưa có nhánh – cần họp chốt làm hay ghi quyết định bỏ – TV1 (admin), TV2 (API).
+  - [TB] #77: lớp `.page-transition` (fixed, z-index 2000) mặc định phủ kín trang, chỉ trượt đi khi JS chạy; mỗi lần bấm link chờ 650 ms; dùng mã màu cứng thay biến `--color-*`; docs/06 chưa mô tả – TV2.
+  - [Thấp] 20 mục giữ từ trước (đã đóng: PostSeeder 6 bài, thứ tự D26/D28) + 1 mới: script chuyển cảnh #77 không bỏ qua Ctrl/Cmd-click.
+- Quyết định/thay đổi thiết kế phát hiện được: docs/05 thêm `account.password.update` (PUT `/tai-khoan/mat-khau`), `admin.news.*` `->except(['show'])` (D26), `ajax` gợi ý nhận `loai=ho|san-pham`, `answer_index: null` = hết giờ (B11); docs/08 thêm bài 3 cho mỗi hộ chính.
+- Việc ngày mai (16/12):
+  - TV1: gộp main vào #68 (`feature/S3-3-C06-thong-ke-nhat-ky`), merge #68 rồi #67; review + merge #60; `feature/S3-3-B01-quan-tri-danh-muc-cau-hoi` hoặc ghi quyết định bỏ; `feature/S3-5-B05-seed-bao-gia`; bật branch protection.
+  - TV2: sửa #77 (lớp chuyển cảnh không chặn trang khi chưa có JS, dùng biến màu, cập nhật docs/06); `feature/S3-2-B10-api-cong-khai` nếu nhóm chốt làm; responsive 375px toàn trang công khai.
+  - TV3: review #60, #68, #77; chạy checklist docs/07 mục 14 trên main, ghi lỗi thành nhánh `fix/S3-5-...`.
