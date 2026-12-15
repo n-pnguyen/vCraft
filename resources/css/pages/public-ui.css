@@ -26,6 +26,11 @@
 .site--public .site-nav__link:not(.site-nav__link--login):is(:hover,:focus-visible) {
     background-size: calc(100% - var(--space-3)) 2px;
 }
+.site--public .site-nav__link.is-active {
+    color: var(--color-accent);
+    font-weight: 700;
+    background-size: calc(100% - var(--space-3)) 2px;
+}
 @media (max-width: 900px) {
     .site--public .site-nav { max-height: calc(100dvh - 70px); overflow-y: auto; }
 }
@@ -35,6 +40,8 @@
     .site--public .page-reveal { animation: public-enter .55s ease-out var(--enter-delay, 0ms) backwards; }
 }
 @keyframes public-enter { from { opacity: 0; transform: translateY(16px); } }
+.site--public .site__main.page-reveal { animation: public-page-enter .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes public-page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .site--public .site-header__inner { padding-block: var(--space-2); }
 .site--public .site-nav__list { font-size: .925rem; }
 .site--public .site-nav__link--login,

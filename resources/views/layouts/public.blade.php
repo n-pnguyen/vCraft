@@ -24,12 +24,12 @@
             <button class="site-header__toggle" type="button" data-menu-toggle aria-controls="public-menu" aria-expanded="false" hidden>Menu</button>
             <nav class="site-nav" id="public-menu" data-menu aria-label="Điều hướng chính">
                 <ul class="site-nav__list">
-                    <li><a class="site-nav__link" href="{{ route('home') }}">Trang chủ</a></li>
-                    @if (Route::has('map'))<li><a class="site-nav__link" href="{{ route('map') }}">Bản đồ</a></li>@endif
-                    @if (Route::has('workshops.index'))<li><a class="site-nav__link" href="{{ route('workshops.index') }}">Hộ sản xuất</a></li>@endif
-                    @if (Route::has('products.index'))<li><a class="site-nav__link" href="{{ route('products.index') }}">Sản phẩm</a></li>@endif
-                    @if (Route::has('news.index'))<li><a class="site-nav__link" href="{{ route('news.index') }}">Tin tức</a></li>@endif
-                    @if (Route::has('explore'))<li><a class="site-nav__link" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
+                    <li><a class="site-nav__link{{ request()->routeIs('home') ? ' is-active' : '' }}" href="{{ route('home') }}">Trang chủ</a></li>
+                    @if (Route::has('map'))<li><a class="site-nav__link{{ request()->routeIs('map') ? ' is-active' : '' }}" href="{{ route('map') }}">Bản đồ</a></li>@endif
+                    @if (Route::has('workshops.index'))<li><a class="site-nav__link{{ request()->routeIs('workshops.*') ? ' is-active' : '' }}" href="{{ route('workshops.index') }}">Hộ sản xuất</a></li>@endif
+                    @if (Route::has('products.index'))<li><a class="site-nav__link{{ request()->routeIs('products.*', 'categories.*') ? ' is-active' : '' }}" href="{{ route('products.index') }}">Sản phẩm</a></li>@endif
+                    @if (Route::has('news.index'))<li><a class="site-nav__link{{ request()->routeIs('news.*') ? ' is-active' : '' }}" href="{{ route('news.index') }}">Tin tức</a></li>@endif
+                    @if (Route::has('explore'))<li><a class="site-nav__link{{ request()->routeIs('explore') ? ' is-active' : '' }}" href="{{ route('explore') }}">Khám phá cùng linh thú</a></li>@endif
                     @guest
                         @if (Route::has('login'))<li><a class="site-nav__link site-nav__link--login" href="{{ route('login') }}">Đăng nhập / Đăng ký</a></li>@endif
                     @endguest
@@ -50,7 +50,7 @@
             </nav>
         </div>
     </header>
-    <main class="site__main" id="main-content">
+    <main class="site__main page-reveal" id="main-content">
         @yield('content')
     </main>
     <footer class="site-footer">
