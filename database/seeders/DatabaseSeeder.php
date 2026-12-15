@@ -26,7 +26,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->seedDemoLots();
-        $this->call(ProductSeeder::class);
+        $this->call([
+            ProductSeeder::class,
+            QuoteSeeder::class,         // T03: 4 yêu cầu báo giá qua QuoteStateMachine (cần lô của 2 hộ chính)
+        ]);
     }
 
     // Mỗi hộ đã duyệt: 1 lô đã xong + 1 lô đang làm, có các mốc demo.
