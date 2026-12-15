@@ -19,7 +19,7 @@
 .page-transition[data-variant="2"]::before { background: radial-gradient(ellipse at 20% 25%, #d58d9a66 0 2%, transparent 2.5%), radial-gradient(ellipse at 75% 70%, #8ab8b466 0 1.5%, transparent 2%), repeating-linear-gradient(15deg, transparent 0 34px, #fffdf533 36px 39px); }
 .page-transition[data-variant="3"] { background: #f0ded4; color: #8b4d4f; }
 .page-transition[data-variant="3"]::before { background: radial-gradient(ellipse at 30% 65%, #8ab8b455 0 2%, transparent 2.5%), radial-gradient(ellipse at 75% 25%, #d58d9a66 0 1.5%, transparent 2%), repeating-radial-gradient(ellipse at 40% 40%, transparent 0 45px, #fffdf533 47px 50px); }
-.page-transition__lotus { position: absolute; z-index: 1; color: #c87683aa; font: 400 clamp(4rem, 12vw, 10rem) serif; line-height: 1; animation: lotus-drift 12s ease-in-out infinite alternate; }
+.page-transition__lotus { position: absolute; z-index: 1; width: clamp(150px, 23vw, 300px); fill: none; stroke: #c87683aa; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; animation: lotus-drift 12s ease-in-out infinite alternate; }
 .page-transition__lotus--one { top: 12%; left: 12%; }
 .page-transition__lotus--two { right: 12%; bottom: 12%; color: #5b969977; animation-delay: -5s; }
 .page-transition span { position: relative; z-index: 1; font: 700 clamp(2.4rem, 7vw, 5rem) var(--font-heading); letter-spacing: -.06em; text-shadow: 0 8px 30px #32170a44; opacity: 0; transform: scale(.9); }

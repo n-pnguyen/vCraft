@@ -18,7 +18,7 @@
         <canvas class="glaze__base"></canvas>
         <canvas class="glaze__wash"></canvas>
     </div>
-    <div class="page-transition" aria-hidden="true"><i class="page-transition__lotus page-transition__lotus--one">✿</i><i class="page-transition__lotus page-transition__lotus--two">✿</i><span>vCraft</span></div>
+    <div class="page-transition" aria-hidden="true"><svg class="page-transition__lotus page-transition__lotus--one" viewBox="0 0 240 170" focusable="false"><path d="M120 155C73 154 38 135 30 101c29 3 53 13 69 30-13-35-7-65 21-96 28 31 34 61 21 96 16-17 40-27 69-30-8 34-43 53-90 54Z"/><path d="M120 155c-22-29-23-63 0-120 23 57 22 91 0 120Z"/><path d="M30 101c30 2 59 19 90 54M210 101c-30 2-59 19-90 54"/></svg><svg class="page-transition__lotus page-transition__lotus--two" viewBox="0 0 240 170" focusable="false"><path d="M120 155C73 154 38 135 30 101c29 3 53 13 69 30-13-35-7-65 21-96 28 31 34 61 21 96 16-17 40-27 69-30-8 34-43 53-90 54Z"/><path d="M120 155c-22-29-23-63 0-120 23 57 22 91 0 120Z"/><path d="M30 101c30 2 59 19 90 54M210 101c-30 2-59 19-90 54"/></svg><span>vCraft</span></div>
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="site-header__brand" href="{{ route('home') }}">vCraft</a>
