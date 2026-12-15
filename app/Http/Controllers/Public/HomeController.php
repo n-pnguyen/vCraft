@@ -7,8 +7,8 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(): View
+    public function index(\App\Services\PublicNewsService $news): View
     {
-        return view('public.home');
+        return view('public.home', ['headlines' => $news->published()->limit(3)->get()]);
     }
 }
