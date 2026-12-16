@@ -16,6 +16,6 @@ class WorkshopController extends Controller
 
     public function show(Workshop $workshop, WorkshopDirectoryService $service): View
     {
-        return view('public.workshops.show', ['workshop' => $service->findVisible($workshop->id)]);
+        return view('public.workshops.show', $service->showroom($workshop->id));
     }
 }

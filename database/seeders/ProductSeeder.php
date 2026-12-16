@@ -5,14 +5,28 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductionLot;
+use App\Services\ImageProcessor;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class ProductSeeder extends Seeder
 {
-    public function run(): void
+    public string $sourcePath;
+
+    public function __construct()
     {
+        $this->sourcePath = database_path('seeders/images/ba-xoan-trung-bay.jpg');
+    }
+
+    public function run(ImageProcessor $images): void
+    {
+        $source = $this->sourcePath;
+        if (! is_file($source)) {
+            throw new RuntimeException('Không tìm thấy ảnh demo ba-xoan-trung-bay.jpg.');
+        }
+
         // A02, S3-5: 20 sản phẩm mẫu theo docs/08; dữ liệu còn lại là demo.
         $samples = [
             ['Bình men lam Liên Ngư', 'binh-lo', 1850000, true, 'Bình vẽ sen và cá chép bằng nét lam thủ công', 'BT-2026-0001'],
@@ -37,13 +51,14 @@ class ProductSeeder extends Seeder
             ['Chậu cây Mini Office', 'gom-trang-tri', 160000, false, 'Chậu nhỏ cho bàn làm việc', 'BT-2026-0004'],
         ];
 
+        $createdIds = [];
         foreach ($samples as [$name, $categorySlug, $price, $unique, $description, $lotCode]) {
             $lot = ProductionLot::with('workshop.categories')->where('code', $lotCode)->firstOrFail();
             $category = Category::where('slug', $categorySlug)->firstOrFail();
             if (! $lot->workshop->categories->contains('id', $category->id)) {
                 throw new RuntimeException("Danh mục {$categorySlug} không thuộc hộ của lô {$lotCode}.");
             }
-            Product::firstOrCreate(['slug' => Str::slug($name)], [
+            $product = Product::firstOrCreate(['slug' => Str::slug($name)], [
                 'workshop_id' => $lot->workshop_id,
                 'production_lot_id' => $lot->id,
                 'category_id' => $category->id,
@@ -57,6 +72,9 @@ class ProductSeeder extends Seeder
                 'hidden_by_admin' => false,
                 'view_count' => 0,
             ]);
+            if ($product->wasRecentlyCreated) {
+                $createdIds[] = $product->id;
+            }
         }
 
         $lots = ProductionLot::query()->where('status', ProductionLot::STATUS_COMPLETED)
@@ -67,13 +85,45 @@ class ProductSeeder extends Seeder
             throw new RuntimeException('Chưa có lô hoàn thành thuộc hộ đã duyệt có danh mục.');
         }
 
+        // TC27: ít nhất 100 bình lọ công khai thuộc hộ active, không gán lại dữ liệu sẵn có.
+        $category = Category::where('slug', 'binh-lo')->firstOrFail();
+        $eligibleLots = $lots->filter(fn ($lot) => $lot->workshop->categories->contains('id', $category->id))->values();
+        $visibleCount = Product::where('category_id', $category->id)
+            ->where('status', Product::STATUS_PUBLISHED)->where('hidden_by_admin', false)
+            ->whereHas('workshop', fn ($query) => $query->active())->count();
+        $needed = max(0, 100 - $visibleCount);
+        if ($needed > 0 && ($eligibleLots->isEmpty() || Product::count() + $needed > 300)) {
+            throw new RuntimeException('Không thể tạo đủ 100 Bình lọ công khai trong giới hạn 300 sản phẩm; kiểm tra dữ liệu sẵn có.');
+        }
+        for ($index = 0; $index < $needed; $index++) {
+            $lot = $eligibleLots[$index % $eligibleLots->count()];
+            $product = Product::factory()->for($lot)->state([
+                'workshop_id' => $lot->workshop_id,
+                'category_id' => $category->id,
+                'name' => 'Bình gốm men lam mẫu '.($index + 1),
+                'slug' => 'binh-gom-men-lam-mau-'.Str::uuid(),
+                'description' => 'Bình gốm men lam minh họa cho danh mục Bình lọ (dữ liệu demo).',
+                'status' => Product::STATUS_PUBLISHED,
+                'hidden_by_admin' => false,
+            ])->create();
+            $createdIds[] = $product->id;
+        }
+
         $missing = max(0, 300 - Product::count());
         for ($index = 0; $index < $missing; $index++) {
             $lot = $lots[$index % $lots->count()];
-            Product::factory()->for($lot)->state([
+            $product = Product::factory()->for($lot)->state([
                 'workshop_id' => $lot->workshop_id,
                 'category_id' => $lot->workshop->categories->random()->id,
             ])->create();
+            $createdIds[] = $product->id;
         }
+
+        // D21: dùng ảnh trưng bày có nguồn/giấy phép trong manifest, chỉ minh họa demo.
+        Product::whereIn('id', $createdIds)->whereDoesntHave('images')->orderBy('id')->each(function (Product $product) use ($images, $source) {
+            $upload = new UploadedFile($source, 'ba-xoan-trung-bay.jpg', 'image/jpeg', null, true);
+            $image = $images->store($upload, $product, 'products');
+            $image->update(['alt' => 'Ảnh minh họa chung: cửa hàng trưng bày gốm Bát Tràng (dữ liệu demo)']);
+        });
     }
 }

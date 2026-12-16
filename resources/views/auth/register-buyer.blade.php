@@ -8,8 +8,7 @@
 @endpush
 
 @section('content')
-    <section class="auth container">
-        <div class="auth__card">
+    <x-auth-shell>
             <h1 class="auth__title">Đăng ký người mua</h1>
 
             <form class="auth-form" method="POST" action="{{ route('register.buyer.store') }}">
@@ -53,6 +52,5 @@
             </form>
 
             <p class="auth__links">Đã có tài khoản? <a href="{{ route('login') }}">Đăng nhập</a></p>
-        </div>
-    </section>
+    </x-auth-shell>
 @endsection

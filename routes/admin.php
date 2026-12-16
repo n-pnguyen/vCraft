@@ -5,6 +5,7 @@
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ArtisanApprovalController;
+use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ModerationController;
 use Illuminate\Support\Facades\Route;
@@ -29,4 +30,10 @@ Route::prefix('quan-tri')->name('admin.')->middleware(['auth', 'role:admin'])->g
     // Khóa/mở: jQuery $.ajax gửi JSON (409 khi xung đột), form web thì quay lại trang
     Route::patch('/nguoi-dung/{user}/khoa', [UserController::class, 'lock'])->name('users.lock');
     Route::patch('/nguoi-dung/{user}/mo-khoa', [UserController::class, 'unlock'])->name('users.unlock');
+
+    // C02, C03: tin tức cộng đồng; bỏ show vì xem tin ở trang công khai news.show (D18, D26)
+    Route::resource('tin-tuc', NewsController::class)
+        ->except(['show'])
+        ->parameters(['tin-tuc' => 'news'])
+        ->names('news');
 });

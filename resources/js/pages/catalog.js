@@ -27,3 +27,14 @@ catalog?.addEventListener('click', async (event) => {
         link.insertAdjacentText('afterend', ' Không tải được, vui lòng thử lại.');
     }
 });
+
+const filters = document.querySelector('.catalog-filter');
+filters?.addEventListener('submit', event => {
+    event.preventDefault();
+    const url = new URL(filters.action);
+    for (const [key, value] of new FormData(filters)) {
+        if (value && key !== '_token') url.searchParams.set(key, value);
+    }
+    history.replaceState(null, '', url);
+    location.reload();
+});

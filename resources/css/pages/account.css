@@ -1,0 +1,109 @@
+/* T06 · GT 3.8–3.11 */
+.settings {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-4) var(--space-6);
+    align-items: start;
+    overflow-wrap: anywhere;
+}
+.settings [hidden] { display: none; }
+.settings__sidebar, .settings__body { min-width: 0; }
+.settings h1, .settings h2 { margin: 0 0 var(--space-3); font-size: 1.7rem; }
+.settings p { color: var(--color-muted); }
+.settings__search, .settings select {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    color: inherit;
+    min-height: 44px;
+}
+.settings__search { width: 100%; }
+.settings nav { margin-block: var(--space-3); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+.settings nav a, .settings__logout, .settings__reset {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: transparent;
+    color: inherit;
+    border: 0;
+    text-decoration: none;
+    font-size: .89rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    cursor: pointer;
+}
+.settings svg { flex-shrink: 0; }
+.settings nav a:hover, .settings nav [aria-current], .settings__reset {
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    color: var(--color-primary);
+}
+.settings nav [aria-current] { font-weight: 600; }
+.settings__logout { color: var(--color-danger); }
+.settings__sidebar form { border-top: 1px solid var(--color-line); }
+.settings__body {
+    padding: clamp(16px, 4vw, 48px);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+}
+.settings__identity, .settings__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+}
+.settings__identity span {
+    background: var(--color-primary);
+    color: var(--color-surface);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font: 700 1.6rem var(--font-heading);
+}
+.settings__identity strong { font-size: 1.2rem; }
+.settings__row { justify-content: space-between; }
+.settings .auth-form, .settings__reset { margin-top: var(--space-4); }
+.site--public .settings .auth-form__submit { align-self: start; width: auto; }
+.settings__themes { border: 0; padding: 0; margin: var(--space-4) 0; min-width: 0; display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-2); }
+.settings__themes label { cursor: pointer; font-size: .85rem; }
+.settings__swatch {
+    display: block;
+    height: 72px;
+    margin-block: var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg,#e7dacb 28%,#fffaf4 28%);
+}
+.settings__swatch--dark { background: linear-gradient(90deg,#261e18 28%,#473c34 28%); }
+.settings__swatch--system { background: linear-gradient(120deg,#fffaf4 50%,#352d27 50%); }
+.settings__themes label:has(:checked) span { outline: 2px solid var(--color-primary); }
+.settings input[role=switch] {
+    appearance: none;
+    width: 46px;
+    height: 26px;
+    border-radius: 20px;
+    cursor: pointer;
+    background: var(--color-muted);
+    padding: 3px;
+}
+.settings input[role=switch]::after { content: ""; display: block; background: var(--color-surface); width: 20px; height: 20px; border-radius: 50%; }
+.settings input[role=switch]:checked { background: var(--color-primary); }
+.settings input[role=switch]:checked::after { transform: translateX(20px); }
+.settings__feedback:empty { display: none; }
+.settings .settings__notice { background: var(--color-bg); padding: var(--space-3); color: var(--color-primary); }
+@media (min-width: 800px) {
+    .settings { grid-template-columns: minmax(245px, 26%) 1fr; gap: clamp(24px, 5vw, 80px); padding-block: var(--space-6); max-width: 1100px; }
+    .settings nav { grid-template-columns: 1fr; }
+    .settings nav a { padding: 12px; }
+}
+@media (max-width: 799px) {
+    .settings__sidebar { position: relative; }
+    .settings__sidebar form { position: absolute; right: 0; top: 0; border: none; }
+    .settings nav { margin-bottom: 0; }
+}

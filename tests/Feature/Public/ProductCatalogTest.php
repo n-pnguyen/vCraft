@@ -25,6 +25,10 @@ class ProductCatalogTest extends TestCase
             Product::factory()->create(['workshop_id' => $workshop->id, 'name' => $name, 'status' => $status, 'hidden_by_admin' => $hidden]);
         }
         $this->get(route('products.index'))->assertOk()->assertSee('Cong khai')->assertDontSee('An trang thai')->assertDontSee('An quan tri')->assertDontSee('Chua duyet')->assertDontSee('Da khoa');
+        $this->getJson(route('ajax.suggest', ['q' => 'a', 'loai' => 'san-pham']))
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.name', 'Cong khai');
+        $this->get(route('search', ['q' => 'khai']))->assertOk()->assertSee('Cong khai');
+        $this->get(route('search', ['q' => $active->name, 'loai' => 'ho']))->assertOk()->assertSee($active->slug);
         $this->get(route('ajax.products.index'))->assertOk()->assertSee('Cong khai')->assertDontSee('Da khoa');
     }
 
