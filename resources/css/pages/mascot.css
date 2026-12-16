@@ -64,12 +64,17 @@
 .mascot__ranks li { padding-block:5px; }
 
 .mascot-page { max-width:1180px; }
-.game-lobby { display:grid; gap:var(--space-4); }
+.game-lobby { display:grid; gap:var(--space-4); position:relative; }
 .game-lobby__hero {
-    display:flex; align-items:end; min-height:480px; padding:clamp(24px,5vw,72px);
+    display:flex; align-items:end; min-height:540px; padding:clamp(24px,5vw,72px); position:relative;
     border-radius:var(--radius-lg); overflow:hidden; color:#fff8ee;
-    background:linear-gradient(85deg,#21170eea,#261a1094 58%,#261a1030),var(--quiz-cover) 62% center/cover;
+    background:linear-gradient(85deg,#21170ef5 0%,#261a10b8 48%,#261a1030 90%),var(--quiz-cover) 62% center/cover;
+    box-shadow:0 24px 55px rgb(75 46 25 / 16%);
 }
+.game-lobby__hero::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:.32; background:radial-gradient(circle at 82% 20%,#f4cf9d 0 1px,transparent 2px),radial-gradient(circle at 72% 72%,#f4cf9d 0 1px,transparent 2px),repeating-radial-gradient(ellipse at 80% 50%,transparent 0 38px,#e8bd8c26 40px 42px); background-size:120px 120px,180px 180px,auto; }
+.game-lobby__hero::after { content:'✦  HỌC • CHƠI • GIỮ LỬA LÀNG NGHỀ'; position:absolute; right:28px; top:24px; color:#f6d9b4aa; font-size:.68rem; letter-spacing:.15em; }
+.game-lobby__portrait { position:absolute; right:8%; bottom:-8px; width:clamp(160px,22vw,270px); filter:drop-shadow(0 18px 20px #160c0880); opacity:.95; }
+.game-lobby__portrait .mascot__avatar { width:100%; aspect-ratio:1; }
 .game-lobby__copy { max-width:43ch; }
 .game-lobby__label { text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; font-weight:700; }
 .game-lobby h1 { margin:var(--space-3) 0; font-size:clamp(3.2rem,6vw,6rem); line-height:1; letter-spacing:-.04em; color:inherit; }
@@ -82,6 +87,7 @@
 }
 .game-lobby__hero button:hover { background:#763017; }
 .game-lobby__side { padding:clamp(20px,3vw,38px); border-radius:var(--radius-lg); background:var(--color-surface); border:1px solid var(--color-line); }
+.game-lobby__side { box-shadow:0 18px 40px rgb(75 46 25 / 8%); background:linear-gradient(160deg,#fffefa,#f5eee3); }
 .game-lobby__guide { display:flex; gap:12px; align-items:center; }
 .game-lobby__guide .mascot__avatar { width:86px; flex:none; }
 .game-lobby__side small { color:var(--color-muted); }
@@ -91,6 +97,8 @@
 .game-lobby__side ol { max-height:200px; overflow:auto; padding-left:24px; }
 .game-lobby__side li { padding:6px; border-bottom:1px solid var(--color-line); }
 .game-lobby__side li b { float:right; }
+.game-lobby__side h3 { font-size:1.45rem; }
+.game-lobby__side::after { content:'Bát Tràng · Hà Nội'; display:block; margin-top:24px; padding-top:16px; border-top:1px dashed var(--color-line); color:var(--color-muted); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
 .mascot__companion { display:grid; gap:8px; justify-items:center; text-align:center; }
 .mascot__companion .mascot__avatar { width:84px; }
 .mascot__companion .mascot__hint { background:var(--color-surface); border:1px solid var(--color-line); }
@@ -109,7 +117,9 @@
     .mascot--full .mascot__companion .mascot__avatar { width:min(100%,145px); }
 }
 @media(max-width:799px) {
-    .game-lobby__hero { min-height:365px; }
+    .game-lobby__hero { min-height:500px; }
+    .game-lobby__portrait { right:8%; top:26px; bottom:auto; width:120px; }
+    .game-lobby__hero::after { right:18px; top:160px; font-size:.58rem; writing-mode:vertical-rl; }
     .mascot__companion { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; }
     .mascot__companion .mascot__avatar { width:62px; }
     .mascot__companion .mascot__hint { order:2; width:100%; }
