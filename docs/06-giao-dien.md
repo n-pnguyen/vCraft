@@ -141,7 +141,7 @@ Các ảnh PNG dưới đây thể hiện bố cục dự kiến ở màn hình 
 
 ## Hướng dẫn responsive và kiểm tra (S0-3, T06)
 
-Chuyển cảnh T06 dùng lớp phủ men gốm có hoa sen và gợn nước. Lớp phủ mặc định ẩn khi JavaScript chưa chạy, xuất hiện khi có lớp `js`, tự tắt sau khi vào trang và chuyển liên kết nội bộ trong tối đa 160ms. Ctrl/Cmd-click mở tab mới được giữ nguyên. Người dùng bật giảm chuyển động sẽ không thấy animation.
+Chuyển cảnh T06 ở trang chủ dùng ảnh cửa trượt có hoa sen và gốm Bát Tràng. Lớp phủ mặc định ẩn khi JavaScript chưa chạy; khi tải trang chủ, cửa giữ nguyên cho tới khi người dùng bấm/chạm để mở. Gợi ý chỉ hiện sau 20 giây nếu cửa chưa mở. Các trang khác không dùng cửa trượt; người dùng bật giảm chuyển động sẽ không thấy animation.
 
 - Thiết kế mobile-first; kiểm tra 375px, 768px và 1440px, không có cuộn ngang. Các điểm ngắt theo Mục 10 là 600px, 900px và 1200px.
 - Trên điện thoại: menu thu gọn; các khối ảnh và nội dung xếp dọc; lưới danh mục hai cột; bộ lọc và bảng so sánh phải thao tác được trên màn hình nhỏ.
@@ -165,6 +165,6 @@ Mở https://excalidraw.com, chọn Open, sau đó chọn tệp `.excalidraw` t�
 - [08-admin](wireframes/08-admin.excalidraw)
 - [09-kham-pha-linh-thu](wireframes/09-kham-pha-linh-thu.excalidraw)
 
-T06: Chuyển trang luân phiên ba biến thể rèm mở, vòng nước và mờ men gốm trong phiên trình duyệt. Nền dùng biến màu kem/nâu/xanh men; hoa sen nét mảnh. Hiệu ứng vào 650ms, rời trang tối đa 160ms. Overlay mặc định ẩn, không bắt chuột, tắt khi giảm chuyển động hoặc tùy chọn motion tắt. Ctrl/Cmd-click giữ hành vi trình duyệt; Back/Forward khôi phục trạng thái overlay.
+T06: Trang chủ dùng cửa trượt hai cánh từ ảnh gốm; cửa mở chậm khoảng 3 giây sau thao tác bấm/chạm. Overlay mặc định ẩn khi JavaScript chưa chạy, không xuất hiện ở trang khác và tắt khi giảm chuyển động hoặc tùy chọn motion tắt.
 
 B11: sảnh dùng tông men gốm và chân dung Bé Bình Gốm. Màn chơi có thẻ câu hỏi, đáp án hai cột trên desktop, một cột ở 375px; lời giải có màu trạng thái và màn tổng kết riêng. Chuyển câu dùng hiệu ứng nhẹ, tôn trọng reduced-motion. Bảng xếp hạng tiếp tục lưu tại trình duyệt.
