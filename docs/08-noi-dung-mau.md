@@ -228,6 +228,14 @@ Buổi chiều, các sản phẩm đủ khô được chuyển sang khu trang tr
 Nhật ký sản xuất không làm đôi tay người thợ bớt thủ công. Nó giúp người mua nhìn thấy thời gian, sự kiên nhẫn và trách nhiệm nằm phía sau một sản phẩm tưởng như rất quen thuộc. Khi quét QR, khách không chỉ thấy chiếc ấm đã hoàn thiện mà còn thấy hành trình của đất qua từng ngày trong xưởng.
 
 > Bài viết và nhân vật là dữ liệu hư cấu phục vụ demo vCraft.
+
+#### Bài 3: Giữ nét riêng trong từng chiếc bình
+
+Trong câu chuyện demo, Bà Xoan chọn một dáng bình phù hợp trước khi nghĩ đến họa tiết. Đường nét của hoa sen và cá chép được phác bằng tay để mỗi chiếc bình có một điểm khác biệt, dù cùng thuộc một lô sản xuất.
+
+Sau khi vẽ, sản phẩm được phủ men và đưa đi nung. Xưởng ghi lại các bước bằng ngày tháng và ảnh minh họa để khách có thể theo dõi hành trình của chiếc bình qua mã QR.
+
+> Bài viết và nhân vật là dữ liệu hư cấu phục vụ demo vCraft.
 ## 3. Xưởng gốm Ông Lý
 
 > **Dữ liệu hư cấu phục vụ demo:** Ông Lý, xưởng, địa chỉ, sản phẩm, chứng nhận và các lô bên dưới không đại diện cho cơ sở có thật. Ảnh Wikimedia chỉ minh họa hoạt động gốm tại Bát Tràng.
@@ -364,6 +372,14 @@ Theo câu chuyện demo, xưởng Ông Lý dùng mẫu chuẩn để các sản 
 Nếu một chiếc cốc bị lệch dáng từ lúc tạo hình, việc in logo chính xác cũng không thể làm nó đạt chuẩn. Nếu sản phẩm chưa khô đều, quá trình nung có thể tạo vết nứt. Mỗi mốc trong nhật ký sản xuất giúp xưởng phát hiện vấn đề sớm và giải thích nguyên nhân khi một phần lô không đạt.
 
 vCraft ghi lại cả phần thủ công và phần quản lý. Người xem có thể thấy ảnh của từng giai đoạn, nguồn nguyên liệu, ngày nung và các sản phẩm thuộc cùng lô. Nhờ đó, một đơn hàng số lượng lớn không trở thành một khối dữ liệu vô danh; nó vẫn cho thấy những công đoạn và con người đứng phía sau.
+
+> Nội dung và nhân vật là dữ liệu hư cấu phục vụ demo.
+
+#### Bài 3: Một lô quà tặng có thể truy xuất
+
+Trong kịch bản demo, xưởng Ông Lý chuẩn bị mẫu cốc có logo để khách xem trước. Khi mẫu được thống nhất, xưởng ghi lại các công đoạn tạo hình, trang trí và nung theo từng mốc của lô sản xuất.
+
+Thông tin nguyên liệu và ảnh minh họa được gắn với nhật ký lô. Người mua có thể mở trang truy xuất để xem hành trình sản xuất, còn việc phân bổ số lượng giữa các hộ được theo dõi qua yêu cầu báo giá.
 
 > Nội dung và nhân vật là dữ liệu hư cấu phục vụ demo.
 

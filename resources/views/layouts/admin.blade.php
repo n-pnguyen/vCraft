@@ -40,6 +40,11 @@
                        href="{{ route('admin.users.index') }}">Người dùng</a>
                     <a class="nav-link @if (request()->routeIs('admin.news.*')) active fw-semibold @endif"
                        href="{{ route('admin.news.index') }}">Tin tức</a>
+                    <a class="nav-link @if (request()->routeIs('admin.quotes.*')) active fw-semibold @endif"
+                       href="{{ route('admin.quotes.index') }}">Báo giá</a>
+                    {{-- D27: menu Kiểm duyệt sản phẩm, lô (C04) --}}
+                    <a class="nav-link @if (request()->routeIs('admin.moderation.*')) active fw-semibold @endif"
+                       href="{{ route('admin.moderation.index') }}">Kiểm duyệt</a>
                 </nav>
             </aside>
 
