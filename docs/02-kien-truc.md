@@ -78,7 +78,7 @@ resources/
          admin/ errors/
 routes/  web.php (chỉ require public.php, auth.php, artisan.php, buyer.php, admin.php, ajax.php)  api.php
 database/ migrations/ seeders/ factories/
-tools/   import_workshops.php (MySQLi)  data/workshops.csv
+tools/   import_workshops.php (MySQLi)  data/workshops.csv  data/workshops-loi.csv (TC30)
 docs/    01 → 09
 ```
 
@@ -136,9 +136,8 @@ Tệp được nhắc thêm trong mô tả task (HD Mục 12), chưa có trong c
 | `App\Services\WorkshopMapService` | `workshops(bool $openOnly = false): Collection` | Dữ liệu ghim cho `GET /api/v1/workshops/map` (`Api\V1\WorkshopMapController`, `?open=1` → `$openOnly`), trả `{"data": [...]}`. Chỉ lấy hộ đã duyệt (`approved_at` khác null), có `latitude`/`longitude`, user `active` (D12); `$openOnly` lọc `is_open_for_visit`; sắp theo `name`; `->with('images')` lấy 1 ảnh đầu. Mỗi phần tử: `slug`, `name`, `lat`, `lng`, `is_open`, `opening_hours`, `style`, `thumb` (URL ảnh thumb hoặc null), `short_intro`, `url` (showroom, null khi chưa có route `workshops.show`) | S1-3 |
 | `App\Services\WorkshopDirectoryService` | `paginate(): LengthAwarePaginator`; `findVisible(int $id): Workshop` | Danh sách và showroom hộ công khai (`Public\WorkshopController`: `workshops.index` `/ho-san-xuat`, `workshops.show` `/ho-san-xuat/{workshop:slug}`). Chỉ lấy hộ đã duyệt (`approved_at` khác null) và user `active` (D12); `->with('images')` lấy 1 ảnh đầu theo `sort_order`. `paginate()` sắp theo `name`, `id`, `->paginate(24)`; `findVisible()` hộ không hiển thị → 404 | S1-4 |
 | `App\Services\WorkshopDirectoryService` | `showroom(int $id): array` | Hộ active, ảnh và chứng nhận. Sản phẩm theo N3, bài đã đến ngày đăng và lô công khai chưa bị ẩn, phân trang riêng từng mục. | S2-5 |
-
 | `App\Repositories\StatsRepository` | `incrementView(int $id): void` | PDO: `UPDATE products SET view_count = view_count + 1 WHERE id = ?` (GT 7.3.4); ID sản phẩm công khai. `ProductCatalogService::recentlyViewed` dùng cookie `vc_recent` (6 ID, 30 ngày) | S2-6 |
-| | 4 truy vấn thống kê, **tên hàm chưa chốt** | `$pdo = DB::connection()->getPdo()`, `prepare` + `execute([...])` + `fetch(PDO::FETCH_ASSOC)`; số hộ theo trạng thái, yêu cầu theo trạng thái, sản phẩm theo danh mục, đăng nhập sai 24h. Không dùng Eloquent trong lớp này | S3-3 |
+| | `workshopsByStatus(): array`; `quotesByStatus(): array`; `productsByCategory(): array`; `failedLoginsLast24h(): int`; `const FAILED_LOGIN_ALERT = 20` | `$pdo = DB::connection()->getPdo()`, `prepare` + `execute([...])` + `fetch(PDO::FETCH_ASSOC)`, không dùng Eloquent trong lớp này (GT 7.3). `workshopsByStatus`: `workshops` INNER JOIN `users`, `role = artisan`, đếm theo `users.status` (D28), trả đủ pending/active/locked/rejected; `quotesByStatus`: đủ 7 trạng thái; trạng thái chưa có = 0. `productsByCategory`: LEFT JOIN `categories` (danh mục chưa có sản phẩm = 0), mảng `{name, slug, total}` theo `sort_order`. `failedLoginsLast24h`: `action = 'login_failed'` và `created_at >= ?` với mốc `now()->subDay()` tính ở PHP (múi giờ app), không dùng `NOW()` của MySQL. `Admin\DashboardController` hiện cảnh báo đỏ khi số lần sai > `FAILED_LOGIN_ALERT` (GT 8.2.3) | S3-3 |
 | `App\Exceptions\InvalidQuoteTransition` extends `RuntimeException` | `const CODE = 'QUOTE_LOCKED'`; `render(Request $request): JsonResponse\|RedirectResponse`. Thông điệp do `transition()` tạo: `Không thể chuyển yêu cầu {code} từ "{from}" sang "{to}".` | Laravel tự gọi `render()` của lớp ngoại lệ, không khai báo trong `bootstrap/app.php`. `expectsJson()` → **409** JSON `{"message": ..., "code": "QUOTE_LOCKED"}`; còn lại → `back()->withInput()->withErrors(['quote' => ...])` (D13) | S2-1 |
 
 Bảng chuyển trạng thái của `QuoteStateMachine` (chi tiết ở docs/04). Trong code, khóa và giá trị dùng hằng `QuoteRequest::STATUS_*` (`STATUS_DRAFT = 'draft'`…), giá trị giống hệt bảng dưới:
