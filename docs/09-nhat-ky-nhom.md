@@ -494,3 +494,26 @@
   - TV1: gộp main vào #68 (`feature/S3-3-C06-thong-ke-nhat-ky`), merge #68 rồi #67; review + merge #60; `feature/S3-3-B01-quan-tri-danh-muc-cau-hoi` hoặc ghi quyết định bỏ; `feature/S3-5-B05-seed-bao-gia`; bật branch protection.
   - TV2: sửa #77 (lớp chuyển cảnh không chặn trang khi chưa có JS, dùng biến màu, cập nhật docs/06); `feature/S3-2-B10-api-cong-khai` nếu nhóm chốt làm; responsive 375px toàn trang công khai.
   - TV3: review #60, #68, #77; chạy checklist docs/07 mục 14 trên main, ghi lỗi thành nhánh `fix/S3-5-...`.
+
+### 16/12/2026 – Sprint 3
+- Đã làm (merge vào main qua PR, từ tối 15/12):
+  - TV1: #60 `feature/S2-4-C05-giam-sat-bao-gia` (giám sát báo giá, mời thêm hộ, hủy yêu cầu – C05, merge 6fbd6c1). **S2-4 xong.** #79 `feature/S3-5-B05-seed-bao-gia` (`QuoteSeeder` 4 yêu cầu qua `QuoteStateMachine`, merge c5c9ba9). Nhánh đã xóa.
+  - Chạy thử trên MariaDB 10.11 (main c5c9ba9): `migrate:fresh --seed` không lỗi (15 user, 10/11 hộ đã duyệt, 24 lô / 4 công khai, 300 sản phẩm, 6 bài viết, 12 tin, 30 câu hỏi; 4 yêu cầu báo giá: 1 `draft`, 1 `bidding` có 3 chào giá, 1 `in_production`, 1 `delivered` – khớp docs/03 mục 7.6; 15 dòng `quote_status_logs`); `route:list` 113 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 191/191.
+- Đang làm (PR mở; gộp thử lần lượt #68 → #67 → #77 với main: không xung đột, test 204 rồi 207/207 đạt, build đạt, `tools/import_workshops.php` thêm 5 hộ):
+  - TV1: #68 `feature/S3-3-C06-thong-ke-nhat-ky` (đã gộp main, giữ cả `incrementView()` và 4 truy vấn PDO; chưa review).
+  - TV2: #77 `feature/S3-2-B02-ban-do-fullscreen` (bản đồ toàn màn hình, cửa trượt trang chủ T06, thêm `api.v1.workshops.show`, `api.v1.products.index`, `api.v1.lots.show` – B10, B01, B07; chưa review).
+  - TV3: #67 `docs/S3-3-C06-tc30-import-csv` (chờ #68).
+- Trễ so với lịch (đóng băng 17/12): S3-3 (C06) và API `/api/v1` chưa lên main; chưa có nhánh `admin.categories.*` (B01), `admin.quiz.*` (B11); S3-4 rà bảo mật chưa có nhánh (kiểm tra tĩnh: `Options -Indexes`, `delivery_address` cast `encrypted`, cookie `http_only` + `lax`, không `{!!` in dữ liệu, không SQL raw – đều đạt); docs/07: 0/41 ca có kết quả ở cột "Đạt?" dù docs/07 ghi chạy lần cuối 16/12.
+- Vi phạm quy trình Git: #60 tác giả tự merge, 0 review, tiêu đề tự sinh, mô tả trống; #79 merge không có review chính thức; #77 gộp việc T06 + API B10 vào nhánh B02, commit tiếng Anh không mã task; main chưa bật branch protection.
+- Ghi chú trưởng nhóm (N1–N5): đã xong hết (N1, N2, N4 từ trước; N3 #71, #72; N5 #70). Không nhắc nữa.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 4 · Thấp 22):
+  - [TB] docs/05 mục 9.5 có `admin.categories.*` (B01) và `admin.quiz.*` (B11) nhưng code chưa có, chưa có nhánh, mai đóng băng – cần họp chốt: ghi quyết định bỏ (danh mục cố định 7, câu hỏi do seed) và xóa khỏi docs/05 – TV1.
+  - [TB] API `/api/v1` 3 route chỉ có trên #77; docs/05 ghi `api.v1.workshops.show` dùng `WorkshopMapController`, #77 dùng `WorkshopApiController`; docs/02 chưa có 3 controller mới – TV2.
+  - [TB] #77: ảnh cửa `public/images/cua-sen.png` 2,4 MB (PNG 1672×941) và bản trùng `Cua_truot.png` 2,4 MB ở thư mục gốc không dùng; cửa chỉ đóng lại sau khi ảnh tải xong (trang đã hiện rồi mới bị phủ) và bắt bấm mở ở mọi lần vào trang chủ – trái docs/07 mục 14.3 (Lighthouse, ảnh nhẹ) – TV2.
+  - [TB] docs/07: cột "Đạt?" trống cả 41 ca, checklist mục 14 chưa đánh dấu – TV3.
+  - [Thấp] 21 mục giữ từ trước (đã đóng: xung đột #68, thiếu `QuoteSeeder`, lớp chuyển cảnh phủ trang khi chưa có JS, mã màu cứng ở #77) + 1 mới: commit #77 không có mã task.
+- Quyết định/thay đổi thiết kế phát hiện được: docs/05 mục 9.5 ghi rõ tham số `admin.quotes.*` (lọc `?trang-thai=&loai=&q=`, body `workshop_ids`, `reason`); docs/03 thêm action `workshop_invited`; docs/02 thêm `QuoteMonitorService`; `QuoteSeeder` chạy qua service thật (không gán `status` trực tiếp); #77: cửa trượt trang chủ chờ người dùng bấm, tắt khi giảm chuyển động.
+- Việc ngày mai (17/12, đóng băng):
+  - TV1: review + merge #68 rồi #67; họp chốt B01/B11 quản trị, ghi D29 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist bảo mật docs/07 mục 14.2 trên main (APP_DEBUG, 419, TC14), lỗi thì `fix/S3-4-...`; bật branch protection.
+  - TV2: sửa #77 (ảnh cửa ≤ 300 KB, xóa `Cua_truot.png`, cửa chỉ hiện lần đầu trong phiên, sửa docs/05 + docs/02) rồi nhờ review và merge; kiểm tra 375px theo docs/07 mục 14.4.
+  - TV3: review #68, #77; sau khi merge chạy 41 ca docs/07 trên main, ghi cột "Đạt?" trên `docs/S3-5-T09-ket-qua-kiem-thu`; chuẩn bị checklist ngày demo (in nhãn QR).
