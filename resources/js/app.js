@@ -40,18 +40,46 @@ const publicSite = document.querySelector('.site--public');
 if (publicSite) {
     const transition = document.querySelector('.page-transition');
     document.documentElement.classList.add('js');
-    if (transition) transition.dataset.variant = String((location.pathname.length + new Date().getDate()) % 3 + 1);
-    requestAnimationFrame(() => transition?.classList.add('page-transition--ready'));
-    document.addEventListener('click', (event) => {
-        const link = event.target.closest('a[href]');
-        if (!link || !transition || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
-        const target = new URL(link.href, location.href);
-        if (target.origin !== location.origin || target.pathname === location.pathname) return;
-        event.preventDefault();
-        transition.classList.remove('page-transition--ready');
-        transition.classList.add('page-transition--leaving');
-        window.setTimeout(() => { location.href = link.href; }, 160);
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) transition?.remove();
     });
+    if (location.pathname === '/') {
+        const doorImage = new Image();
+        doorImage.src = '/images/cua-sen.png';
+        doorImage.decode().then(() => {
+            if (!transition || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off') {
+                transition?.remove();
+                return;
+            }
+            // GT 4.4.4: Chờ người dùng bấm mở cửa, hỗ trợ bàn phím.
+            const openButton = document.createElement('button');
+            openButton.type = 'button';
+            openButton.className = 'page-transition__open';
+            openButton.setAttribute('aria-label', 'Mở cửa khám phá làng gốm');
+            const hint = document.createElement('span');
+            hint.className = 'page-transition__hint';
+            hint.textContent = 'Chạm nhẹ để khám phá';
+            openButton.append(hint);
+            transition.removeAttribute('aria-hidden');
+            transition.append(openButton);
+            transition.classList.add('page-transition--waiting');
+            const hintTimer = window.setTimeout(() => {
+                if (transition.isConnected && transition.classList.contains('page-transition--waiting')) {
+                    openButton.classList.add('page-transition__open--hint-visible');
+                }
+            }, 20000);
+            openButton.focus({ preventScroll: true });
+            openButton.addEventListener('click', () => {
+                window.clearTimeout(hintTimer);
+                openButton.remove();
+                transition.classList.remove('page-transition--waiting');
+                transition.classList.add('page-transition--ready');
+                window.setTimeout(() => transition.remove(), 3100);
+            }, { once: true });
+        }).catch(() => transition?.remove());
+    } else {
+        transition?.remove();
+    }
     const defaults = { theme: 'system', size: 'normal', motion: true, glow: true };
     const key = 'vcraft.preferences.v1';
     const system = matchMedia('(prefers-color-scheme: dark)');

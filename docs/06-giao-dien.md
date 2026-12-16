@@ -165,4 +165,6 @@ Mở https://excalidraw.com, chọn Open, sau đó chọn tệp `.excalidraw` t�
 - [08-admin](wireframes/08-admin.excalidraw)
 - [09-kham-pha-linh-thu](wireframes/09-kham-pha-linh-thu.excalidraw)
 
+T06: Chuyển trang luân phiên ba biến thể rèm mở, vòng nước và mờ men gốm trong phiên trình duyệt. Nền dùng biến màu kem/nâu/xanh men; hoa sen nét mảnh. Hiệu ứng vào 650ms, rời trang tối đa 160ms. Overlay mặc định ẩn, không bắt chuột, tắt khi giảm chuyển động hoặc tùy chọn motion tắt. Ctrl/Cmd-click giữ hành vi trình duyệt; Back/Forward khôi phục trạng thái overlay.
+
 B11: sảnh dùng tông men gốm và chân dung Bé Bình Gốm. Màn chơi có thẻ câu hỏi, đáp án hai cột trên desktop, một cột ở 375px; lời giải có màu trạng thái và màn tổng kết riêng. Chuyển câu dùng hiệu ứng nhẹ, tôn trọng reduced-motion. Bảng xếp hạng tiếp tục lưu tại trình duyệt.
