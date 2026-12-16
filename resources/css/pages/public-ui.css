@@ -11,7 +11,8 @@
     isolation: isolate;
     accent-color: var(--color-primary);
 }
-.page-transition { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; overflow: hidden; background: #e9dfd0; color: #70402d; pointer-events: none; transform: translateY(0); }
+.page-transition { position: fixed; inset: 0; z-index: 2000; display: none; place-items: center; overflow: hidden; background: var(--color-bg, #e9dfd0); color: var(--color-primary, #70402d); pointer-events: none; transform: translateY(0); }
+.js .page-transition { display: grid; }
 .page-transition::before, .page-transition::after { position: absolute; content: ''; pointer-events: none; }
 .page-transition::before { inset: -30%; background: radial-gradient(ellipse at 25% 30%, #d58d9a55 0 2%, transparent 2.5%), radial-gradient(ellipse at 75% 65%, #8ab8b455 0 1.5%, transparent 2%), repeating-radial-gradient(ellipse at 50% 50%, transparent 0 38px, #fffdf533 40px 42px); animation: glaze-orbit 12s ease-in-out infinite alternate; }
 .page-transition::after { width: 150vw; height: 34vh; bottom: -16vh; left: -25vw; border-radius: 50%; background: repeating-radial-gradient(ellipse at center, transparent 0 18px, #568f9b33 20px 23px); transform: rotate(-7deg); animation: water-ripple 12s ease-in-out infinite alternate; }

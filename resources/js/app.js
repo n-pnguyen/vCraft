@@ -39,17 +39,18 @@ if (accountMenu && accountToggle && accountPanel) {
 const publicSite = document.querySelector('.site--public');
 if (publicSite) {
     const transition = document.querySelector('.page-transition');
+    document.documentElement.classList.add('js');
     if (transition) transition.dataset.variant = String((location.pathname.length + new Date().getDate()) % 3 + 1);
     requestAnimationFrame(() => transition?.classList.add('page-transition--ready'));
     document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');
-        if (!link || !transition || event.defaultPrevented || event.button !== 0 || link.target === '_blank' || link.hasAttribute('download')) return;
+        if (!link || !transition || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
         const target = new URL(link.href, location.href);
         if (target.origin !== location.origin || target.pathname === location.pathname) return;
         event.preventDefault();
         transition.classList.remove('page-transition--ready');
         transition.classList.add('page-transition--leaving');
-        window.setTimeout(() => { location.href = link.href; }, 650);
+        window.setTimeout(() => { location.href = link.href; }, 160);
     });
     const defaults = { theme: 'system', size: 'normal', motion: true, glow: true };
     const key = 'vcraft.preferences.v1';

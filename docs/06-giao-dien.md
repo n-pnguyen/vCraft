@@ -141,6 +141,8 @@ Các ảnh PNG dưới đây thể hiện bố cục dự kiến ở màn hình 
 
 ## Hướng dẫn responsive và kiểm tra (S0-3, T06)
 
+Chuyển cảnh T06 dùng lớp phủ men gốm có hoa sen và gợn nước. Lớp phủ mặc định ẩn khi JavaScript chưa chạy, xuất hiện khi có lớp `js`, tự tắt sau khi vào trang và chuyển liên kết nội bộ trong tối đa 160ms. Ctrl/Cmd-click mở tab mới được giữ nguyên. Người dùng bật giảm chuyển động sẽ không thấy animation.
+
 - Thiết kế mobile-first; kiểm tra 375px, 768px và 1440px, không có cuộn ngang. Các điểm ngắt theo Mục 10 là 600px, 900px và 1200px.
 - Trên điện thoại: menu thu gọn; các khối ảnh và nội dung xếp dọc; lưới danh mục hai cột; bộ lọc và bảng so sánh phải thao tác được trên màn hình nhỏ.
 - Trang truy xuất ưu tiên điện thoại; ảnh, dòng thời gian và nút chia sẻ nằm trong chiều rộng màn hình.
