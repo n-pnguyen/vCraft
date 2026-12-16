@@ -10,6 +10,7 @@
 @section('content')
     <x-auth-shell>
             <h1 class="auth__title">Đăng ký người mua</h1>
+            <p class="auth__lead">Tạo tài khoản để kết nối cùng những người làm gốm.</p>
 
             <form class="auth-form" method="POST" action="{{ route('register.buyer.store') }}">
                 @csrf

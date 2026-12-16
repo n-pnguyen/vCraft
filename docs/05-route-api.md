@@ -256,7 +256,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
 | Phương thức + URL | Tên route | Controller | Mô tả | Mã trạng thái | ID |
 | --- | --- | --- | --- | --- | --- |
 | GET `/api/v1/workshops/map?open=1` | api.v1.workshops.map | Api\V1\WorkshopMapController | Ghim bản đồ (chỉ hộ active: `workshops.approved_at` khác null và `users.status = active`, D12) | 200 | T05, B02 |
-| GET `/api/v1/workshops/{slug}` | api.v1.workshops.show | Api\V1\WorkshopMapController | Thông tin vắn tắt 1 hộ | 200, 404 | B10 |
+| GET `/api/v1/workshops/{slug}` | api.v1.workshops.show | Api\V1\WorkshopApiController | Thông tin vắn tắt 1 hộ | 200, 404 | B10 |
 | GET `/api/v1/products?category=&workshop=&q=&page=` | api.v1.products.index | Api\V1\ProductApiController | Danh sách sản phẩm phân trang | 200 | B01 |
 | GET `/api/v1/lots/{qr_token}` | api.v1.lots.show | Api\V1\LotApiController | Toàn bộ hành trình lô (mốc, ảnh, nguyên liệu) | 200, 404 | B07 |
 | GET `/api/v1/quiz?limit=10` | api.v1.quiz.index | Api\V1\QuizController | Câu hỏi linh thú (không kèm đáp án) | 200 | B11 |

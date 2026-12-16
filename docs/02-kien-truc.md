@@ -54,7 +54,7 @@ app/
     Admin/    DashboardController, ArtisanApprovalController, UserController,
               NewsController, CategoryController, QuoteMonitorController,
               ModerationController, ActivityLogController, QuizQuestionController
-    Api/V1/   WorkshopMapController, ProductApiController, QuizController,
+    Api/V1/   WorkshopMapController, WorkshopApiController, ProductApiController, QuizController,
               LotApiController
   Http/Middleware/EnsureRole.php        (role:artisan, role:buyer, role:admin)
   Http/Requests/                        (mỗi form một lớp: StoreProductRequest...)
