@@ -57,6 +57,7 @@ Ghi chú kiểm thử đang thực hiện:
 - TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
 - TC28: đã hoàn thành lượt chơi 10 câu và thử bốn gợi ý; chưa xác nhận kết quả sau khi tải lại trang.
 - TC30: chưa chạy; PR #68 đã cung cấp script nhập CSV, chờ PR #67 cập nhật ca. Không chạy script trên CSDL chứa dữ liệu cần giữ.
+- TC29, TC31 và TC41: chưa chạy; tạm để trống ô kết quả cạnh vùng đang được PR #67 cập nhật, sẽ điền sau khi đồng bộ.
 
 ### 14.2. Checklist bảo mật (S3-4)
 
