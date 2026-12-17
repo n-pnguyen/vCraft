@@ -36,7 +36,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC25 | C02, C03 | Admin đăng tin "Lịch cắt điện" và tin "Xúc tiến" nổi bật | Tin hiện đúng chuyên mục; tin nổi bật lên trang chủ | Chưa chạy |
 | TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom | Chưa chạy |
 | TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ | Bị chặn – CSDL hiện tại chỉ có 11 sản phẩm Bình lọ; chưa thử tải thêm 3 lần |
-| TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm | Chưa chạy |
+| TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm | Đạt – 17/12/2026 – TV3 – đã thử gợi ý, tải lại giữ tiến độ và điểm |
 | TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai | Chưa chạy |
 | TC30 | C06 | Ghi số dòng `users` và `workshops`, rồi chạy `php tools/import_workshops.php tools/data/workshops-loi.csv` (tệp có 1 dòng lỗi) | Script báo dòng lỗi, rollback; không hộ nào được thêm, số dòng `users` và `workshops` không đổi | Đạt – 17/12/2026 – Codex (TV3) – vcraft_test: lỗi dòng 5; users 15→15, workshops 0→0 |
 | TC31 | A04 | Bà Xoan tạo rồi sửa một bài kể chuyện; Ông Lý mở URL sửa bài đó; Bà Xoan xóa bài | Bài hiện đúng trên showroom sau khi tạo/sửa; Ông Lý nhận 403; bài biến mất sau khi xóa | Chưa chạy |
@@ -58,7 +58,7 @@ Ghi chú kiểm thử đang thực hiện:
 - TC13: đã kiểm tra URL QR chuyển 301 và trang truy xuất lô BT-2026-0005 trả 200 trên máy tính; chưa quét bằng điện thoại qua tunnel.
 - TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
 - TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
-- TC28: đã hoàn thành lượt chơi 10 câu và thử bốn gợi ý; chưa xác nhận kết quả sau khi tải lại trang.
+- TC28: TV3 xác nhận tải lại khi lượt chơi chưa kết thúc vẫn giữ tiến độ và điểm; bảng xếp hạng cũng giữ kết quả đã hoàn thành.
 - TC30 và TC42 đã chạy trên `vcraft_test`; mật khẩu tạm không ghi vào tài liệu. Không chạy script nhập CSV trên CSDL chứa dữ liệu cần giữ.
 
 ### 14.2. Checklist bảo mật (S3-4)
