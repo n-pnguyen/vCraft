@@ -54,6 +54,8 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 
 Ghi chú kiểm thử đang thực hiện:
 
+- TC01: ngày 17/12/2026 kiểm tra HTTP ẩn danh: trang chủ, showroom Bà Xoan, danh sách sản phẩm và truy xuất lô BT-2026-0005 trả 200; liên kết báo giá có trên showroom và chuyển 302 tới đăng nhập. Chưa xác nhận thao tác nhấn liên kết trên trình duyệt.
+- TC13: đã kiểm tra URL QR chuyển 301 và trang truy xuất lô BT-2026-0005 trả 200 trên máy tính; chưa quét bằng điện thoại qua tunnel.
 - TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
 - TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
 - TC28: đã hoàn thành lượt chơi 10 câu và thử bốn gợi ý; chưa xác nhận kết quả sau khi tải lại trang.
