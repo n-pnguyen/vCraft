@@ -37,9 +37,9 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom | Chưa chạy |
 | TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ | Bị chặn – CSDL hiện tại chỉ có 11 sản phẩm Bình lọ; chưa thử tải thêm 3 lần |
 | TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm | Chưa chạy |
-| TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai |  |
-| TC30 | C06 | Ghi số dòng `users` và `workshops`, rồi chạy `php tools/import_workshops.php tools/data/workshops-loi.csv` (tệp có 1 dòng lỗi) | Script báo dòng lỗi, rollback; không hộ nào được thêm, số dòng `users` và `workshops` không đổi |  |
-| TC31 | A04 | Bà Xoan tạo rồi sửa một bài kể chuyện; Ông Lý mở URL sửa bài đó; Bà Xoan xóa bài | Bài hiện đúng trên showroom sau khi tạo/sửa; Ông Lý nhận 403; bài biến mất sau khi xóa |  |
+| TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai | Chưa chạy |
+| TC30 | C06 | Ghi số dòng `users` và `workshops`, rồi chạy `php tools/import_workshops.php tools/data/workshops-loi.csv` (tệp có 1 dòng lỗi) | Script báo dòng lỗi, rollback; không hộ nào được thêm, số dòng `users` và `workshops` không đổi | Chưa chạy |
+| TC31 | A04 | Bà Xoan tạo rồi sửa một bài kể chuyện; Ông Lý mở URL sửa bài đó; Bà Xoan xóa bài | Bài hiện đúng trên showroom sau khi tạo/sửa; Ông Lý nhận 403; bài biến mất sau khi xóa | Chưa chạy |
 | TC32 | B09 | Chưa đăng nhập, mở trang chủ và cuộn từ đầu đến cuối | Bản đồ làng nằm đầu trang; bên dưới lần lượt có câu chuyện làng, ông tổ nghề, hộ tiêu biểu, sản phẩm và tin tức | Chưa chạy |
 | TC33 | B12 | Mở lần lượt showroom Bà Xoan và Ông Lý, đối chiếu giới thiệu, câu chuyện, sản phẩm và phong cách | Bà Xoan thể hiện hướng truyền thống, sản xuất nhỏ và độc bản; Ông Lý thể hiện hướng hiện đại, quà tặng in logo và đơn lớn | Chưa chạy |
 | TC34 | C06 | Đăng nhập Admin, đối chiếu số liệu dashboard với CSDL rồi lọc nhật ký theo đăng nhập, duyệt hộ và truy cập trái phép | Số liệu khớp CSDL; mỗi hành động có đúng người thực hiện, thời gian, IP và đối tượng liên quan | Chưa chạy |
@@ -49,16 +49,15 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC38 | G01 | Đối chiếu danh sách thành viên, bảng phân công, Issue, nhánh và Pull Request trên GitHub | Có đúng 3 thành viên; mỗi task ghi rõ người phụ trách và phần việc; thay đổi được đưa vào bằng Pull Request | Chưa chạy |
 | TC39 | G02 | Kiểm tra `composer.json`, `package.json`, cấu hình CSDL rồi chạy ứng dụng và mở các trang công khai | Backend dùng Laravel 12 và MySQL; trang công khai dùng Blade, CSS thuần và JavaScript thuần; không tải công nghệ ngoài quy ước | Chưa chạy |
 | TC40 | G03 | Chạy thử toàn bộ kịch bản demo trong khoảng 13 phút trên máy trình bày, không mở slide | Nhóm trình bày trực tiếp trên sản phẩm trong thời lượng dự kiến và không phụ thuộc vào slide | Chưa chạy |
-| TC41 | G04 | Mở trang chủ, hai showroom chính, danh sách và chi tiết sản phẩm; đối chiếu tên nghề, nội dung và hình ảnh | Toàn bộ nội dung thống nhất với nghề gốm Bát Tràng, không lẫn nghề truyền thống khác |  |
-| TC42 | C06 | Trên CSDL thử nghiệm chưa có các hộ trong tệp, chạy `php tools/import_workshops.php tools/data/workshops.csv` | Thêm đủ 5 hộ có tài khoản `active`; in mật khẩu tạm một lần |  |
+| TC41 | G04 | Mở trang chủ, hai showroom chính, danh sách và chi tiết sản phẩm; đối chiếu tên nghề, nội dung và hình ảnh | Toàn bộ nội dung thống nhất với nghề gốm Bát Tràng, không lẫn nghề truyền thống khác | Chưa chạy |
+| TC42 | C06 | Trên CSDL thử nghiệm chưa có các hộ trong tệp, chạy `php tools/import_workshops.php tools/data/workshops.csv` | Thêm đủ 5 hộ có tài khoản `active`; in mật khẩu tạm một lần | Chưa chạy |
 
 Ghi chú kiểm thử đang thực hiện:
 
 - TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
 - TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
 - TC28: đã hoàn thành lượt chơi 10 câu và thử bốn gợi ý; chưa xác nhận kết quả sau khi tải lại trang.
-- TC30: chưa chạy; PR #68 đã cung cấp script nhập CSV, chờ PR #67 cập nhật ca. Không chạy script trên CSDL chứa dữ liệu cần giữ.
-- TC29, TC31 và TC41: chưa chạy; tạm để trống ô kết quả cạnh vùng đang được PR #67 cập nhật, sẽ điền sau khi đồng bộ.
+- TC30 và TC42: chưa chạy; PR #68 và #67 đã merge. Chỉ chạy script nhập CSV trên CSDL thử nghiệm, không dùng CSDL chứa dữ liệu cần giữ.
 
 ### 14.2. Checklist bảo mật (S3-4)
 
