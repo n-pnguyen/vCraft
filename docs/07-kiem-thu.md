@@ -9,7 +9,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 
 | Mã ca | ID | Bước thực hiện | Kết quả mong đợi | Đạt? |
 | --- | --- | --- | --- | --- |
-| TC01 | B06 | Chưa đăng nhập, mở trang chủ, showroom, sản phẩm, truy xuất | Xem được hết; bấm "Yêu cầu báo giá" bị chuyển tới đăng nhập | Chưa chạy |
+| TC01 | B06 | Chưa đăng nhập, mở trang chủ, showroom, sản phẩm, truy xuất | Xem được hết; bấm "Yêu cầu báo giá" bị chuyển tới đăng nhập | Đạt – 17/12/2026 – TV3 và Codex – khách xem trang; TV3 nhấn đặt hàng được chuyển tới đăng nhập |
 | TC02 | A08, C01 | Dùng `pending@vcraft.test` thử đăng nhập → Admin duyệt → đăng nhập lại | Lần 1 báo "chờ duyệt"; sau duyệt vào được `/xuong` | Chưa chạy |
 | TC03 | C01 | Admin mở đơn của `pending@vcraft.test`, bấm từ chối nhưng không nhập lý do | Báo lỗi bắt buộc lý do | Chưa chạy |
 | TC04 | C01 | Admin khóa tài khoản đang đăng nhập ở trình duyệt khác | Trình duyệt kia bị đăng xuất ở lần bấm kế tiếp | Chưa chạy |
@@ -54,7 +54,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 
 Ghi chú kiểm thử đang thực hiện:
 
-- TC01: ngày 17/12/2026 kiểm tra HTTP ẩn danh: trang chủ, showroom Bà Xoan, danh sách sản phẩm và truy xuất lô BT-2026-0005 trả 200; liên kết báo giá có trên showroom và chuyển 302 tới đăng nhập. Chưa xác nhận thao tác nhấn liên kết trên trình duyệt.
+- TC01: ngày 17/12/2026 kiểm tra HTTP ẩn danh: trang chủ, showroom Bà Xoan, danh sách sản phẩm và truy xuất lô BT-2026-0005 trả 200; TV3 xác nhận nhấn liên kết đặt hàng chuyển tới trang đăng nhập.
 - TC13: đã kiểm tra URL QR chuyển 301 và trang truy xuất lô BT-2026-0005 trả 200 trên máy tính; chưa quét bằng điện thoại qua tunnel.
 - TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
 - TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
