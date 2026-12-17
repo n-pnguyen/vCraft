@@ -9,47 +9,55 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 
 | Mã ca | ID | Bước thực hiện | Kết quả mong đợi | Đạt? |
 | --- | --- | --- | --- | --- |
-| TC01 | B06 | Chưa đăng nhập, mở trang chủ, showroom, sản phẩm, truy xuất | Xem được hết; bấm "Yêu cầu báo giá" bị chuyển tới đăng nhập |  |
-| TC02 | A08, C01 | Dùng `pending@vcraft.test` thử đăng nhập → Admin duyệt → đăng nhập lại | Lần 1 báo "chờ duyệt"; sau duyệt vào được `/xuong` |  |
-| TC03 | C01 | Admin mở đơn của `pending@vcraft.test`, bấm từ chối nhưng không nhập lý do | Báo lỗi bắt buộc lý do |  |
-| TC04 | C01 | Admin khóa tài khoản đang đăng nhập ở trình duyệt khác | Trình duyệt kia bị đăng xuất ở lần bấm kế tiếp |  |
-| TC05 | A01, A07 | Nghệ nhân sửa lịch sử, click bản đồ chọn tọa độ, tắt "mở cửa" | Ghim trên trang chủ đổi vị trí và chuyển xám |  |
-| TC06 | A01, T07, T08 | Upload 10 ảnh điện thoại (mỗi ảnh 4–8 MB) cùng lúc | Thấy thanh tiến trình; mỗi ảnh có 3 tệp, thumb < 60 KB |  |
-| TC07 | T07 | Upload tệp `.exe` đổi tên thành `.jpg` | Bị từ chối, lỗi 422 tiếng Việt |  |
-| TC08 | A01 | Tải chứng nhận PDF | Showroom hiển thị PDF trong khung `object` |  |
-| TC09 | A05, A06, T01 | Tạo lô nguyên liệu, tạo lô sản xuất gắn nguyên liệu, thêm 6 mốc có ảnh | Không tải lại trang; mốc xếp đúng thứ tự ngày |  |
-| TC10 | T01 | Thêm mốc có ngày sớm hơn mốc trước | Lỗi 422 hiện dưới ô ngày |  |
-| TC11 | C04 | Bật công khai lô mới có 2 mốc | Bị chặn, hiện danh sách còn thiếu |  |
-| TC12 | A02, T02 | Đăng 3 sản phẩm cùng 1 lô | Cả 3 trang sản phẩm hiện cùng một QR |  |
-| TC13 | B07, T02 | Quét QR bằng điện thoại qua tunnel | Mở landing có đủ mốc, ảnh, nguyên liệu; hiển thị tốt trên màn nhỏ |  |
-| TC14 | C06 | Nghệ nhân Bà Xoan mở URL sửa sản phẩm của Ông Lý | 403, có dòng `forbidden_access` trong nhật ký |  |
-| TC15 | B03, T03 | Người mua tạo yêu cầu chung "Quà tặng in logo" 5.000 cốc → Gửi | Trạng thái Sent; các hộ có danh mục này thấy trong hộp thư, hộ khác không thấy |  |
-| TC16 | T04 | Sau khi gửi, người mua gọi PUT sửa yêu cầu bằng Thunder Client | Bị từ chối |  |
-| TC17 | A03 | 3 hộ chào giá cho yêu cầu 5.000 cốc: Ông Lý nhận 3.000, 2 hộ còn lại mỗi hộ nhận 2.000 (giá và ngày khác nhau) | Trạng thái Bidding; bảng so sánh tự hiện chào giá mới trong 15 giây |  |
-| TC18 | G06, B05 | Phân bổ 3.000 cho Ông Lý + 2.000 cho 1 hộ khác (mỗi phần ≤ số lượng hộ đó chào), bấm Chốt | 2 chào giá accepted, 1 rejected; trạng thái Accepted |  |
-| TC19 | G06, T04 | Phân bổ tổng 4.000 | Nút Chốt bị khóa; gửi JSON thẳng thì 422 |  |
-| TC20 | T04 | Mở 2 tab, cùng bấm Chốt | 1 tab thành công, tab kia nhận 409 |  |
-| TC21 | T04 | Hộ gửi form sửa chào giá sau khi đã chốt; thử lại bằng JSON | Form: quay lại trang kèm lỗi "Yêu cầu đã chốt" (302); JSON: 409 |  |
-| TC22 | T03 | 2 hộ được chọn lần lượt xác nhận + chọn lô; người mua xác nhận đã nhận | In Production sau hộ thứ 2; Delivered; dòng thời gian trạng thái đủ 6 mốc |  |
-| TC23 | B04 | Từ showroom Bà Xoan bấm "Đặt hàng trực tiếp" | Chỉ Bà Xoan nhận được yêu cầu |  |
-| TC24 | C05 | Admin mời thêm 1 hộ vào yêu cầu đang Bidding | Hộ đó thấy yêu cầu và chào giá được |  |
-| TC25 | C02, C03 | Admin đăng tin "Lịch cắt điện" và tin "Xúc tiến" nổi bật | Tin hiện đúng chuyên mục; tin nổi bật lên trang chủ |  |
-| TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom |  |
-| TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ |  |
-| TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm |  |
+| TC01 | B06 | Chưa đăng nhập, mở trang chủ, showroom, sản phẩm, truy xuất | Xem được hết; bấm "Yêu cầu báo giá" bị chuyển tới đăng nhập | Chưa chạy |
+| TC02 | A08, C01 | Dùng `pending@vcraft.test` thử đăng nhập → Admin duyệt → đăng nhập lại | Lần 1 báo "chờ duyệt"; sau duyệt vào được `/xuong` | Chưa chạy |
+| TC03 | C01 | Admin mở đơn của `pending@vcraft.test`, bấm từ chối nhưng không nhập lý do | Báo lỗi bắt buộc lý do | Chưa chạy |
+| TC04 | C01 | Admin khóa tài khoản đang đăng nhập ở trình duyệt khác | Trình duyệt kia bị đăng xuất ở lần bấm kế tiếp | Chưa chạy |
+| TC05 | A01, A07 | Nghệ nhân sửa lịch sử, click bản đồ chọn tọa độ, tắt "mở cửa" | Ghim trên trang chủ đổi vị trí và chuyển xám | Chưa chạy |
+| TC06 | A01, T07, T08 | Upload 10 ảnh điện thoại (mỗi ảnh 4–8 MB) cùng lúc | Thấy thanh tiến trình; mỗi ảnh có 3 tệp, thumb < 60 KB | Chưa chạy |
+| TC07 | T07 | Upload tệp `.exe` đổi tên thành `.jpg` | Bị từ chối, lỗi 422 tiếng Việt | Chưa chạy |
+| TC08 | A01 | Tải chứng nhận PDF | Showroom hiển thị PDF trong khung `object` | Chưa chạy |
+| TC09 | A05, A06, T01 | Tạo lô nguyên liệu, tạo lô sản xuất gắn nguyên liệu, thêm 6 mốc có ảnh | Không tải lại trang; mốc xếp đúng thứ tự ngày | Chưa chạy |
+| TC10 | T01 | Thêm mốc có ngày sớm hơn mốc trước | Lỗi 422 hiện dưới ô ngày | Chưa chạy |
+| TC11 | C04 | Bật công khai lô mới có 2 mốc | Bị chặn, hiện danh sách còn thiếu | Chưa chạy |
+| TC12 | A02, T02 | Đăng 3 sản phẩm cùng 1 lô | Cả 3 trang sản phẩm hiện cùng một QR | Chưa chạy |
+| TC13 | B07, T02 | Quét QR bằng điện thoại qua tunnel | Mở landing có đủ mốc, ảnh, nguyên liệu; hiển thị tốt trên màn nhỏ | Chưa chạy |
+| TC14 | C06 | Nghệ nhân Bà Xoan mở URL sửa sản phẩm của Ông Lý | 403, có dòng `forbidden_access` trong nhật ký | Chưa chạy |
+| TC15 | B03, T03 | Người mua tạo yêu cầu chung "Quà tặng in logo" 5.000 cốc → Gửi | Trạng thái Sent; các hộ có danh mục này thấy trong hộp thư, hộ khác không thấy | Chưa chạy |
+| TC16 | T04 | Sau khi gửi, người mua gọi PUT sửa yêu cầu bằng Thunder Client | Bị từ chối | Chưa chạy |
+| TC17 | A03 | 3 hộ chào giá cho yêu cầu 5.000 cốc: Ông Lý nhận 3.000, 2 hộ còn lại mỗi hộ nhận 2.000 (giá và ngày khác nhau) | Trạng thái Bidding; bảng so sánh tự hiện chào giá mới trong 15 giây | Chưa chạy |
+| TC18 | G06, B05 | Phân bổ 3.000 cho Ông Lý + 2.000 cho 1 hộ khác (mỗi phần ≤ số lượng hộ đó chào), bấm Chốt | 2 chào giá accepted, 1 rejected; trạng thái Accepted | Chưa chạy |
+| TC19 | G06, T04 | Phân bổ tổng 4.000 | Nút Chốt bị khóa; gửi JSON thẳng thì 422 | Chưa chạy |
+| TC20 | T04 | Mở 2 tab, cùng bấm Chốt | 1 tab thành công, tab kia nhận 409 | Chưa chạy |
+| TC21 | T04 | Hộ gửi form sửa chào giá sau khi đã chốt; thử lại bằng JSON | Form: quay lại trang kèm lỗi "Yêu cầu đã chốt" (302); JSON: 409 | Chưa chạy |
+| TC22 | T03 | 2 hộ được chọn lần lượt xác nhận + chọn lô; người mua xác nhận đã nhận | In Production sau hộ thứ 2; Delivered; dòng thời gian trạng thái đủ 6 mốc | Chưa chạy |
+| TC23 | B04 | Từ showroom Bà Xoan bấm "Đặt hàng trực tiếp" | Chỉ Bà Xoan nhận được yêu cầu | Chưa chạy |
+| TC24 | C05 | Admin mời thêm 1 hộ vào yêu cầu đang Bidding | Hộ đó thấy yêu cầu và chào giá được | Chưa chạy |
+| TC25 | C02, C03 | Admin đăng tin "Lịch cắt điện" và tin "Xúc tiến" nổi bật | Tin hiện đúng chuyên mục; tin nổi bật lên trang chủ | Chưa chạy |
+| TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom | Chưa chạy |
+| TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ | Bị chặn – CSDL hiện tại chỉ có 11 sản phẩm Bình lọ; chưa thử tải thêm 3 lần |
+| TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm | Chưa chạy |
 | TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai |  |
 | TC30 | 7.2 | Chạy `php tools/import_workshops.php tools/data/workshops.csv` với 1 dòng lỗi | Không hộ nào được thêm (rollback) |  |
 | TC31 | A04 | Bà Xoan tạo rồi sửa một bài kể chuyện; Ông Lý mở URL sửa bài đó; Bà Xoan xóa bài | Bài hiện đúng trên showroom sau khi tạo/sửa; Ông Lý nhận 403; bài biến mất sau khi xóa |  |
-| TC32 | B09 | Chưa đăng nhập, mở trang chủ và cuộn từ đầu đến cuối | Bản đồ làng nằm đầu trang; bên dưới lần lượt có câu chuyện làng, ông tổ nghề, hộ tiêu biểu, sản phẩm và tin tức |  |
-| TC33 | B12 | Mở lần lượt showroom Bà Xoan và Ông Lý, đối chiếu giới thiệu, câu chuyện, sản phẩm và phong cách | Bà Xoan thể hiện hướng truyền thống, sản xuất nhỏ và độc bản; Ông Lý thể hiện hướng hiện đại, quà tặng in logo và đơn lớn |  |
-| TC34 | C06 | Đăng nhập Admin, đối chiếu số liệu dashboard với CSDL rồi lọc nhật ký theo đăng nhập, duyệt hộ và truy cập trái phép | Số liệu khớp CSDL; mỗi hành động có đúng người thực hiện, thời gian, IP và đối tượng liên quan |  |
-| TC35 | G05 | Mở showroom Bà Xoan, chọn một sản phẩm độc bản rồi mở truy xuất lô của sản phẩm | Showroom có câu chuyện và ảnh riêng; sản phẩm có cờ “Độc bản”; trang truy xuất hiển thị đúng quy trình của lô |  |
-| TC36 | T05 | Mở DevTools, tải bản đồ để gọi `GET /api/v1/workshops/map`, sau đó bấm ghim Bà Xoan | API trả tọa độ hợp lệ; ghim nằm đúng vị trí và popup hiển thị đúng thông tin Bà Xoan |  |
-| TC37 | T06 | Mở trang chủ, showroom, sản phẩm và truy xuất ở 375px và 1440px; kiểm tra Network | Không vỡ bố cục hoặc cuộn ngang; ảnh là nội dung nổi bật; trang công khai không tải Bootstrap |  |
-| TC38 | G01 | Đối chiếu danh sách thành viên, bảng phân công, Issue, nhánh và Pull Request trên GitHub | Có đúng 3 thành viên; mỗi task ghi rõ người phụ trách và phần việc; thay đổi được đưa vào bằng Pull Request |  |
-| TC39 | G02 | Kiểm tra `composer.json`, `package.json`, cấu hình CSDL rồi chạy ứng dụng và mở các trang công khai | Backend dùng Laravel 12 và MySQL; trang công khai dùng Blade, CSS thuần và JavaScript thuần; không tải công nghệ ngoài quy ước |  |
-| TC40 | G03 | Chạy thử toàn bộ kịch bản demo trong khoảng 13 phút trên máy trình bày, không mở slide | Nhóm trình bày trực tiếp trên sản phẩm trong thời lượng dự kiến và không phụ thuộc vào slide |  |
+| TC32 | B09 | Chưa đăng nhập, mở trang chủ và cuộn từ đầu đến cuối | Bản đồ làng nằm đầu trang; bên dưới lần lượt có câu chuyện làng, ông tổ nghề, hộ tiêu biểu, sản phẩm và tin tức | Chưa chạy |
+| TC33 | B12 | Mở lần lượt showroom Bà Xoan và Ông Lý, đối chiếu giới thiệu, câu chuyện, sản phẩm và phong cách | Bà Xoan thể hiện hướng truyền thống, sản xuất nhỏ và độc bản; Ông Lý thể hiện hướng hiện đại, quà tặng in logo và đơn lớn | Chưa chạy |
+| TC34 | C06 | Đăng nhập Admin, đối chiếu số liệu dashboard với CSDL rồi lọc nhật ký theo đăng nhập, duyệt hộ và truy cập trái phép | Số liệu khớp CSDL; mỗi hành động có đúng người thực hiện, thời gian, IP và đối tượng liên quan | Chưa chạy |
+| TC35 | G05 | Mở showroom Bà Xoan, chọn một sản phẩm độc bản rồi mở truy xuất lô của sản phẩm | Showroom có câu chuyện và ảnh riêng; sản phẩm có cờ “Độc bản”; trang truy xuất hiển thị đúng quy trình của lô | Chưa chạy |
+| TC36 | T05 | Mở DevTools, tải bản đồ để gọi `GET /api/v1/workshops/map`, sau đó bấm ghim Bà Xoan | API trả tọa độ hợp lệ; ghim nằm đúng vị trí và popup hiển thị đúng thông tin Bà Xoan | Chưa chạy |
+| TC37 | T06 | Mở trang chủ, showroom, sản phẩm và truy xuất ở 375px và 1440px; kiểm tra Network | Không vỡ bố cục hoặc cuộn ngang; ảnh là nội dung nổi bật; trang công khai không tải Bootstrap | Chưa chạy |
+| TC38 | G01 | Đối chiếu danh sách thành viên, bảng phân công, Issue, nhánh và Pull Request trên GitHub | Có đúng 3 thành viên; mỗi task ghi rõ người phụ trách và phần việc; thay đổi được đưa vào bằng Pull Request | Chưa chạy |
+| TC39 | G02 | Kiểm tra `composer.json`, `package.json`, cấu hình CSDL rồi chạy ứng dụng và mở các trang công khai | Backend dùng Laravel 12 và MySQL; trang công khai dùng Blade, CSS thuần và JavaScript thuần; không tải công nghệ ngoài quy ước | Chưa chạy |
+| TC40 | G03 | Chạy thử toàn bộ kịch bản demo trong khoảng 13 phút trên máy trình bày, không mở slide | Nhóm trình bày trực tiếp trên sản phẩm trong thời lượng dự kiến và không phụ thuộc vào slide | Chưa chạy |
 | TC41 | G04 | Mở trang chủ, hai showroom chính, danh sách và chi tiết sản phẩm; đối chiếu tên nghề, nội dung và hình ảnh | Toàn bộ nội dung thống nhất với nghề gốm Bát Tràng, không lẫn nghề truyền thống khác |  |
+
+Ghi chú kiểm thử đang thực hiện:
+
+- TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
+- TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
+- TC28: đã hoàn thành lượt chơi 10 câu và thử bốn gợi ý; chưa xác nhận kết quả sau khi tải lại trang.
+- TC30: chưa chạy; PR #68 đã cung cấp script nhập CSV, chờ PR #67 cập nhật ca. Không chạy script trên CSDL chứa dữ liệu cần giữ.
+- TC29, TC31 và TC41: chưa chạy; tạm để trống ô kết quả cạnh vùng đang được PR #67 cập nhật, sẽ điền sau khi đồng bộ.
 
 ### 14.2. Checklist bảo mật (S3-4)
 
