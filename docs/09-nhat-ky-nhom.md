@@ -518,3 +518,25 @@
   - TV1: review + merge #68 rồi #67; họp chốt B01/B11 quản trị, ghi D29 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist bảo mật docs/07 mục 14.2 trên main (APP_DEBUG, 419, TC14), lỗi thì `fix/S3-4-...`; bật branch protection.
   - TV2: sửa #77 (ảnh cửa ≤ 300 KB, xóa `Cua_truot.png`, cửa chỉ hiện lần đầu trong phiên, sửa docs/05 + docs/02) rồi nhờ review và merge; kiểm tra 375px theo docs/07 mục 14.4.
   - TV3: review #68, #77; sau khi merge chạy 41 ca docs/07 trên main, ghi cột "Đạt?" trên `docs/S3-5-T09-ket-qua-kiem-thu`; chuẩn bị checklist ngày demo (in nhãn QR).
+
+### 17/12/2026 – Sprint 3 (đóng băng code)
+- Đã làm (merge vào main qua PR, từ tối 16/12):
+  - TV2: #77 `feature/S3-2-B02-ban-do-fullscreen` (bản đồ toàn màn hình, cửa trượt T06 dùng `cua-sen.webp` 89 KB và chỉ hiện một lần mỗi phiên, xóa `Cua_truot.png`; 3 route `api.v1.workshops.show`, `api.v1.products.index`, `api.v1.lots.show`; linh thú B11 thêm trò nặn gốm/lò nung; menu "Khám phá cùng linh thú" đổi thành "Game"; nút tài khoản trên header chỉ còn chữ cái đầu) – merge ab5355a.
+  - TV1: #68 `feature/S3-3-C06-thong-ke-nhat-ky` (4 truy vấn PDO, nhật ký `/quan-tri/nhat-ky`, `tools/import_workshops.php` MySQLi) – merge e748d4b. **S3-3 xong.**
+  - TV3: #80 `docs/S3-5-T09-ket-qua-kiem-thu`, #67 `docs/S3-3-C06-tc30-import-csv` – merge 5907b41. Nhánh đã merge đều đã xóa.
+  - Chạy thử trên MariaDB 10.11 (main 5907b41): `migrate:fresh --seed` không lỗi (15 user, 10/11 hộ đã duyệt, 24 lô / 4 công khai, 300 sản phẩm – 141 Bình lọ, 0 sản phẩm của hộ chưa duyệt, 6 bài viết, 12 tin, 30 câu hỏi, 4 yêu cầu báo giá đủ 4 trạng thái); `route:list` 117 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 207/207 (sau khi build).
+- Đang làm (PR mở): TV3 #81 `docs/S3-5-hoan-thien-ket-qua-kiem-thu` (ghi kết quả TC01, TC28, TC30, TC42; mô tả trống, chưa review).
+- Trễ so với lịch: docs/07 mới 4/42 ca "Đạt", 1 "Bị chặn", 37 "Chưa chạy"; checklist 14.2–14.5 chưa đánh dấu mục nào; S3-4 rà bảo mật chưa có nhánh; `admin.categories.*` (B01), `admin.quiz.*` (B11) vẫn chưa làm và chưa có quyết định bỏ.
+- Vi phạm quy trình Git: #77, #67, #80 tác giả tự merge, 0 review; #68 do TV3 merge nhưng không có review chính thức; #67, #80, #81 mô tả trống; #80 tiêu đề tự sinh từ tên nhánh; commit 27c59e2 gộp T06 + B11 + giao diện đăng nhập (25 tệp) vào nhánh B02; main chưa bật branch protection.
+- Ghi chú trưởng nhóm (N1–N5): N1, N2, N3, N4 đã xong. N5 đã xong ở #70 nhưng #77 (27c59e2) đổi nút thành chữ cái đầu (không còn tên tài khoản, `aria-label="Menu tài khoản"`) và mục menu thành "Cài đặt tài khoản" – lệch N5 và docs/06; cần sửa lại hoặc trưởng nhóm chốt cách mới.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 4 · Thấp 24):
+  - [TB] Header: nút tài khoản chỉ hiện chữ cái đầu, docs/06 (dòng 96, 98) và N5 ghi "nút tên tài khoản"; nhãn "Cài đặt tài khoản" khác "Thông tin tài khoản" – TV2.
+  - [TB] Ảnh linh thú `resources/images/mascot/*.png` 8 tệp 10,6 MB; `be-binh-states.png` 1,38 MB tải ở mọi trang công khai chỉ để vẽ avatar 58px – trái docs/07 mục 14.3 (ảnh trang đầu < 2 MB, Lighthouse) – TV2.
+  - [TB] docs/05 mục 9.5 vẫn có `admin.categories.*`, `admin.quiz.*` (B01, B11) nhưng code không có; docs/02 liệt kê `CategoryController`, `QuizQuestionController` chưa có – cần họp chốt, ghi D29 – TV1.
+  - [TB] docs/07: 37/42 ca chưa chạy; ghi chú TC27 "CSDL chỉ có 11 sản phẩm Bình lọ" trong khi seed trên main tạo 141 (máy kiểm thử chưa seed lại) – TV3.
+  - [Thấp] 22 mục giữ từ trước (đã đóng: API `/api/v1` lên main và docs/02, docs/05 khớp controller; ảnh cửa ≤ 300 KB) + 2 mới: `be-binh-pixel.png` 886 KB không được dùng; header ẩn toàn bộ menu ở trang đăng nhập/đăng ký chưa ghi docs/06.
+- Quyết định/thay đổi thiết kế phát hiện được: docs/05 `api.v1.workshops.show` dùng `WorkshopApiController`; docs/02 chốt tên hàm `StatsRepository` và thêm `tools/data/workshops-loi.csv` (TC30); docs/06 đổi tên mục menu thành "Game", cửa trượt WebP chỉ hiện một lần mỗi phiên.
+- Việc ngày mai (18/12 – chỉ sửa lỗi, tập demo):
+  - TV1: họp chốt B01/B11, ghi D29 + bỏ 2 dòng docs/05 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist bảo mật docs/07 mục 14.2 trên main, lỗi thì `fix/S3-4-...`; review + merge #81.
+  - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (nút hiện tên tài khoản, nhãn "Thông tin tài khoản"); `fix/S3-1-B11-nen-anh-linh-thu` (PNG → WebP thu nhỏ, xóa `be-binh-pixel.png`); chạy Lighthouse + 375px theo docs/07 mục 14.3–14.4.
+  - TV3: seed lại CSDL trên máy, chạy lại TC27 và các ca còn lại trên main, ghi vào `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`; tập kịch bản demo TC40 và in thử nhãn QR.
