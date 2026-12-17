@@ -43,6 +43,12 @@
                 <button class="btn auth-form__submit" type="submit">Đăng nhập</button>
             </form>
 
+            <div class="auth__guest">
+                <span>hoặc</span>
+                <a href="{{ route('home') }}">Tiếp tục với tư cách khách <span aria-hidden="true">→</span></a>
+                <small>Khám phá làng gốm mà không cần tài khoản.</small>
+            </div>
+
             <p class="auth__links">
                 Bạn là hộ sản xuất? <a href="{{ route('register.artisan') }}">Gửi đơn đăng ký hộ</a>
             </p>

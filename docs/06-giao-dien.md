@@ -13,7 +13,7 @@ Bản nháp theo Mục 10 của tài liệu hướng dẫn; gồm chín ảnh wi
 
 ## Mục khám phá cùng linh thú (B11, S3-1)
 
-- Thêm mục **Khám phá cùng linh thú** trên menu chính, mở trang khám phá riêng (`/kham-pha` theo hướng dẫn). Khách không cần đăng nhập để tham gia.
+- Thêm mục **Game** trên menu chính, mở trang khám phá cùng linh thú (`/kham-pha` theo hướng dẫn). Khách không cần đăng nhập để tham gia.
 - Trang có phần giới thiệu nhân vật và nút bắt đầu; khi chơi hiển thị câu hỏi về làng gốm, bốn lựa chọn, gợi ý theo từng cấp, giải thích đáp án, điểm và tiến độ. Lưu tiến độ theo phương án trong hướng dẫn.
 - Sảnh `/kham-pha` có ảnh gốm, nút bắt đầu hoặc tiếp tục, điểm cao nhất và Top 10 trên thiết bị. Màn chơi có đường về sảnh, điểm, đồng hồ và trợ giúp cạnh Bé Bình Gốm. Trên điện thoại, nút chơi đứng trước bảng điểm và đáp án xếp một cột.
 - B11 cho 30 giây mỗi câu. Khi trả lời hoặc hết giờ, người chơi xem đáp án và lời giải trước khi chuyển câu. Nhạc nền và âm báo có công tắc riêng. Top 10 lưu trên trình duyệt cho cả khách, xếp theo tỷ lệ đúng, sau đó theo lượt hoàn thành sớm hơn.
@@ -141,6 +141,8 @@ Các ảnh PNG dưới đây thể hiện bố cục dự kiến ở màn hình 
 
 ## Hướng dẫn responsive và kiểm tra (S0-3, T06)
 
+Chuyển cảnh T06 ở trang chủ dùng ảnh cửa trượt WebP có hoa sen và gốm Bát Tràng. Lớp phủ mặc định ẩn; cửa chỉ hiện khi ảnh sẵn sàng nhanh và người dùng chưa tương tác, rồi mở khi bấm/chạm. Sau khi mở, cửa không hiện lại trong phiên trình duyệt đó. Gợi ý hiện sau 20 giây nếu cửa chưa mở. Các trang khác và chế độ giảm chuyển động không dùng cửa trượt.
+
 - Thiết kế mobile-first; kiểm tra 375px, 768px và 1440px, không có cuộn ngang. Các điểm ngắt theo Mục 10 là 600px, 900px và 1200px.
 - Trên điện thoại: menu thu gọn; các khối ảnh và nội dung xếp dọc; lưới danh mục hai cột; bộ lọc và bảng so sánh phải thao tác được trên màn hình nhỏ.
 - Trang truy xuất ưu tiên điện thoại; ảnh, dòng thời gian và nút chia sẻ nằm trong chiều rộng màn hình.
@@ -162,5 +164,7 @@ Mở https://excalidraw.com, chọn Open, sau đó chọn tệp `.excalidraw` t�
 - [07-chao-gia](wireframes/07-chao-gia.excalidraw)
 - [08-admin](wireframes/08-admin.excalidraw)
 - [09-kham-pha-linh-thu](wireframes/09-kham-pha-linh-thu.excalidraw)
+
+T06: Trang chủ dùng cửa trượt hai cánh từ ảnh gốm; cửa mở khoảng 3 giây sau thao tác bấm/chạm và chỉ hiện một lần sau khi đã mở trong mỗi phiên. Overlay mặc định ẩn, bỏ qua nếu ảnh tải chậm hoặc người dùng đã tương tác; không xuất hiện ở trang khác và tắt khi giảm chuyển động hoặc tùy chọn motion tắt.
 
 B11: sảnh dùng tông men gốm và chân dung Bé Bình Gốm. Màn chơi có thẻ câu hỏi, đáp án hai cột trên desktop, một cột ở 375px; lời giải có màu trạng thái và màn tổng kết riêng. Chuyển câu dùng hiệu ứng nhẹ, tôn trọng reduced-motion. Bảng xếp hạng tiếp tục lưu tại trình duyệt.

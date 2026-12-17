@@ -38,6 +38,58 @@ if (accountMenu && accountToggle && accountPanel) {
 // GT 4.4.4 · Chỉ bật hiệu ứng trên giao diện công khai.
 const publicSite = document.querySelector('.site--public');
 if (publicSite) {
+    const transition = document.querySelector('.page-transition');
+    document.documentElement.classList.add('js');
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) transition?.remove();
+    });
+    let doorSeen = false;
+    try { doorSeen = sessionStorage.getItem('vcraft.door.opened') === '1'; } catch { /* Bộ nhớ phiên có thể bị chặn. */ }
+    if (location.pathname === '/' && !doorSeen) {
+        const startedAt = Date.now();
+        let pageUsed = false;
+        const markPageUsed = () => { pageUsed = true; };
+        const activityEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+        activityEvents.forEach(name => window.addEventListener(name, markPageUsed, { once: true, passive: true }));
+        const clearActivityListeners = () => activityEvents.forEach(name => window.removeEventListener(name, markPageUsed));
+        const doorImage = new Image();
+        doorImage.src = '/images/cua-sen.webp';
+        doorImage.decode().then(() => {
+            clearActivityListeners();
+            if (!transition || pageUsed || Date.now() - startedAt > 600 || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off') {
+                transition?.remove();
+                return;
+            }
+            // GT 4.4.4: Chờ người dùng bấm mở cửa, hỗ trợ bàn phím.
+            const openButton = document.createElement('button');
+            openButton.type = 'button';
+            openButton.className = 'page-transition__open';
+            openButton.setAttribute('aria-label', 'Mở cửa khám phá làng gốm');
+            const hint = document.createElement('span');
+            hint.className = 'page-transition__hint';
+            hint.textContent = 'Chạm nhẹ để khám phá';
+            openButton.append(hint);
+            transition.removeAttribute('aria-hidden');
+            transition.append(openButton);
+            transition.classList.add('page-transition--waiting');
+            const hintTimer = window.setTimeout(() => {
+                if (transition.isConnected && transition.classList.contains('page-transition--waiting')) {
+                    openButton.classList.add('page-transition__open--hint-visible');
+                }
+            }, 20000);
+            openButton.focus({ preventScroll: true });
+            openButton.addEventListener('click', () => {
+                try { sessionStorage.setItem('vcraft.door.opened', '1'); } catch { /* Không chặn mở cửa khi bộ nhớ bị khóa. */ }
+                window.clearTimeout(hintTimer);
+                openButton.remove();
+                transition.classList.remove('page-transition--waiting');
+                transition.classList.add('page-transition--ready');
+                window.setTimeout(() => transition.remove(), 3100);
+            }, { once: true });
+        }).catch(() => { clearActivityListeners(); transition?.remove(); });
+    } else {
+        transition?.remove();
+    }
     const defaults = { theme: 'system', size: 'normal', motion: true, glow: true };
     const key = 'vcraft.preferences.v1';
     const system = matchMedia('(prefers-color-scheme: dark)');

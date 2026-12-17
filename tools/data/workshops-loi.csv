@@ -1,0 +1,6 @@
+email,name,phone,workshop_name,slug,owner_name,style,short_intro,family_history,address,latitude,longitude,categories,opening_hours
+hoasen@vcraft.test,Vũ Thị Hoa Sen,0912000201,Gốm Hoa Sen,gom-hoa-sen,Vũ Thị Hoa Sen,traditional,"Bình men lam vẽ sen","Ba đời làm bình men lam.","Xóm 2, Bát Tràng, Gia Lâm, Hà Nội",20.9768,105.9131,binh-lo,"08:00–17:00, T2–CN"
+dattrang@vcraft.test,Ngô Văn Đạt,0912000202,Xưởng Đất Trắng,xuong-dat-trang,Ngô Văn Đạt,modern,"Ấm chén men trắng tối giản","Mở xưởng năm 2018.","Giang Cao, Bát Tràng, Gia Lâm, Hà Nội",20.9749,105.9172,am-chen,
+lamngoc@vcraft.test,Bùi Lam Ngọc,0912000203,Gốm Lam Ngọc,gom-lam-ngoc,Bùi Lam Ngọc,mixed,"Gốm trang trí men lam ngọc","Hai thế hệ làm gốm trang trí.","Xóm 4, Bát Tràng, Gia Lâm, Hà Nội",20.9785,105.9099,gom-trang-tri,"08:00–17:00, T2–T7"
+ongly@vcraft.test,Lý Văn Trùng,0912000204,Gốm Trùng Email,gom-trung-email,Lý Văn Trùng,traditional,"Dòng lỗi cố ý: email đã có tài khoản (TC30)","Dùng để kiểm thử rollback.","Xóm 6, Bát Tràng, Gia Lâm, Hà Nội",20.9772,105.9150,bat-dia,
+minhkhang@vcraft.test,Hồ Minh Khang,0912000205,Gốm Minh Khang,gom-minh-khang,Hồ Minh Khang,traditional,"Bát đĩa men nâu","Ba đời làm bát đĩa.","Xóm 3, Bát Tràng, Gia Lâm, Hà Nội",20.9761,105.9124,bat-dia,"07:00–17:00, T2–CN"

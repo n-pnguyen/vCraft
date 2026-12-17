@@ -2,6 +2,8 @@
 
 // Khu quản trị /quan-tri, tên route admin.* (HD 9.5)
 
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ArtisanApprovalController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\QuoteMonitorController;
@@ -13,8 +15,9 @@ Route::prefix('quan-tri')->name('admin.')->middleware(['auth', 'role:admin'])->g
     Route::get('/kiem-duyet', [ModerationController::class, 'index'])->name('moderation.index');
     Route::patch('/kiem-duyet/{type}/{id}/an', [ModerationController::class, 'hide'])->whereIn('type', ['san-pham', 'lo'])->whereNumber('id')->name('moderation.hide');
     Route::patch('/kiem-duyet/{type}/{id}/hien', [ModerationController::class, 'unhide'])->whereIn('type', ['san-pham', 'lo'])->whereNumber('id')->name('moderation.unhide');
-    // Trang tạm; S3-3 thay bằng Admin\DashboardController@index
-    Route::view('/', 'admin.dashboard')->name('dashboard');
+    // C06: dashboard số liệu (StatsRepository – PDO) và nhật ký hoạt động
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/nhat-ky', [ActivityLogController::class, 'index'])->name('logs.index');
 
     // C01: duyệt hộ (nút Duyệt/Từ chối gọi AJAX trong routes/ajax.php, D14)
     Route::get('/duyet-ho', [ArtisanApprovalController::class, 'index'])->name('approvals.index');
