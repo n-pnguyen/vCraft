@@ -540,3 +540,25 @@
   - TV1: họp chốt B01/B11, ghi D29 + bỏ 2 dòng docs/05 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist bảo mật docs/07 mục 14.2 trên main, lỗi thì `fix/S3-4-...`; review + merge #81.
   - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (nút hiện tên tài khoản, nhãn "Thông tin tài khoản"); `fix/S3-1-B11-nen-anh-linh-thu` (PNG → WebP thu nhỏ, xóa `be-binh-pixel.png`); chạy Lighthouse + 375px theo docs/07 mục 14.3–14.4.
   - TV3: seed lại CSDL trên máy, chạy lại TC27 và các ca còn lại trên main, ghi vào `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`; tập kịch bản demo TC40 và in thử nhãn QR.
+
+### 18/12/2026 – Sprint 3 (sau đóng băng: chỉ sửa lỗi, tập demo)
+- Đã làm: main không có commit mới từ 17/12 13:04 (5907b41). Chạy lại trên MariaDB (main 5907b41): `migrate:fresh --seed` không lỗi (15 user, 11 hộ / 10 đã duyệt / 2 tiêu biểu, 300 sản phẩm / 289 công khai, 24 lô, 4 yêu cầu báo giá); `route:list` 117 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 207/207.
+- Đang làm (PR mở):
+  - TV2: #82 `fix/S3-2-B09-trang-chu` (18/12 10:35) – thêm mục "Hộ sản xuất tiêu biểu" (tối đa 2, `is_featured` + `Workshop::active()`) và "Sản phẩm nổi bật" (8 sản phẩm published, không ẩn, hộ active) trên trang chủ + `HomeFeaturedTest`. Gộp thử với main: không xung đột, build đạt, 208/208 test. Chưa có review.
+  - TV3: #81 `docs/S3-5-hoan-thien-ket-qua-kiem-thu` – gộp sạch với main, chưa review, mô tả trống (sau merge: 4 Đạt, 1 Bị chặn, 37 Chưa chạy).
+  - #45 nhật ký tự động.
+- Trễ so với lịch: S3-4 rà bảo mật vẫn chưa có nhánh/kết quả; docs/07 checklist 14.2–14.5: 0/24 mục được đánh dấu; 37/42 ca kiểm thử chưa chạy; chưa có nhánh nào trong 4 nhánh giao ngày 17/12 (`fix/S1-4-B06-nut-ten-tai-khoan`, `fix/S3-1-B11-nen-anh-linh-thu`, `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`, `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`).
+- Vi phạm quy trình Git: #81 mở 2 ngày chưa review, mô tả trống; main vẫn chưa bật branch protection.
+- Ghi chú trưởng nhóm (N1–N5): N1–N4 đã xong. N5 vẫn lệch trên main: nút tài khoản chỉ hiện chữ cái đầu và mục "Cài đặt tài khoản" (từ #77, 27c59e2) – chưa sửa, chưa có quyết định thay thế.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 5 · Thấp 24):
+  - [TB] Header: nút tài khoản chỉ hiện chữ cái đầu, nhãn "Cài đặt tài khoản" – lệch N5, docs/06 dòng 96, 98 – TV2.
+  - [TB] Ảnh linh thú `resources/images/mascot/*.png` ~10,6 MB, `be-binh-states.png` 1,38 MB tải mọi trang – trái docs/07 mục 14.3 – TV2.
+  - [TB] docs/05 mục 9.5 `admin.categories.*`, `admin.quiz.*`; docs/02 `CategoryController`, `QuizQuestionController` – code không có, chưa ghi quyết định bỏ – cần họp chốt (D29) – TV1.
+  - [TB] docs/07: 37/42 ca chưa chạy, checklist 0/24, TC27 ghi chú số liệu cũ – TV3.
+  - [TB] Mới: trang chủ mục "Ông tổ nghề" (`public/home.blade.php:58`) còn câu tạm "Nội dung … sẽ được cập nhật"; docs/08 chưa có nội dung ông tổ nghề – B09/TC32 không đạt dù #82 merge – TV3 (nội dung docs/08) + TV2 (trang).
+  - [Thấp] 24 mục giữ nguyên từ 17/12.
+- Quyết định/thay đổi thiết kế phát hiện được: #82 thêm `WorkshopDirectoryService::featured()` và `ProductCatalogService::featured()` (docs/02 chưa ghi – Thấp, nếu merge).
+- Việc ngày mai (19/12 – chỉ sửa lỗi, tập demo):
+  - TV1: review + merge #82, #81; họp chốt B01/B11 → D29 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist bảo mật docs/07 mục 14.2, lỗi thì `fix/S3-4-<ID>-...`.
+  - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5); `fix/S3-1-B11-nen-anh-linh-thu` (WebP); sau khi có nội dung: thay đoạn tạm "Ông tổ nghề" trên `fix/S3-2-B09-ong-to-nghe`.
+  - TV3: `docs/S3-5-B09-noi-dung-ong-to-nghe` (docs/08, có nguồn); chạy các ca còn lại + checklist 14.2–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`.
