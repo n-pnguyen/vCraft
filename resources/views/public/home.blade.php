@@ -3,7 +3,7 @@
 @section('title', 'Khám phá làng gốm Bát Tràng | vCraft')
 
 @push('styles')
-    @vite('resources/css/pages/home.css')
+    @vite(['resources/css/pages/home.css', 'resources/css/pages/workshops.css', 'resources/css/pages/catalog.css'])
 @endpush
 
 @section('content')
@@ -56,6 +56,26 @@
         </div>
     </section>
     <section class="container home-section"><h2>Ông tổ nghề và những câu chuyện truyền đời</h2><p>Nội dung về lịch sử làng nghề sẽ được cập nhật từ nguồn được nhóm kiểm chứng.</p></section>
+    <section class="container home-section home-featured" aria-labelledby="featured-workshops-title">
+        <div class="home-featured__heading"><div><p class="home-map__eyebrow">NHỮNG NGƯỜI GIỮ NGHỀ</p><h2 id="featured-workshops-title">Hộ sản xuất tiêu biểu</h2><p>Gặp gỡ những xưởng gốm và câu chuyện riêng của mỗi gia đình.</p></div><a href="{{ route('workshops.index') }}">Khám phá các xưởng →</a></div>
+        @forelse ($featuredWorkshops as $workshop)
+            @if ($loop->first)<div class="home-featured__workshops">@endif
+            <x-workshop-card :workshop="$workshop" />
+            @if ($loop->last)</div>@endif
+        @empty
+            <p>Thông tin hộ tiêu biểu đang được cập nhật.</p>
+        @endforelse
+    </section>
+    <section class="container home-section home-featured" aria-labelledby="featured-products-title">
+        <div class="home-featured__heading"><div><p class="home-map__eyebrow">TỪ ĐÔI TAY NGƯỜI THỢ</p><h2 id="featured-products-title">Sản phẩm nổi bật</h2><p>Khám phá những sản phẩm gốm từ các hộ sản xuất trong làng.</p></div><a href="{{ route('products.index') }}">Xem tất cả sản phẩm →</a></div>
+        @forelse ($featuredProducts as $product)
+            @if ($loop->first)<div class="home-featured__products">@endif
+            <x-product-card :product="$product" />
+            @if ($loop->last)</div>@endif
+        @empty
+            <p>Sản phẩm đang được cập nhật.</p>
+        @endforelse
+    </section>
     @if (isset($headlines) && $headlines->isNotEmpty())
         <section class="container home-section">
             <h2>Tin từ làng gốm</h2>
