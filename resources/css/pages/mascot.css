@@ -9,7 +9,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 3741 / 5044;
-    background-image: url('../../images/mascot/be-binh-states.png');
+    background-image: url('../../images/mascot/be-binh-states.webp');
     background-size: 400% 300%;
     background-repeat: no-repeat;
     background-position: 0% 0%;
@@ -237,10 +237,10 @@
 .mascot__pet-message { color:var(--color-muted); font-size:.78rem; }
 .mascot__pot-journey { width:100%; display:grid; gap:8px; padding:14px; text-align:left; background:var(--color-surface); border:1px solid var(--color-line); border-radius:var(--radius-md); }
 .mascot__pot-preview { position:relative; display:block; width:min(100%,150px); aspect-ratio:3 / 4; justify-self:center; background:var(--color-bg); border-radius:var(--radius-md); overflow:hidden; }
-.mascot__pot-preview-shape, .mascot__pot-preview-clay { position:absolute; inset:0; display:block; background-image:url('../../images/mascot/pot-shapes.png'); background-size:400% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
-.mascot__pot-preview-decorated { position:absolute; top:50%; left:50%; width:100%; transform:translate(-50%,-50%); display:block; background-image:url('../../images/mascot/pot-decorated.png'); background-size:400% auto; background-repeat:no-repeat; image-rendering:pixelated; }
-.mascot__pot-preview-clay { background-image:url('../../images/mascot/pot-choices.png'); background-size:400% 400%; }
-.mascot__pot-preview-pattern { position:absolute; width:43%; aspect-ratio:1; left:28.5%; top:48%; display:block; background:url('../../images/mascot/pot-choices.png') no-repeat; background-size:400% 400%; image-rendering:pixelated; }
+.mascot__pot-preview-shape, .mascot__pot-preview-clay { position:absolute; inset:0; display:block; background-image:url('../../images/mascot/pot-shapes.webp'); background-size:400% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+.mascot__pot-preview-decorated { position:absolute; top:50%; left:50%; width:100%; transform:translate(-50%,-50%); display:block; background-image:url('../../images/mascot/pot-decorated.webp'); background-size:400% auto; background-repeat:no-repeat; image-rendering:pixelated; }
+.mascot__pot-preview-clay { background-image:url('../../images/mascot/pot-choices.webp'); background-size:400% 400%; }
+.mascot__pot-preview-pattern { position:absolute; width:43%; aspect-ratio:1; left:28.5%; top:48%; display:block; background:url('../../images/mascot/pot-choices.webp') no-repeat; background-size:400% 400%; image-rendering:pixelated; }
 .mascot__pot-preview-shape--clay-0 { filter:sepia(.65) saturate(1.6) hue-rotate(330deg) brightness(.85); }
 .mascot__pot-preview-shape--clay-2 { filter:grayscale(.8) brightness(.8); }
 .mascot__pot-preview-shape--clay-3 { filter:sepia(.5) brightness(.62); }
@@ -248,13 +248,13 @@
 .mascot__pot-preview-shape--glaze-1 { filter:sepia(.45) hue-rotate(85deg) saturate(.65); }
 .mascot__pot-preview-shape--glaze-2 { filter:sepia(.9) hue-rotate(175deg) saturate(2) brightness(.8); }
 .mascot__pot-preview-shape--glaze-3 { filter:sepia(.8) saturate(1.3) brightness(.6); }
-.mascot__pot-image { width:min(100%,150px); aspect-ratio:3 / 5; justify-self:center; background-image:url('../../images/mascot/pot-stages.png'); background-size:500% 100%; background-repeat:no-repeat; border-radius:var(--radius-md); }
+.mascot__pot-image { width:min(100%,150px); aspect-ratio:3 / 5; justify-self:center; background-image:url('../../images/mascot/pot-stages.webp'); background-size:500% 100%; background-repeat:no-repeat; border-radius:var(--radius-md); }
 .mascot__pot-tabs { display:flex; flex-wrap:wrap; gap:5px; }
 .mascot .mascot__pot-tabs button { flex:1 1 auto; min-height:36px; padding:5px 7px; font-size:.7rem; }
 .mascot .mascot__pot-tabs button[aria-pressed="true"], .mascot .mascot__pot-options button[aria-pressed="true"] { border-color:var(--color-primary); background:var(--color-bg); box-shadow:inset 0 0 0 1px var(--color-primary); }
 .mascot__pot-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
 .mascot .mascot__pot-options button { display:grid; justify-items:center; gap:3px; min-width:0; padding:5px; font-size:.7rem; }
-.mascot__pot-icon { display:block; width:min(100%,64px); aspect-ratio:1; background:url('../../images/mascot/pot-choices.png') no-repeat; background-size:400% 400%; image-rendering:pixelated; }
+.mascot__pot-icon { display:block; width:min(100%,64px); aspect-ratio:1; background:url('../../images/mascot/pot-choices.webp') no-repeat; background-size:400% 400%; image-rendering:pixelated; }
 .mascot__pot-journey p { margin:4px 0 0; color:var(--color-muted); font-size:.74rem; line-height:1.5; }
 .mascot__pot-journey span { color:var(--color-muted); font-size:.8rem; }
 .mascot__pot-journey progress { width:100%; accent-color:var(--color-primary); }
@@ -275,7 +275,7 @@
 /* B11 · Cảnh mở lò và mang sản phẩm ra, không chặn nút điều khiển. */
 .mascot__kiln-scene { position:relative; width:min(100%,520px); height:clamp(220px,30vw,320px); overflow:hidden; border-radius:var(--radius-lg); background:radial-gradient(ellipse at 50% 82%,#92542e 0%,#42281d 45%,#2c1e18 100%); isolation:isolate; }
 .mascot__kiln-glow { position:absolute; inset:25% 12% -10%; background:radial-gradient(ellipse at center,#f9b45b99,transparent 65%); opacity:.55; animation:kiln-glow 2.5s ease-in-out infinite alternate; }
-.mascot__kiln { position:absolute; bottom:0; left:50%; width:min(70%,300px); height:100%; transform:translateX(-50%); background:url('../../images/mascot/kiln-pixel.png') center bottom / contain no-repeat; image-rendering:pixelated; }
+.mascot__kiln { position:absolute; bottom:0; left:50%; width:min(70%,300px); height:100%; transform:translateX(-50%); background:url('../../images/mascot/kiln-pixel.webp') center bottom / contain no-repeat; image-rendering:pixelated; }
 .mascot__kiln-door { position:absolute; bottom:8%; height:36%; width:17%; background:repeating-linear-gradient(0deg,#65432f 0 8px,#3e291f 9px 10px); border:2px solid #3e291f; box-shadow:inset 0 0 12px #1f110a88; }
 .mascot__kiln-door--left { left:33%; transform-origin:left center; animation:kiln-door-left 1.4s ease-in-out .3s both; }
 .mascot__kiln-door--right { right:33%; transform-origin:right center; animation:kiln-door-right 1.4s ease-in-out .3s both; }
@@ -319,7 +319,7 @@ html[data-motion="off"] .mascot__kiln-door { display:none; }
 .mascot__kiln-door--left { left:0; right:auto; }
 .mascot__kiln-door--right { right:0; left:auto; }
 .mascot__kiln-arrival { width:clamp(110px,18vw,180px); display:block; aspect-ratio:3 / 4; }
-.mascot__kiln-carry { position:absolute; inset:0; display:block; background:url('../../images/mascot/be-binh-carry.png') 0% center / 400% 100% no-repeat; image-rendering:pixelated; animation:kiln-walk .65s steps(1,end) 1.2s 3 both; }
+.mascot__kiln-carry { position:absolute; inset:0; display:block; background:url('../../images/mascot/be-binh-carry.webp') 0% center / 400% 100% no-repeat; image-rendering:pixelated; animation:kiln-walk .65s steps(1,end) 1.2s 3 both; }
 .mascot__kiln-carried-pot { position:absolute; left:29%; bottom:18%; width:42%; }
 .mascot__kiln-carried-pot .mascot__pot-preview { width:100%; background:transparent; }
 @keyframes kiln-walk { 0% { background-position:0% center; } 25% { background-position:33.333% center; } 50% { background-position:66.666% center; } 75% { background-position:100% center; } 100% { background-position:0% center; } }
@@ -327,7 +327,7 @@ html[data-motion="off"] .mascot__kiln-carry { animation:none; }
 @media (prefers-reduced-motion:reduce) { .mascot__kiln-carry { animation:none; } }
 /* B11 · Mở màn trên nền lò, nhận sản phẩm rồi mới hiện kết quả. */
 .mascot__kiln-intro { position:relative; display:grid; place-items:center; min-height:clamp(320px,55vw,540px); overflow:hidden; border-radius:var(--radius-lg); background:#2c1e18; }
-.mascot__kiln-intro-art { position:absolute; inset:0; background:linear-gradient(#2c1e1866,#2c1e1888),url('../../images/mascot/kiln-pixel.png') center bottom / auto 95% no-repeat; }
+.mascot__kiln-intro-art { position:absolute; inset:0; background:linear-gradient(#2c1e1866,#2c1e1888),url('../../images/mascot/kiln-pixel.webp') center bottom / auto 95% no-repeat; }
 .mascot__kiln-intro .mascot__result-intro { position:relative; z-index:1; width:min(90%,380px); min-height:0; padding:24px; }
 .mascot__kiln-screen { display:grid; justify-items:center; gap:12px; text-align:center; }
 .mascot__kiln-screen h3,.mascot__kiln-screen p { margin:0; }
