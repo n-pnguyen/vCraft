@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Builder;
 
 class WorkshopDirectoryService
 {
+    public function featured(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->visible()->where('is_featured', true)
+            ->with(['images' => fn ($query) => $query->orderBy('sort_order')->limit(1)])
+            ->orderBy('name')->orderBy('id')->limit(2)->get();
+    }
+
     // GT 10.2.6: chỉ hiển thị hộ đã duyệt và tài khoản đang hoạt động.
     private function visible(): Builder
     {
