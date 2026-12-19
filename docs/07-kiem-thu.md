@@ -35,7 +35,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC24 | C05 | Admin mời thêm 1 hộ vào yêu cầu đang Bidding | Hộ đó thấy yêu cầu và chào giá được | Chưa chạy |
 | TC25 | C02, C03 | Admin đăng tin "Lịch cắt điện" và tin "Xúc tiến" nổi bật | Tin hiện đúng chuyên mục; tin nổi bật lên trang chủ | Chưa chạy |
 | TC26 | B02, B10, B13 | Trang chủ: click đường bao làng, bật lọc "đang mở", click ghim | Bay tới ghim; chỉ còn ghim xanh; popup mở showroom | Chưa chạy |
-| TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ | Bị chặn – CSDL hiện tại chỉ có 11 sản phẩm Bình lọ; chưa thử tải thêm 3 lần |
+| TC27 | B01, B08, T09 | Lọc "Bình lọ" + "Xem thêm" 3 lần (seed ≥ 100 sản phẩm Bình lọ); thêm lọc giá; tìm "men lam" | Đúng kết quả; F5 giữ bộ lọc; gợi ý hiện sau khi ngừng gõ | Đạt – 19/12/2026 – TV3 – xem thêm 3 lần, lọc giá, F5 giữ bộ lọc và tìm kiếm có gợi ý |
 | TC28 | B11 | Chơi linh thú 3 câu, xin 2 gợi ý, tải lại trang | Nhớ tiến độ và điểm | Đạt – 17/12/2026 – TV3 – đã thử gợi ý, tải lại giữ tiến độ và điểm |
 | TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai | Chưa chạy |
 | TC30 | C06 | Ghi số dòng `users` và `workshops`, rồi chạy `php tools/import_workshops.php tools/data/workshops-loi.csv` (tệp có 1 dòng lỗi) | Script báo dòng lỗi, rollback; không hộ nào được thêm, số dòng `users` và `workshops` không đổi | Đạt – 17/12/2026 – Codex (TV3) – vcraft_test: lỗi dòng 5; users 15→15, workshops 0→0 |
@@ -57,7 +57,7 @@ Ghi chú kiểm thử đang thực hiện:
 - TC01: ngày 17/12/2026 kiểm tra HTTP ẩn danh: trang chủ, showroom Bà Xoan, danh sách sản phẩm và truy xuất lô BT-2026-0005 trả 200; TV3 xác nhận nhấn liên kết đặt hàng chuyển tới trang đăng nhập.
 - TC13: TV3 xác nhận quét QR bằng điện thoại qua tunnel mở đúng lô BT-2026-0005, có mốc, ảnh và nguyên liệu; chữ hiển thị rõ trên điện thoại.
 - TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
-- TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
+- TC27: sau khi seed lại, CSDL có 137 sản phẩm Bình lọ đã xuất bản và không bị ẩn; TV3 xác nhận xem thêm 3 lần, lọc giá, F5 giữ bộ lọc và tìm "men lam" có gợi ý trên trang tìm kiếm.
 - TC28: TV3 xác nhận tải lại khi lượt chơi chưa kết thúc vẫn giữ tiến độ và điểm; bảng xếp hạng cũng giữ kết quả đã hoàn thành.
 - TC30 và TC42 đã chạy trên `vcraft_test`; mật khẩu tạm không ghi vào tài liệu. Không chạy script nhập CSV trên CSDL chứa dữ liệu cần giữ.
 - TC32: TV3 xác nhận trang chủ trên máy kiểm thử kết thúc sau phần ông tổ nghề, không thấy hộ tiêu biểu, sản phẩm và tin tức; liên kết Sản phẩm trên menu mở trang riêng. Cần tạo Issue và đối chiếu yêu cầu B09.
