@@ -21,7 +21,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC10 | T01 | Thêm mốc có ngày sớm hơn mốc trước | Lỗi 422 hiện dưới ô ngày | Chưa chạy |
 | TC11 | C04 | Bật công khai lô mới có 2 mốc | Bị chặn, hiện danh sách còn thiếu | Chưa chạy |
 | TC12 | A02, T02 | Đăng 3 sản phẩm cùng 1 lô | Cả 3 trang sản phẩm hiện cùng một QR | Chưa chạy |
-| TC13 | B07, T02 | Quét QR bằng điện thoại qua tunnel | Mở landing có đủ mốc, ảnh, nguyên liệu; hiển thị tốt trên màn nhỏ | Chưa chạy |
+| TC13 | B07, T02 | Quét QR bằng điện thoại qua tunnel | Mở landing có đủ mốc, ảnh, nguyên liệu; hiển thị tốt trên màn nhỏ | Đạt – 17/12/2026 – TV3 – quét QR mở đúng lô, đủ mốc, ảnh, nguyên liệu và hiển thị rõ trên điện thoại |
 | TC14 | C06 | Nghệ nhân Bà Xoan mở URL sửa sản phẩm của Ông Lý | 403, có dòng `forbidden_access` trong nhật ký | Chưa chạy |
 | TC15 | B03, T03 | Người mua tạo yêu cầu chung "Quà tặng in logo" 5.000 cốc → Gửi | Trạng thái Sent; các hộ có danh mục này thấy trong hộp thư, hộ khác không thấy | Chưa chạy |
 | TC16 | T04 | Sau khi gửi, người mua gọi PUT sửa yêu cầu bằng Thunder Client | Bị từ chối | Chưa chạy |
@@ -40,7 +40,7 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 | TC29 | C06 | Đăng nhập sai 5 lần | Khóa 15 phút; dashboard Admin tăng số đăng nhập sai | Chưa chạy |
 | TC30 | C06 | Ghi số dòng `users` và `workshops`, rồi chạy `php tools/import_workshops.php tools/data/workshops-loi.csv` (tệp có 1 dòng lỗi) | Script báo dòng lỗi, rollback; không hộ nào được thêm, số dòng `users` và `workshops` không đổi | Đạt – 17/12/2026 – Codex (TV3) – vcraft_test: lỗi dòng 5; users 15→15, workshops 0→0 |
 | TC31 | A04 | Bà Xoan tạo rồi sửa một bài kể chuyện; Ông Lý mở URL sửa bài đó; Bà Xoan xóa bài | Bài hiện đúng trên showroom sau khi tạo/sửa; Ông Lý nhận 403; bài biến mất sau khi xóa | Chưa chạy |
-| TC32 | B09 | Chưa đăng nhập, mở trang chủ và cuộn từ đầu đến cuối | Bản đồ làng nằm đầu trang; bên dưới lần lượt có câu chuyện làng, ông tổ nghề, hộ tiêu biểu, sản phẩm và tin tức | Chưa chạy |
+| TC32 | B09 | Chưa đăng nhập, mở trang chủ và cuộn từ đầu đến cuối | Bản đồ làng nằm đầu trang; bên dưới lần lượt có câu chuyện làng, ông tổ nghề, hộ tiêu biểu, sản phẩm và tin tức | Không đạt – 17/12/2026 – TV3 – thiếu hộ tiêu biểu, sản phẩm và tin tức trên trang chủ; chưa có mã Issue |
 | TC33 | B12 | Mở lần lượt showroom Bà Xoan và Ông Lý, đối chiếu giới thiệu, câu chuyện, sản phẩm và phong cách | Bà Xoan thể hiện hướng truyền thống, sản xuất nhỏ và độc bản; Ông Lý thể hiện hướng hiện đại, quà tặng in logo và đơn lớn | Chưa chạy |
 | TC34 | C06 | Đăng nhập Admin, đối chiếu số liệu dashboard với CSDL rồi lọc nhật ký theo đăng nhập, duyệt hộ và truy cập trái phép | Số liệu khớp CSDL; mỗi hành động có đúng người thực hiện, thời gian, IP và đối tượng liên quan | Chưa chạy |
 | TC35 | G05 | Mở showroom Bà Xoan, chọn một sản phẩm độc bản rồi mở truy xuất lô của sản phẩm | Showroom có câu chuyện và ảnh riêng; sản phẩm có cờ “Độc bản”; trang truy xuất hiển thị đúng quy trình của lô | Chưa chạy |
@@ -55,11 +55,12 @@ Test tự động (`php artisan test`): tạo CSDL `vcraft_test` (utf8mb4_unicod
 Ghi chú kiểm thử đang thực hiện:
 
 - TC01: ngày 17/12/2026 kiểm tra HTTP ẩn danh: trang chủ, showroom Bà Xoan, danh sách sản phẩm và truy xuất lô BT-2026-0005 trả 200; TV3 xác nhận nhấn liên kết đặt hàng chuyển tới trang đăng nhập.
-- TC13: đã kiểm tra URL QR chuyển 301 và trang truy xuất lô BT-2026-0005 trả 200 trên máy tính; chưa quét bằng điện thoại qua tunnel.
+- TC13: TV3 xác nhận quét QR bằng điện thoại qua tunnel mở đúng lô BT-2026-0005, có mốc, ảnh và nguyên liệu; chữ hiển thị rõ trên điện thoại.
 - TC26: người kiểm thử đã thử bộ lọc bản đồ và mở trang hộ; chưa có bằng chứng cho toàn bộ bước click đường bao và bay tới ghim.
 - TC27: đã thử giữ bộ lọc Bình lọ sau F5; chưa thử tải thêm ba lần vì lần kiểm tra CSDL trên máy chỉ có 11 sản phẩm Bình lọ.
 - TC28: TV3 xác nhận tải lại khi lượt chơi chưa kết thúc vẫn giữ tiến độ và điểm; bảng xếp hạng cũng giữ kết quả đã hoàn thành.
 - TC30 và TC42 đã chạy trên `vcraft_test`; mật khẩu tạm không ghi vào tài liệu. Không chạy script nhập CSV trên CSDL chứa dữ liệu cần giữ.
+- TC32: TV3 xác nhận trang chủ trên máy kiểm thử kết thúc sau phần ông tổ nghề, không thấy hộ tiêu biểu, sản phẩm và tin tức; liên kết Sản phẩm trên menu mở trang riêng. Cần tạo Issue và đối chiếu yêu cầu B09.
 
 ### 14.2. Checklist bảo mật (S3-4)
 
