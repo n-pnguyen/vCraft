@@ -562,3 +562,27 @@
   - TV1: review + merge #82, #81; họp chốt B01/B11 → D29 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist bảo mật docs/07 mục 14.2, lỗi thì `fix/S3-4-<ID>-...`.
   - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5); `fix/S3-1-B11-nen-anh-linh-thu` (WebP); sau khi có nội dung: thay đoạn tạm "Ông tổ nghề" trên `fix/S3-2-B09-ong-to-nghe`.
   - TV3: `docs/S3-5-B09-noi-dung-ong-to-nghe` (docs/08, có nguồn); chạy các ca còn lại + checklist 14.2–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`.
+
+### 19/12/2026 – Sprint 3 (sau đóng băng: chỉ sửa lỗi, tập demo)
+- Đã làm: main không có commit mới từ 17/12 13:04 (5907b41). Chạy lại trên MariaDB (main 5907b41): `migrate:fresh --seed` không lỗi (15 user, 11 hộ / 10 đã duyệt / 2 tiêu biểu, 300 sản phẩm / 282 công khai); `route:list` 117 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 207/207. Gộp thử main + #82 + #83 + #81 + `docs/S3-5-B09-noi-dung-ong-to-nghe`: không xung đột, build đạt, 208/208 test, trang chủ lấy được 2 hộ tiêu biểu + 8 sản phẩm.
+- Đang làm (nhánh/PR mới hoặc có commit mới từ 18/12 19:00):
+  - TV2: #83 `fix/S3-1-B11-nen-anh-linh-thu` (8c33305, 18/12 21:07) – 7 sprite PNG → WebP, `mascot.css` trỏ sang `.webp`; ảnh linh thú dùng trong CSS còn ~0,76 MB (trước ~9,7 MB). Còn `be-binh-gom.png` 1,34 MB và `be-binh-pixel.png` 886 KB không được tham chiếu.
+  - TV2: #82 `fix/S3-2-B09-trang-chu` thêm 85ce178 (18/12 21:13) – phân biệt phong cách hai hộ tiêu biểu (truyền thống/hiện đại).
+  - TV3: `docs/S3-5-B09-noi-dung-ong-to-nghe` (08292d8, 19/12 13:54) – docs/08 mục 1.2 thêm đoạn gợi ý trang chủ về truyền thuyết tổ nghề kèm 3 nguồn; chưa mở PR.
+  - TV3: #81 thêm 14608a7, fbb3f94, 5dd977f (19/12) – TC11, TC13, TC27, TC33 Đạt; TC32 Không đạt (kiểm trên main, #82 chưa merge); ghi chú TC41: mọi sản phẩm hiện ảnh cửa hàng. Sau merge: 8 Đạt, 1 Không đạt, 33 Chưa chạy; checklist 14.2–14.5 vẫn 0/24.
+- Trễ so với lịch: S3-4 rà bảo mật vẫn chưa có nhánh/kết quả; 3 PR #81, #82, #83 chưa có review nào (#81 mở từ 17/12); chưa có `fix/S1-4-B06-nut-ten-tai-khoan` (N5) và `docs/S3-4-B01-B11-chot-pham-vi-quan-tri` (D29).
+- Vi phạm quy trình Git: #81 mở hơn 2 ngày chưa review, mô tả trống; `docs/S3-5-B09-noi-dung-ong-to-nghe` chưa mở PR; main vẫn chưa bật branch protection.
+- Ghi chú trưởng nhóm (N1–N5): N1–N4 đã xong. N5 vẫn lệch trên main (nút tài khoản chỉ hiện chữ cái đầu, mục "Cài đặt tài khoản") – chưa có nhánh sửa.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 6 · Thấp 25):
+  - [TB] Header lệch N5, docs/06 dòng 96, 98 – TV2.
+  - [TB] Ảnh linh thú ~10,6 MB trên main – #83 đã sửa, chờ review/merge – TV1 (review), TV2.
+  - [TB] docs/05 mục 9.5 `admin.categories.*`, `admin.quiz.*`, docs/02 `CategoryController`, `QuizQuestionController` không có trong code, chưa ghi quyết định – cần họp chốt (D29) – TV1.
+  - [TB] docs/07: 33/42 ca chưa chạy, checklist 0/24; TC32 ghi "Không đạt" theo main trong khi bản sửa ở #82 – kiểm lại sau merge – TV3.
+  - [TB] Trang chủ mục "Ông tổ nghề" (`public/home.blade.php:58`) vẫn là câu tạm; nội dung docs/08 đã có trên nhánh TV3, chưa PR – TV3 (PR) + TV2 (đưa vào trang).
+  - [TB] Mới: 300 sản phẩm dùng chung ảnh `ba-xoan-trung-bay.jpg` (cửa hàng) – `ProductSeeder.php:20, 124`; D21 dự kiến ảnh sản phẩm qua manifest `owner = "product"` ở S3-5 nhưng chưa làm; TC41 (G04) sẽ không đạt – cần họp chốt – TV3 (ảnh) + TV1 (seeder).
+  - [Thấp] 24 mục giữ nguyên + `be-binh-gom.png` 1,34 MB không dùng.
+- Quyết định/thay đổi thiết kế phát hiện được: không có quyết định mới; docs/08 mục 1.2 ghi tổ nghề là "truyền thuyết, không phải kết luận lịch sử duy nhất" (khi merge).
+- Việc ngày mai (20/12 – chỉ sửa lỗi, tập demo):
+  - TV1: review + merge theo thứ tự #82 → #83 → #81; bật branch protection; họp chốt D29 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist docs/07 mục 14.2 trên `docs/S3-4-checklist-bao-mat`, lỗi thì `fix/S3-4-<ID>-...`; sau khi chốt ảnh sản phẩm: `fix/S3-5-G04-anh-san-pham-seed`.
+  - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5); xóa 2 PNG linh thú không dùng ngay trên #83; sau khi docs/08 merge: `fix/S3-2-B09-ong-to-nghe`.
+  - TV3: mở PR `docs/S3-5-B09-noi-dung-ong-to-nghe`; điền mô tả #81; sau khi #82 merge chạy lại TC32 và các ca còn lại + checklist 14.3–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`; chuẩn bị ảnh sản phẩm theo phương án được chốt.
