@@ -70,6 +70,12 @@ Câu chuyện về tổ nghề Bát Tràng có nhiều dị bản và cần đư
 
 Nguồn: S01, S04, S05.
 
+**Đoạn gợi ý cho trang chủ (B09):**
+
+> Người Bát Tràng gìn giữ nghề gốm qua nhiều thế hệ, từ khâu chọn đất, tạo dáng đến vẽ hoa văn và nung lò. Trong ký ức dân gian, có nhiều câu chuyện kể về những người góp công truyền nghề. Một truyền thuyết nhắc đến Hứa Vĩnh Kiều cùng hai người bạn học hỏi kỹ thuật làm gốm trong một chuyến đi sứ, rồi trở về truyền dạy tại các vùng quê. Tuy vậy, nguồn gốc làng nghề và danh tính tổ nghề còn có những cách kể khác nhau; đây là truyền thuyết, không phải kết luận lịch sử duy nhất. Những tư liệu về Bát Tràng cũng ghi nhận vai trò của cộng đồng các dòng họ và người thợ trong việc duy trì nghề. Qua bàn tay nhiều thế hệ, đất và lửa tiếp tục tạo nên những sản phẩm mang dấu ấn riêng của làng.
+
+Nguồn tham khảo: [Bảo tàng Lịch sử Quốc gia – Gốm cổ Bát Tràng](https://vnmh.com.vn/vi/Articles/3096/73977/gom-co-bat-trang-trung-bay-tai-bao-tang-lich-su-quoc-gia.html); [Bảo tàng Lịch sử Quốc gia – So sánh làng gốm Bát Tràng và Bàu Trúc](https://baotanglichsuquocgia.vn/vi/Articles/3101/70949/nhung-djiem-tuong-djong-va-di-biet-giua-hai-lang-gom-bat-trang-ha-noi-va-bau-truc-ninh-thuan.html); [Cục Di sản văn hóa – Nghề gốm làng Bát Tràng](https://dsvh.gov.vn/nghe-gom-lang-bat-trang-3211).
+
 ### 1.3. Tọa độ và đường bao làng
 
 - Tọa độ tâm tham chiếu WGS84: `20.9765, 105.9139`.
