@@ -586,3 +586,23 @@
   - TV1: review + merge theo thứ tự #82 → #83 → #81; bật branch protection; họp chốt D29 trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist docs/07 mục 14.2 trên `docs/S3-4-checklist-bao-mat`, lỗi thì `fix/S3-4-<ID>-...`; sau khi chốt ảnh sản phẩm: `fix/S3-5-G04-anh-san-pham-seed`.
   - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5); xóa 2 PNG linh thú không dùng ngay trên #83; sau khi docs/08 merge: `fix/S3-2-B09-ong-to-nghe`.
   - TV3: mở PR `docs/S3-5-B09-noi-dung-ong-to-nghe`; điền mô tả #81; sau khi #82 merge chạy lại TC32 và các ca còn lại + checklist 14.3–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`; chuẩn bị ảnh sản phẩm theo phương án được chốt.
+
+### 20/12/2026 – Sprint 3 (sau đóng băng: chỉ sửa lỗi, tập demo)
+- Đã làm: không có commit, PR, review hay bình luận mới nào của nhóm từ 19/12 14:59 (commit cuối 5dd977f, TV3). main vẫn ở 5907b41 (17/12 13:04). Các nhánh mở giữ nguyên đầu nhánh như 19/12. Lần chạy này không có MySQL/MariaDB trong môi trường nên chỉ kiểm tra tĩnh; code main và các nhánh không đổi so với lần chạy đạt ngày 19/12 (`migrate:fresh --seed`, 117 route, 207/207 test; gộp thử main + #81 + #82 + #83 + nhánh ông tổ nghề: 208/208).
+- Đang làm (PR mở, chưa có review nào): #81 `docs/S3-5-hoan-thien-ket-qua-kiem-thu` (TV3, mở từ 17/12), #82 `fix/S3-2-B09-trang-chu` (TV2), #83 `fix/S3-1-B11-nen-anh-linh-thu` (TV2); `docs/S3-5-B09-noi-dung-ong-to-nghe` (TV3) vẫn chưa mở PR.
+- Trễ so với lịch: HD mục 5.2 giả định thi khoảng tuần 21/12 nhưng 3 PR sửa lỗi chưa merge; S3-4 rà bảo mật chưa có nhánh/kết quả; docs/07 checklist 14.2–14.5: 0/24; 33/42 ca chưa chạy (tính cả #81); chưa có `fix/S1-4-B06-nut-ten-tai-khoan` (N5), `docs/S3-4-B01-B11-chot-pham-vi-quan-tri` (D29); chưa chốt ảnh sản phẩm (G04).
+- Vi phạm quy trình Git: #81 mở 3 ngày chưa review, mô tả trống; #82, #83 mở 2 ngày chưa review; `docs/S3-5-B09-noi-dung-ong-to-nghe` 1 ngày chưa mở PR; main vẫn chưa bật branch protection.
+- Ghi chú trưởng nhóm (N1–N5): N1–N4 đã xong. N5 vẫn lệch trên main (`layouts/public.blade.php:43` nút chỉ hiện chữ cái đầu, `aria-label="Menu tài khoản"`; dòng 49 "Cài đặt tài khoản") – chưa có nhánh sửa.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 6 · Thấp 25) – giữ nguyên như 19/12:
+  - [TB] Header lệch N5, docs/06 dòng 96, 98 – TV2.
+  - [TB] Ảnh linh thú ~10,6 MB trên main – #83 đã sửa, chờ review/merge – TV1 (review), TV2.
+  - [TB] docs/05 mục 9.5 (dòng 169, 177) `admin.categories.*`, `admin.quiz.*`, docs/02 `CategoryController`, `QuizQuestionController` không có trong code – cần họp chốt (D29) – TV1.
+  - [TB] docs/07: 33/42 ca chưa chạy, checklist 0/24; TC32 "Không đạt" theo main, bản sửa ở #82 – TV3.
+  - [TB] Trang chủ mục "Ông tổ nghề" (`public/home.blade.php:58`) vẫn là câu tạm; nội dung docs/08 trên nhánh TV3 chưa PR – TV3 + TV2.
+  - [TB] 300 sản phẩm dùng chung ảnh `ba-xoan-trung-bay.jpg` (`ProductSeeder.php:20, 124`), TC41 (G04) sẽ không đạt – cần họp chốt – TV3 + TV1.
+  - [Thấp] 25 mục giữ nguyên.
+- Quyết định/thay đổi thiết kế phát hiện được: không có.
+- Việc ngày mai (21/12 – có thể là ngày thi):
+  - TV1: sáng sớm review + merge #82 → #83 → #81 (gộp thử đã đạt 19/12), sau đó cả nhóm `git pull`, `migrate:fresh --seed`, `npm run build`; họp 15 phút chốt D29 (bỏ B01/B11 quản trị khỏi docs) và ảnh sản phẩm (ghi D30 là giới hạn đã biết) trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; bật branch protection.
+  - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5, chỉ sửa `layouts/public.blade.php`); nếu docs/08 kịp merge: `fix/S3-2-B09-ong-to-nghe`.
+  - TV3: mở PR `docs/S3-5-B09-noi-dung-ong-to-nghe`; điền mô tả #81; sau merge chạy lại TC32 + các ca demo (TC40) trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`.
