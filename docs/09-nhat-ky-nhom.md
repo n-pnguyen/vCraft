@@ -606,3 +606,26 @@
   - TV1: sáng sớm review + merge #82 → #83 → #81 (gộp thử đã đạt 19/12), sau đó cả nhóm `git pull`, `migrate:fresh --seed`, `npm run build`; họp 15 phút chốt D29 (bỏ B01/B11 quản trị khỏi docs) và ảnh sản phẩm (ghi D30 là giới hạn đã biết) trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; bật branch protection.
   - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5, chỉ sửa `layouts/public.blade.php`); nếu docs/08 kịp merge: `fix/S3-2-B09-ong-to-nghe`.
   - TV3: mở PR `docs/S3-5-B09-noi-dung-ong-to-nghe`; điền mô tả #81; sau merge chạy lại TC32 + các ca demo (TC40) trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`.
+
+### 21/12/2026 – Sprint 3 (sau đóng băng: chỉ sửa lỗi, tập demo)
+- Đã làm (merge vào main qua PR, từ 20/12 tối):
+  - TV1 merge #82 `fix/S3-2-B09-trang-chu` (bf57989), #83 `fix/S3-1-B11-nen-anh-linh-thu` (cd2a787), #81 `docs/S3-5-hoan-thien-ket-qua-kiem-thu` (286f3fe) lúc 20/12 20:17–20:18.
+  - TV2: #85 `fix/S3-1-B11-hoan-thien-game` (739d289, merge 1205127, 21/12 11:35) – trang chủ có nội dung "Ông tổ nghề" thật (theo docs/08 mục 1.2, link nguồn S04), game thêm câu giới thiệu + thống kê đúng/sai/hết giờ, gạch chân menu + `prefers-reduced-motion`.
+  - Chạy thử trên MariaDB 10.11 (main 1205127): `migrate:fresh --seed` không lỗi (15 user, 11 hộ / 10 đã duyệt / 2 tiêu biểu, 300 sản phẩm / 283 công khai, 24 lô / 4 công khai, 4 yêu cầu báo giá, 30 câu hỏi, 12 tin); `route:list` 117 route (chỉ `up` không tên); `npm run build` đạt; `php artisan test` 208/208.
+- Đang làm: TV2 #84 `fix/S3-1-B11-xoa-anh-khong-dung` (xóa `be-binh-gom.png`, `be-binh-pixel.png` ~2,2 MB; không xung đột với main, chưa review). TV3 `docs/S3-5-B09-noi-dung-ong-to-nghe` (08292d8) vẫn chưa mở PR.
+- Trễ so với lịch: docs/07 8 Đạt / 1 Không đạt (TC32, kiểm trước khi #82, #85 merge) / 33 Chưa chạy; checklist 14.2–14.5: 0/24; S3-4 rà bảo mật chưa có nhánh/kết quả; chưa có `fix/S1-4-B06-nut-ten-tai-khoan` (N5) và `docs/S3-4-B01-B11-chot-pham-vi-quan-tri` (D29); chưa chốt ảnh sản phẩm (G04).
+- Vi phạm quy trình Git: #85 tác giả tự merge sau 1 phút, 0 review, một commit gộp B09 + B11 + T06 trên nhánh tên B11, mô tả PR không có phần "code làm gì – mục giáo trình"; #81, #82, #83 merge không có review chính thức trên GitHub; `docs/S3-5-B09-noi-dung-ong-to-nghe` 2 ngày chưa mở PR; main vẫn chưa bật branch protection.
+- Ghi chú trưởng nhóm (N1–N5): N1–N4 đã xong. N5 vẫn lệch trên main (`layouts/public.blade.php:43` nút chỉ hiện chữ cái đầu, `aria-label="Menu tài khoản"`; dòng 49 "Cài đặt tài khoản") – chưa có nhánh sửa.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 5 · Thấp 27):
+  - Đã đóng: ảnh linh thú nặng trên main (#83); mục "Ông tổ nghề" để câu tạm (#85).
+  - [TB] Header lệch N5, docs/06 dòng 96, 98 – TV2.
+  - [TB] docs/05 mục 9.5 `admin.categories.*`, `admin.quiz.*`, docs/02 `CategoryController`, `QuizQuestionController` không có trong code – cần họp chốt (D29) – TV1.
+  - [TB] docs/07: 33/42 ca chưa chạy, checklist 0/24; TC32 còn ghi "Không đạt" dù #82 + #85 đã sửa – TV3.
+  - [TB] 300 sản phẩm dùng chung một ảnh `ba-xoan-trung-bay.jpg` (`ProductSeeder.php:20, 124`), lệch D21 (manifest `owner = "product"`), ảnh hưởng TC41 (G04) – cần họp chốt – TV3 + TV1.
+  - [TB] Mới: nhánh `docs/S3-5-B09-noi-dung-ong-to-nghe` thêm "Đoạn gợi ý cho trang chủ" kể về Hứa Vĩnh Kiều với 3 nguồn mới, còn trang chủ trên main dùng dị bản Nguyễn Minh Tràng (S04) theo docs/08 mục 1.2 – nếu merge thì docs/08 và trang chủ lệch nhau – TV3.
+  - [Thấp] 25 mục giữ nguyên + 2 mới: docs/02 chưa ghi `WorkshopDirectoryService::featured()`, `ProductCatalogService::featured()` (đã lên main); trang chủ khác docs/06 dòng 103 (có hero và mục "Trung tâm Tinh hoa Làng nghề Việt", "Ông tổ nghề" không dùng `blockquote`).
+- Quyết định/thay đổi thiết kế phát hiện được: trang chủ dùng hai dị bản tổ nghề (các dòng họ từ Bồ Bát và Nguyễn Minh Tràng), link đọc thêm tới S04; game hiển thị thống kê câu đúng/sai/hết giờ.
+- Việc ngày mai (22/12 – chỉ sửa lỗi, tập demo):
+  - TV1: review + merge #84; họp 15 phút chốt N5, D29 và ảnh sản phẩm, ghi trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist docs/07 mục 14.2 trên `docs/S3-4-checklist-bao-mat`; bật branch protection (1 review).
+  - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5, chỉ `layouts/public.blade.php` + CSS header); thử trọn một lượt game trên điện thoại 375px.
+  - TV3: đóng hoặc sửa `docs/S3-5-B09-noi-dung-ong-to-nghe` cho khớp trang chủ rồi mở PR; chạy lại TC32, TC41 và các ca còn lại + checklist 14.3–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`.
