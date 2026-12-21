@@ -55,7 +55,13 @@
             </div>
         </div>
     </section>
-    <section class="container home-section"><h2>Ông tổ nghề và những câu chuyện truyền đời</h2><p>Nội dung về lịch sử làng nghề sẽ được cập nhật từ nguồn được nhóm kiểm chứng.</p></section>
+    <section class="container home-section" aria-labelledby="craft-origin-title">
+        <p class="home-map__eyebrow">DẤU XƯA LÀNG GỐM</p>
+        <h2 id="craft-origin-title">Ông tổ nghề và những câu chuyện truyền đời</h2>
+        <p>Qua nhiều thế hệ, người Bát Tràng lưu truyền những câu chuyện khác nhau về những người khai mở nghề gốm. Có câu chuyện kể về các dòng họ từ Bồ Bát đến vùng đất ven sông Hồng, cùng người dân dựng lò và gây dựng làng nghề.</p>
+        <p>Một dị bản khác kể về Nguyễn Minh Tràng, người dẫn những người thợ gốm ra Bắc lập nghiệp và được dân làng tôn làm tổ nghề. Những câu chuyện ấy là ký ức dân gian, được gìn giữ và kể lại qua nhiều thế hệ.</p>
+        <a href="https://tracuu.ttvanhoavathuvien.hanoi.gov.vn/tai-lieu-chi-tiet/cu-to-nghe-gom-nguyen-minh-trang--vu-thanh-son-58554.html" target="_blank" rel="noopener noreferrer">Đọc thêm về câu chuyện tổ nghề ↗</a>
+    </section>
     <section class="container home-section home-featured" aria-labelledby="featured-workshops-title">
         <div class="home-featured__heading"><div><p class="home-map__eyebrow">NHỮNG NGƯỜI GIỮ NGHỀ</p><h2 id="featured-workshops-title">Hộ sản xuất tiêu biểu</h2><p>Gặp gỡ những xưởng gốm và câu chuyện riêng của mỗi gia đình.</p></div><a href="{{ route('workshops.index') }}">Khám phá các xưởng →</a></div>
         @forelse ($featuredWorkshops as $workshop)
