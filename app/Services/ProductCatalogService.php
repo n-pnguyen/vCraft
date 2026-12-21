@@ -9,6 +9,14 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class ProductCatalogService
 {
+    public function featured(): \Illuminate\Database\Eloquent\Collection
+    {
+        return Product::query()->where('status', Product::STATUS_PUBLISHED)
+            ->where('hidden_by_admin', false)->whereHas('workshop', fn ($query) => $query->active())
+            ->with(['workshop', 'images' => fn ($query) => $query->orderBy('sort_order')->limit(1)])
+            ->latest('id')->limit(8)->get();
+    }
+
     public function paginate(array $filters): LengthAwarePaginator
     {
         // GT 10.2.6: chỉ hiển thị sản phẩm của hộ đủ điều kiện công khai.

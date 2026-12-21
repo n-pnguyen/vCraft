@@ -3,7 +3,7 @@
 @section('title', 'Khám phá làng gốm Bát Tràng | vCraft')
 
 @push('styles')
-    @vite('resources/css/pages/home.css')
+    @vite(['resources/css/pages/home.css', 'resources/css/pages/workshops.css', 'resources/css/pages/catalog.css'])
 @endpush
 
 @section('content')
@@ -55,7 +55,48 @@
             </div>
         </div>
     </section>
-    <section class="container home-section"><h2>Ông tổ nghề và những câu chuyện truyền đời</h2><p>Nội dung về lịch sử làng nghề sẽ được cập nhật từ nguồn được nhóm kiểm chứng.</p></section>
+    <section class="container home-section" aria-labelledby="craft-origin-title">
+        <p class="home-map__eyebrow">DẤU XƯA LÀNG GỐM</p>
+        <h2 id="craft-origin-title">Ông tổ nghề và những câu chuyện truyền đời</h2>
+        <p>Qua nhiều thế hệ, người Bát Tràng lưu truyền những câu chuyện khác nhau về những người khai mở nghề gốm. Có câu chuyện kể về các dòng họ từ Bồ Bát đến vùng đất ven sông Hồng, cùng người dân dựng lò và gây dựng làng nghề.</p>
+        <p>Một dị bản khác kể về Nguyễn Minh Tràng, người dẫn những người thợ gốm ra Bắc lập nghiệp và được dân làng tôn làm tổ nghề. Những câu chuyện ấy là ký ức dân gian, được gìn giữ và kể lại qua nhiều thế hệ.</p>
+        <a href="https://tracuu.ttvanhoavathuvien.hanoi.gov.vn/tai-lieu-chi-tiet/cu-to-nghe-gom-nguyen-minh-trang--vu-thanh-son-58554.html" target="_blank" rel="noopener noreferrer">Đọc thêm về câu chuyện tổ nghề ↗</a>
+    </section>
+    <section class="container home-section home-featured" aria-labelledby="featured-workshops-title">
+        <div class="home-featured__heading"><div><p class="home-map__eyebrow">NHỮNG NGƯỜI GIỮ NGHỀ</p><h2 id="featured-workshops-title">Hộ sản xuất tiêu biểu</h2><p>Gặp gỡ những xưởng gốm và câu chuyện riêng của mỗi gia đình.</p></div><a href="{{ route('workshops.index') }}">Khám phá các xưởng →</a></div>
+        @forelse ($featuredWorkshops as $workshop)
+            @if ($loop->first)<div class="home-featured__workshops">@endif
+            <article @class(['home-workshop', 'home-workshop--modern' => $workshop->style === 'modern'])>
+                <div class="home-workshop__visual">
+                    @if ($workshop->images->first()?->path_medium)
+                        <x-image :image="$workshop->images->first()" size="medium" class="home-workshop__image" :alt="'Ảnh xưởng '.$workshop->name" />
+                    @else
+                        <div class="home-workshop__placeholder" role="img" aria-label="Ảnh xưởng {{ $workshop->name }} đang được cập nhật"><span aria-hidden="true"></span><small>Ảnh xưởng đang được cập nhật</small></div>
+                    @endif
+                    <span class="home-workshop__number" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+                </div>
+                <div class="home-workshop__content">
+                    <p class="home-workshop__style">{{ match ($workshop->style) { 'traditional' => 'Nét gốm truyền thống', 'modern' => 'Tinh thần gốm hiện đại', default => 'Câu chuyện từ làng gốm' } }}</p>
+                    <h3>{{ $workshop->name }}</h3>
+                    <p class="home-workshop__intro">{{ $workshop->short_intro }}</p>
+                    <a href="{{ route('workshops.show', ['workshop' => $workshop->slug]) }}">Ghé thăm xưởng <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+            @if ($loop->last)</div>@endif
+        @empty
+            <p>Thông tin hộ tiêu biểu đang được cập nhật.</p>
+        @endforelse
+    </section>
+    <section class="container home-section home-featured" aria-labelledby="featured-products-title">
+        <div class="home-featured__heading"><div><p class="home-map__eyebrow">TỪ ĐÔI TAY NGƯỜI THỢ</p><h2 id="featured-products-title">Sản phẩm nổi bật</h2><p>Khám phá những sản phẩm gốm từ các hộ sản xuất trong làng.</p></div><a href="{{ route('products.index') }}">Xem tất cả sản phẩm →</a></div>
+        @forelse ($featuredProducts as $product)
+            @if ($loop->first)<div class="home-featured__products">@endif
+            <x-product-card :product="$product" />
+            @if ($loop->last)</div>@endif
+        @empty
+            <p>Sản phẩm đang được cập nhật.</p>
+        @endforelse
+    </section>
     @if (isset($headlines) && $headlines->isNotEmpty())
         <section class="container home-section">
             <h2>Tin từ làng gốm</h2>
