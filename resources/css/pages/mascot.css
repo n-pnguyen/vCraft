@@ -83,6 +83,7 @@
 .game-lobby h1 { margin:var(--space-3) 0; font-size:clamp(3.2rem,6vw,6rem); line-height:1; letter-spacing:-.04em; color:inherit; }
 .game-lobby h1 em { color:#f6cca0; }
 .game-lobby__rules { display:flex; gap:12px; margin:20px 0; font-weight:600; }
+.game-lobby__brief { max-width:40ch; margin:0 0 18px; font-size:.9rem; line-height:1.6; }
 .game-lobby__rules span + span { border-left:1px solid #cfaf91; padding-left:12px; }
 .game-lobby__hero button,.mascot--full .mascot__play [role=status] button {
     background:#913e22; border:1px solid #d6875d; color:white; border-radius:var(--radius-md);
@@ -266,6 +267,7 @@
 .mascot__results-label { color:var(--color-accent); font-size:.75rem; font-weight:700; letter-spacing:.16em; }
 .mascot__results-score { font:700 clamp(3rem,7vw,5rem) var(--font-heading); color:var(--color-primary); }
 .mascot__results-score small { font-size:.42em; color:var(--color-muted); }
+.mascot__results-summary { font-size:.9rem; color:var(--color-muted); }
 .mascot__results--celebrate { background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--color-celadon) 25%,var(--color-surface)),var(--color-bg) 65%); border:1px solid var(--color-line); }
 .mascot__results-medallion { width:130px; height:130px; display:grid; place-items:center; border-radius:50%; background:var(--color-surface); border:2px solid color-mix(in srgb,var(--color-accent) 40%,var(--color-line)); box-shadow:0 8px 28px color-mix(in srgb,var(--color-primary) 12%,transparent); }
 .mascot__results-medallion .mascot__avatar { width:auto; height:110px; }
@@ -364,6 +366,19 @@ html[data-motion="off"] .mascot__kiln-carry { animation:none; }
 /* B11: kệ gốm trang trí cạnh màn kết quả. */
 .mascot--full .mascot__play:has(.mascot__result-world) > .mascot__companion { display:none; }
 .mascot--full .mascot__play > .mascot__result-world { grid-column:1 / -1; width:100%; min-width:0; }
+@media(max-width:799px) {
+    .mascot--full .mascot__play { gap:var(--space-3); padding:var(--space-3); }
+    .mascot--full .mascot__play > .mascot__score { order:0; flex-wrap:wrap; }
+    .mascot--full .mascot__play > .mascot__streak { order:1; }
+    .mascot--full .mascot__play > .mascot__timer { order:2; }
+    .mascot--full .mascot__play > .mascot__question { order:3; }
+    .mascot--full .mascot__play > .mascot__retry-answer { order:4; }
+    .mascot--full .mascot__play > .mascot__feedback { order:5; }
+    .mascot--full .mascot__play > .mascot__companion { order:6; }
+    .mascot--full .mascot__play > .mascot__pot-panel { order:7; }
+    .mascot--full .mascot__options button { min-height:56px; padding:12px; }
+    .game-lobby__rules { flex-wrap:wrap; }
+}
 .mascot__result-world { display:grid; grid-template-columns:minmax(0,580px); justify-content:center; align-items:start; gap:clamp(12px,2vw,24px); }
 @keyframes kiln-arrival { 0% { opacity:0; transform:translateX(-50%) scale(.24); } 25% { opacity:1; } 100% { opacity:1; transform:translateX(-50%) scale(1); } }
 .mascot--full .mascot__timer { padding:14px 18px; border:1px solid var(--color-line); background:var(--color-bg); border-radius:var(--radius-md); }
