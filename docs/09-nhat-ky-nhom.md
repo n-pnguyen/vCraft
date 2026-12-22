@@ -629,3 +629,22 @@
   - TV1: review + merge #84; họp 15 phút chốt N5, D29 và ảnh sản phẩm, ghi trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist docs/07 mục 14.2 trên `docs/S3-4-checklist-bao-mat`; bật branch protection (1 review).
   - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5, chỉ `layouts/public.blade.php` + CSS header); thử trọn một lượt game trên điện thoại 375px.
   - TV3: đóng hoặc sửa `docs/S3-5-B09-noi-dung-ong-to-nghe` cho khớp trang chủ rồi mở PR; chạy lại TC32, TC41 và các ca còn lại + checklist 14.3–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`.
+
+### 22/12/2026 – Sprint 3 (sau đóng băng: chỉ sửa lỗi, tập demo)
+- Đã làm: không có commit, PR, review hay bình luận mới nào của nhóm từ 21/12 11:35 (merge #85, 1205127). main vẫn ở 1205127; hai nhánh mở giữ nguyên đầu nhánh. Lần chạy này không có MySQL/MariaDB nên chỉ kiểm tra tĩnh; code main không đổi so với lần chạy đạt ngày 21/12 (`migrate:fresh --seed`, 117 route, `npm run build`, 208/208 test).
+- Đang làm: TV2 #84 `fix/S3-1-B11-xoa-anh-khong-dung` (90952c6, mở 20/12, chưa review, vẫn gộp sạch với main). TV3 `docs/S3-5-B09-noi-dung-ong-to-nghe` (08292d8, 19/12) vẫn chưa mở PR (gộp sạch nhưng lệch nội dung trang chủ).
+- Trễ so với lịch: docs/07 8 Đạt / 1 Không đạt (TC32, kiểm trước #82, #85) / 33 Chưa chạy; checklist 14.2–14.5: 0/24; S3-4 rà bảo mật chưa có nhánh/kết quả; chưa có `fix/S1-4-B06-nut-ten-tai-khoan` (N5), `docs/S3-4-B01-B11-chot-pham-vi-quan-tri` (D29); chưa chốt ảnh sản phẩm (G04). Không nhánh nào trong 3 việc giao ngày 21/12 được bắt đầu.
+- Vi phạm quy trình Git: #84 mở 2 ngày chưa review; `docs/S3-5-B09-noi-dung-ong-to-nghe` 3 ngày chưa mở PR; main vẫn chưa bật branch protection. Các nhánh đã merge đều đã xóa.
+- Ghi chú trưởng nhóm (N1–N5): N1–N4 đã xong. N5 vẫn lệch trên main (`layouts/public.blade.php:43` nút chỉ hiện chữ cái đầu, `aria-label="Menu tài khoản"`; dòng 49 "Cài đặt tài khoản") – chưa có nhánh sửa.
+- Điểm chưa đồng nhất (Cao 0 · Trung bình 5 · Thấp 27) – giữ nguyên như 21/12:
+  - [TB] Header lệch N5, docs/06 dòng 96, 98 – TV2.
+  - [TB] docs/05 dòng 169, 177 `admin.categories.*`, `admin.quiz.*`, docs/02 `CategoryController`, `QuizQuestionController` không có trong code – cần họp chốt (D29) – TV1.
+  - [TB] docs/07: 33/42 ca chưa chạy, checklist 0/24; TC32 (dòng 43) còn ghi "Không đạt" dù #82 + #85 đã sửa – TV3.
+  - [TB] 300 sản phẩm dùng chung ảnh `ba-xoan-trung-bay.jpg` (`ProductSeeder.php:20, 124`), lệch D21, ảnh hưởng TC41 (G04) – cần họp chốt – TV3 + TV1.
+  - [TB] Nhánh `docs/S3-5-B09-noi-dung-ong-to-nghe` kể dị bản Hứa Vĩnh Kiều, trang chủ main dùng dị bản Nguyễn Minh Tràng (S04) theo docs/08 mục 1.2 – TV3.
+  - [Thấp] 27 mục giữ nguyên.
+- Quyết định/thay đổi thiết kế phát hiện được: không có.
+- Việc ngày mai (23/12 – chỉ sửa lỗi, tập demo):
+  - TV1: review + merge #84; họp 15 phút chốt N5, D29, ảnh sản phẩm (ghi D29, D30) trên `docs/S3-4-B01-B11-chot-pham-vi-quan-tri`; chạy checklist docs/07 mục 14.2 trên `docs/S3-4-checklist-bao-mat`; bật branch protection.
+  - TV2: `fix/S1-4-B06-nut-ten-tai-khoan` (N5, chỉ `layouts/public.blade.php` + CSS header); thử trọn game ở 375px.
+  - TV3: sửa TC32 + chạy các ca demo + checklist 14.3–14.5 trên `docs/S3-5-T09-ket-qua-kiem-thu-dot-2`; sửa nhánh ông tổ nghề cho khớp trang chủ rồi mở PR, hoặc xóa nhánh.
